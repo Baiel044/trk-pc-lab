@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Виртуалдык устакана: компьютер жана принтер</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 80 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 80 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
@@ -26,13 +26,15 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 <style>
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:10px}
-.brand{font-weight:800;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:inherit;text-decoration:none;border-radius:10px}
+.brand img{width:44px;height:44px;flex:none;border-radius:50%;background:#fff}
+.brand:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
 .seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px}
 .seg button{background:none;min-height:38px;padding:6px 12px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="top"><div class="wrap">
-  <span class="brand" id="brand">ТАК · IT устакана</span><div id="hud" class="hud"></div>
+  <a class="brand" href="./" aria-label="Таш-Көмүр аймактык колледжи — башкы бет"><img src="logo.svg" alt="" width="44" height="44"><span id="brand">ТАК · IT устакана</span></a><div id="hud" class="hud"></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
     <div class="seg" role="group" aria-label="Тил / Язык"><button id="lg-kg" aria-pressed="true">KG</button><button id="lg-ru" aria-pressed="false">RU</button></div>
     <div class="seg" role="group"><button id="md-learn" aria-pressed="true">Үйрөнүү</button><button id="md-exam" aria-pressed="false">Сынак</button></div>
@@ -226,6 +228,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .ach.on{background:#fff2c2;color:#6b5100}
 .mcard{position:relative}
 .mcard.m3{background:linear-gradient(135deg,#101418,#1d2733);color:#f3f5f7}.mcard.m3 p,.mcard.m3 .meta{color:#c3cad3}
+.mcard.m3 h3{padding-inline-end:44px}
 .tag3{position:absolute;top:12px;right:12px;background:var(--acc);color:#101418;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px}
 .stars{display:inline-flex;gap:2px}.stars svg{width:16px;height:16px;fill:var(--line)}.stars svg.on{fill:#f2b705}
 .xpv{color:var(--ok);font-weight:700}
@@ -277,8 +280,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .opt.ck.found{border-color:#e0a100;background:color-mix(in srgb,#ffd84a 22%,var(--card))}.opt.ck.found small{color:var(--bad)}
 .modal{position:fixed;inset:0;background:rgba(10,12,16,.7);z-index:95;display:grid;place-items:center;padding:16px}
 .mbox{background:var(--bg);border-radius:16px;padding:16px;max-width:min(980px,100%);max-height:100%;overflow:auto}.mbox img{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#101418;color:#fff;padding:12px 18px;border-radius:14px;z-index:90;display:flex;gap:8px;align-items:center;transition:transform .35s;max-width:92vw}
-#toast.on{transform:translate(-50%,0)}#toast .ai{width:22px;height:22px;fill:#ffd84a}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .35s,visibility 0s .35s;background:#101418;color:#fff;padding:12px 18px;border-radius:14px;z-index:90;display:flex;gap:8px;align-items:center;transition:transform .35s;max-width:92vw}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s}#toast .ai{width:22px;height:22px;fill:#ffd84a}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80;display:none}#confetti.on{display:block}
 .plus{color:var(--ok);margin-inline-start:6px}
 .rstars{display:inline-flex;gap:6px;margin-inline-start:18px;vertical-align:middle}.rstars svg{width:46px;height:46px;fill:var(--line)}.rstars svg.on{fill:#f2b705;animation:pop .6s cubic-bezier(.2,.8,.2,1.4) both}
@@ -301,6 +304,16 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   <div class="nav"><button class="btnA" id="res-retry"></button><button class="btn2" id="res-home"></button></div>
 </section>
 
+<style>
+.foot{border-top:1px solid var(--line);margin-top:24px;color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;gap:16px;align-items:center;padding-block:22px 28px}
+.foot img{width:72px;height:72px;flex:none;border-radius:50%;background:#fff}
+.foot b{color:var(--ink);font-size:15px}
+</style>
+<footer class="foot"><div class="wrap">
+  <img src="logo.svg" alt="Таш-Көмүр аймактык колледжинин логотиби" width="72" height="72">
+  <div><b>Таш-Көмүр аймактык колледжи</b><br><span>Таш-Кумырский региональный колледж</span><br><span>Виртуалдык устакана · Автор: Бактыбек уулу Байэл</span></div>
+</div></footer>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
@@ -320,7 +333,7 @@ const UI={
  title:L('Виртуалдык устакана: компьютер жана принтер','Виртуальная мастерская: компьютер и принтер'),
  sub:L('80 практикалык модуль: 14 3D модуль, 6 «Бузулууну тап» сценарийи: компьютерди, ноутбукту жана принтерди айландырып карап, куралды тандап, бурамаларды кармап бурайсыз. XP, жылдыздар жана күндүн миссиясы бар. Компьютерди өчүрүп, корпусун ачып тазалаңыз, бөлүктөрдү орнотуңуз, термопастаны жана картридждерди алмаштырыңыз. Ар бир аракет анимация менен көрсөтүлөт, ар бир ката түшүндүрүлөт, аягында баа коюлат.','80 практических модулей: 14 в 3D, 6 сценариев «Найди неисправность»: вращайте компьютер, ноутбук и принтер, выбирайте инструмент и откручивайте винты. Есть XP, звёзды и миссия дня. Выключите компьютер, вскройте и почистите корпус, установите комплектующие, замените термопасту и картриджи. Каждое действие показано анимацией, каждая ошибка объясняется, в конце ставится оценка.'),
  name:L('Студенттин аты-жөнү жана тайпасы','ФИО студента и группа'),
- ph:L('Мисалы: Асанов Бакыт, ПОВ-1-25','Например: Асанов Бакыт, ПОВ-1-25'),
+ ph:L('Мисалы: Асанов Бакыт','Например: Асанов Бакыт'),
  mods:L('Модулдар','Модули'),myres:L('Менин жыйынтыктарым','Мои результаты'),
  copy:L('Көчүрүү','Копировать'),copied:L('Көчүрүлдү — мугалимге жөнөтсөңүз болот','Скопировано — можно отправить преподавателю'),
  nores:L('Азырынча өтүлгөн модуль жок.','Пока нет пройденных модулей.'),
@@ -3436,7 +3449,7 @@ async function openCert(k){
    төмөнкү GS_URL ичине коюңуз. Бош калса, ушул папкадагы api.php колдонулат. */
 const GS_URL='https://script.google.com/macros/s/AKfycbw3mm1LERwNUjdz8LpQDz5ULhRUVDtjTVgZf-E2z4KuJhra8N9vfXCSGcD2ran18mitqA/exec';
 const API=GS_URL||'api.php';let ONL=false,BOARD=null;
-const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Мисалы: ПОВ-1-25','Например: ПОВ-1-25')};
+const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Тайпа: ПОВ-1-25','Группа: ПОВ-1-25')};
 function apiGet(a){return fetch(GS_URL?(GS_URL+'?a='+a):(API+'?'+a),{cache:'no-store',redirect:'follow'}).then(r=>r.ok?r.json():null)}
 function apiPing(){try{apiGet('ping').then(j=>{if(j&&j.ok){ONL=true;loadBoard()}}).catch(()=>{})}catch(e){}}
 function loadBoard(){if(!ONL)return;apiGet('board').then(j=>{if(j&&j.ok){BOARD=j;if(!$('#home').classList.contains('hide'))renderHome()}}).catch(()=>{})}
