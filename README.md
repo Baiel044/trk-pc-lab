@@ -14,6 +14,10 @@
 Рейтингди Google Таблицага туташтыруу: [google-apps-script/README-google-sheets.md](google-apps-script/README-google-sheets.md).
 Өз серверге (PHP) орнотуу: [INSTALL.txt](INSTALL.txt).
 
+## Иконкалар
+
+3D иконкалар (`img/`) — [Microsoft Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT лицензиясы (`img/LICENSE-fluent-emoji.txt`).
+
 ## Автор
 **Бактыбек уулу Байэл** — окутуучу, Таш-Көмүр аймактык колледжи (ТРК).
 
