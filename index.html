@@ -332,10 +332,27 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 </section>
 
 <style>
-.foot{border-top:1px solid var(--line);margin-top:24px;color:var(--mut);font-size:14px}
-.foot .wrap{display:flex;gap:16px;align-items:center;padding-block:22px 28px}
-.foot img{width:72px;height:72px;flex:none;border-radius:50%;background:#fff}
-.foot b{color:var(--ink);font-size:15px}
+.foot{margin-top:32px;background:linear-gradient(160deg,#0a1a78 0%,#0b1446 45%,#101418 100%);color:#c3cad3;font-size:15px;border-top:4px solid var(--acc)}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:40px 32px}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:30px 24px}#f-cats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+.fhead{display:flex;gap:14px;align-items:center}
+.fhead img{width:68px;height:68px;flex:none;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.fhead b{display:block;color:#fff;font-size:17px;line-height:1.25}.fhead span{display:block;font-size:13px;color:#a9b3c6;margin-top:2px}
+.fbrand p{margin:16px 0 14px;max-width:46ch;line-height:1.55}
+.fpills{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fpills li{font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#e6eaf5;border:1px solid rgba(255,255,255,.14)}
+.fpills li:first-child{background:var(--acc);color:#101418;border-color:var(--acc)}
+.fcol h3{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.fcol a,.fcol button{display:inline-flex;align-items:center;gap:10px;min-height:36px;padding:4px 0;background:none;border:0;border-radius:6px;color:#dfe5ff;text-decoration:none;font-weight:500;font-size:15px;text-align:start;cursor:pointer}
+.fcol a:hover,.fcol button:hover{color:var(--acc)}
+.fcol a:focus-visible,.fcol button:focus-visible,.fbar button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.fcol svg{width:18px;height:18px;flex:none;fill:currentColor;opacity:.85}
+.fbar{border-top:1px solid rgba(255,255,255,.12);font-size:13.5px;color:#a9b3c6}
+.fbar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:14px}
+.fbar button{min-height:36px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:13.5px}
+.fbar button:hover{background:rgba(255,255,255,.16)}
 </style>
 <style>
 .teach{padding-block:22px 40px}
@@ -371,10 +388,23 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   <div id="t-msg" class="tmsg" role="status" aria-live="polite"></div>
   <div id="t-out"></div>
 </section>
-<footer class="foot"><div class="wrap">
-  <img src="logo.svg" alt="Таш-Көмүр аймактык колледжинин логотиби" width="72" height="72">
-  <div><b>Таш-Көмүр аймактык колледжи</b><br><span>Таш-Кумырский региональный колледж</span><br><span id="f-auth">Виртуалдык устакана · Автор: Бактыбек уулу Байэл, окутуучу</span><br><button class="linkb" id="a-open" type="button">Автор жөнүндө</button> · <button class="linkb" id="t-open" type="button">Мугалим үчүн</button></div>
-</div></footer>
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div class="fbrand">
+      <div class="fhead"><img src="logo.svg" alt="Таш-Көмүр аймактык колледжинин логотиби" width="68" height="68"><div><b id="f-col">Таш-Көмүр аймактык колледжи</b><span id="f-col2">Таш-Кумырский региональный колледж</span></div></div>
+      <p id="f-tag"></p>
+      <ul class="fpills"><li id="f-p1">80 модуль</li><li>14 × 3D</li><li id="f-p3"></li><li>KG / RU</li></ul>
+    </div>
+    <nav class="fcol" aria-labelledby="f-h1"><h3 id="f-h1"></h3><ul id="f-cats"></ul></nav>
+    <div class="fcol"><h3 id="f-h2"></h3><ul>
+      <li><a href="https://t.me/baiel044" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.2 2.9 11.3c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.2-2.1 4.6 3.4c.8.5 1.4.2 1.6-.8l3-14.2c.3-1.3-.5-1.9-1.4-1.4zM8.6 14.1l9.7-6.1c.5-.3.9-.1.5.2l-8.3 7.5-.3 3.4z"/></svg>Telegram</a></li>
+      <li><a href="https://github.com/Baiel044" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></li>
+      <li><button id="a-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg><span id="a-open-t">Автор жөнүндө</span></button></li>
+      <li><button id="t-open" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 4 7 4s7-2.3 7-4v-3.8L12 17z"/></svg><span id="t-open-t">Мугалим үчүн</span></button></li>
+    </ul></div>
+  </div>
+  <div class="fbar"><div class="wrap"><span id="f-auth"></span><button id="f-top" type="button"></button></div></div>
+</footer>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
@@ -3167,7 +3197,7 @@ function applyLang(){
   $('#md-learn').textContent=t(UI.learn);$('#md-exam').textContent=t(UI.exam);
   $('#brand').textContent=t(UI.brand);$('#h-title').textContent=t(UI.title);$('#h-sub').textContent=t(UI.sub);
   $('#l-name').textContent=t(UI.name);$('#sname').placeholder=t(UI.ph);$('#sgroup').placeholder=t(UR.gph);$('#sgroup').setAttribute('aria-label',t(UR.grp));$('#m-title').textContent=t(UI.mods);
-  $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open').textContent=t(UX.forT);$('#a-open').textContent=t(UA.link);$('#f-auth').textContent=t(UA.foot);renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
+  $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open-t').textContent=t(UX.forT);$('#a-open-t').textContent=t(UA.link);renderFoot();renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
   $('#res-retry').textContent=t(UI.again);$('#res-home').textContent=t(UI.back);
   $('#hero-art').innerHTML=`<svg class="scene" viewBox="0 0 1000 625" role="img" aria-label="PC">${interiorV({...ALL,on:true},'')}</svg>`;
   renderHud();renderHome();
@@ -3562,7 +3592,10 @@ function rankHTML(){
 
 /* ===== автор жөнүндө ===== */
 const AUTH_MAIL='AUTHOR_EMAIL'; // ← автордун email дареги
-const UA={link:L('Автор жөнүндө','Об авторе'),foot:L('Виртуалдык устакана · Автор: Бактыбек уулу Байэл, окутуучу','Виртуальная мастерская · Автор: Бактыбек уулу Байэл, преподаватель'),
+const UFT={col:L('Таш-Көмүр аймактык колледжи','Таш-Кумырский региональный колледж'),col2:L('Таш-Кумырский региональный колледж','Таш-Көмүр аймактык колледжи'),
+ tag:L('Компьютер, ноутбук жана принтер боюнча практикалык тренажёр: 3D моделдер, «Бузулууну тап» сценарийлери жана сертификат.','Практический тренажёр по компьютеру, ноутбуку и принтеру: 3D-модели, сценарии «Найди неисправность» и сертификат.'),
+ secs:L('Бөлүмдөр','Разделы'),cont:L('Байланыш','Контакты'),mods:L('80 модуль','80 модулей'),off:L('Интернетсиз иштейт','Работает офлайн'),top:L('↑ Жогору','↑ Наверх')};
+const UA={link:L('Автор жөнүндө','Об авторе'),foot:L('ТРК · Виртуалдык устакана · Автор: Бактыбек уулу Байэл, окутуучу','ТРК · Виртуальная мастерская · Автор: Бактыбек уулу Байэл, преподаватель'),
  name:L('Бактыбек уулу Байэл','Бактыбек уулу Байэл'),role:L('Окутуучу · Таш-Көмүр аймактык колледжи','Преподаватель · Таш-Кумырский региональный колледж'),
  about:L('«Виртуалдык устакананын» автору. Тренажёр колледждин студенттери компьютер, ноутбук жана принтер менен иштөөнү практикада, коопсуз үйрөнүшү үчүн түзүлгөн. Сунуш же ката тапсаңыз, жазыңыз.','Автор «Виртуальной мастерской». Тренажёр создан, чтобы студенты колледжа безопасно отрабатывали на практике работу с компьютером, ноутбуком и принтером. Если есть предложение или нашли ошибку — напишите.'),
  mail:L('Электрондук почта','Электронная почта'),close:L('Жабуу','Закрыть')};
@@ -3581,6 +3614,14 @@ function openAbout(){
   $('#a-x').onclick=close;m.onclick=e=>{if(e.target===m)close()};$('#a-x').focus();
 }
 $('#a-open').onclick=openAbout;
+function renderFoot(){
+  $('#f-col').textContent=t(UFT.col);$('#f-col2').textContent=t(UFT.col2);$('#f-tag').textContent=t(UFT.tag);
+  $('#f-p1').textContent=t(UFT.mods);$('#f-p3').textContent=t(UFT.off);$('#f-h1').textContent=t(UFT.secs);$('#f-h2').textContent=t(UFT.cont);
+  $('#f-auth').textContent=`© ${new Date().getFullYear()} ${t(UA.foot)}`;$('#f-top').textContent=t(UFT.top);
+  $('#f-cats').innerHTML=CATS.map(([k,n])=>`<li><button type="button" data-c="${k}">${esc(t(n))}</button></li>`).join('');
+  $('#f-cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.c=b.dataset.c;F.s='all';F.q='';$('#mq').value='';renderFilt();renderGrid();show('home');$('#m-title').scrollIntoView()});
+}
+$('#f-top').onclick=()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
 /* ===== мугалим бети ===== */
 const UT={title:L('Мугалим үчүн: студенттердин жыйынтыктары','Для преподавателя: результаты студентов'),
  intro:L('Жыйынтыктар Google Таблицадан (же api.php) алынат. Ачкыч Code.gs файлындагы TEACHER_KEY (же api.php ичиндеги $TEACHER_KEY) менен бирдей болушу керек. Таблицаны Excel үчүн CSV катары жүктөп алсаңыз болот.','Результаты берутся из Google Таблицы (или api.php). Ключ должен совпадать с TEACHER_KEY в Code.gs (или $TEACHER_KEY в api.php). Таблицу можно скачать в CSV для Excel.'),
