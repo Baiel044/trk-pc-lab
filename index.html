@@ -64,6 +64,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 </style>
 <section class="hero" id="home-hero"><div class="wrap">
   <div>
+    <span class="eyebrow" id="h-eye"></span>
     <h1 id="h-title">Виртуалдык устакана: компьютер жана принтер</h1>
     <p id="h-sub"></p>
     <div class="who"><label for="sname" id="l-name"></label><input id="sname" autocomplete="name"><input id="sgroup" class="grp" autocomplete="off" maxlength="20"></div>
@@ -405,6 +406,88 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   </div>
   <div class="fbar"><div class="wrap"><span id="f-auth"></span><button id="f-top" type="button"></button></div></div>
 </footer>
+<style id="modern">
+/* ===== заманбап дизайн жана анимациялар ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--sh1:0 1px 2px rgba(12,20,60,.06),0 6px 18px rgba(12,20,60,.06);--sh2:0 4px 10px rgba(12,20,60,.08),0 22px 44px -10px rgba(10,22,120,.28)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+@keyframes aurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(5%,-4%,0) rotate(8deg)}100%{transform:translate3d(-4%,5%,0) rotate(-5deg)}}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(79,208,138,.65)}70%,100%{box-shadow:0 0 0 9px rgba(79,208,138,0)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes gshift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* башкы сап: айнек */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);transition:box-shadow .3s,border-color .3s}
+.top.scrolled{box-shadow:0 8px 28px -10px rgba(10,22,120,.25);border-bottom-color:transparent}
+.brand img,.fhead img{transition:transform .7s var(--ease)}
+.brand:hover img,.fhead img:hover{transform:rotate(-14deg) scale(1.06)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;will-change:transform;
+ background:radial-gradient(38% 46% at 18% 28%,rgba(70,100,255,.55),transparent 70%),radial-gradient(34% 44% at 82% 72%,rgba(255,216,74,.20),transparent 70%),radial-gradient(30% 40% at 62% 8%,rgba(0,180,255,.28),transparent 70%);
+ animation:aurora 18s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 20%,transparent 90%);mask-image:linear-gradient(to bottom,#000 20%,transparent 90%)}
+.hero .wrap{padding-block:44px 48px}
+.hero .wrap>div:first-child>*{animation:fadeUp .8s var(--ease) both}
+.hero .wrap>div:first-child>:nth-child(2){animation-delay:.08s}.hero .wrap>div:first-child>:nth-child(3){animation-delay:.16s}
+.hero .wrap>div:first-child>:nth-child(4){animation-delay:.24s}.hero .wrap>div:first-child>:nth-child(5){animation-delay:.32s}
+.hero h1{background:linear-gradient(180deg,#fff 30%,#c9d3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;letter-spacing:.02em;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#dfe5ff;margin-bottom:18px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:#4fd08a;animation:ping 2.2s infinite}
+#hero-art{animation:fadeUp 1s .2s var(--ease) both}
+#hero-art svg{animation:floaty 7s ease-in-out infinite;box-shadow:0 40px 70px -28px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08)}
+.who input{transition:border-color .2s,box-shadow .2s,background-color .2s}
+.who input:focus{border-color:#8f9cff;background:rgba(255,255,255,.11);box-shadow:0 0 0 4px rgba(110,130,255,.28)}
+
+/* баскычтар */
+.btnA,.btn2,.ghb,.chips button,.seg button,.menu,.fbar button{transition:transform .18s var(--ease),box-shadow .25s,background-color .25s,border-color .25s,color .25s}
+.btnA:active,.btn2:active,.ghb:active,.chips button:active,.seg button:active,.fbar button:active{transform:scale(.96)}
+.btnA{position:relative;overflow:hidden;box-shadow:0 8px 20px -10px rgba(230,170,0,.8)}
+.btnA:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(230,170,0,.95)}
+.btnA::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s var(--ease);pointer-events:none}
+.btnA:hover::after{transform:translateX(130%)}
+.btn2:hover{border-color:var(--brand);transform:translateY(-1px)}
+.ghb:hover{background:rgba(255,255,255,.16)!important;transform:translateY(-2px)}
+.chips button:hover{border-color:var(--brand)}
+.filt input{transition:border-color .2s,box-shadow .2s}
+.filt input:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 20%,transparent)}
+
+/* карточкалар */
+.bcard{box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.bcard:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.bcard.mis{background:linear-gradient(120deg,#0a1a78,#1630b8,#0b1446,#0a1a78);background-size:300% 300%;animation:gshift 12s ease infinite}
+.xpbar i,.cbar b,.rr i{transform-origin:left;animation:grow 1.2s .3s var(--ease) both}
+.cat::before{content:"";flex:none;width:6px;height:22px;border-radius:3px;background:linear-gradient(var(--brand-s),var(--acc))}
+.mcard{overflow:hidden;box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.mcard:hover{transform:translateY(-5px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--brand) 50%,transparent)}
+.mcard.m3:hover{border-color:var(--acc)}
+.mcard.done:hover{box-shadow:inset 5px 0 0 var(--ok),var(--sh2)}
+.mcard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--brand) 14%,transparent),transparent 65%)}
+.mcard.m3::after{background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,216,74,.17),transparent 65%)}
+.mcard:hover::after{opacity:1}
+.badge.go{display:inline-flex;align-items:center;gap:0;transition:background-color .25s,color .25s,gap .25s}
+.badge.go i{font-style:normal;display:inline-block;width:0;overflow:hidden;opacity:0;transition:width .25s,opacity .25s}
+.mcard:hover .badge.go{background:var(--brand-s);color:#fff;gap:6px}.mcard:hover .badge.go i{width:1em;opacity:1}
+.mcard.m3:hover .badge.go{background:var(--acc);color:#101418}
+
+/* ылдый жылганда пайда болуу */
+.rv{opacity:0}
+.rv.in{animation:fadeUp .65s var(--ease) both;animation-delay:var(--d,0s)}
+
+/* бөлүмдөр жана терезелер */
+#result:not(.hide),#teacher:not(.hide){animation:fadeUp .45s var(--ease) both}
+#run:not(.hide){animation:fadeIn .35s ease both}
+.modal:not(.hide){animation:fadeIn .25s ease both}
+.modal:not(.hide) .mbox{animation:popIn .4s var(--ease) both}
+#mcount{display:inline-block;min-width:3ch;font-variant-numeric:tabular-nums}
+.fcol a,.fcol button{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 88%;background-repeat:no-repeat;transition:color .2s,background-size .3s var(--ease)}
+.fcol a:hover,.fcol button:hover{background-size:100% 1px}
+</style>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
@@ -3163,10 +3246,10 @@ const UX={search:L('Модулду издөө…','Поиск модуля…'),
  easy:L('Жеңил','Легко'),mid:L('Орто','Средне'),hard:L('Татаал','Сложно'),min:L('мүн','мин'),diff:L('Кыйындыгы','Сложность'),menu:L('Меню','Меню'),
  offS:L('Рейтинг азыр жеткиликсиз. Интернетке туташып, кийинчерээк кайра ачыңыз.','Рейтинг сейчас недоступен. Подключитесь к интернету и откройте позже.'),
  forT:L('Мугалим үчүн','Для преподавателя'),needId:L('Рейтингге кошулуу үчүн жогоруда аты-жөнүңүздү жана тайпаңызды жазыңыз.','Чтобы попасть в рейтинг, укажите вверху ФИО и группу.'),
- home:L('Башкы бет','Главная')};
+ home:L('Башкы бет','Главная'),eye:L('80 практикалык модуль · 3D тренажёр','80 практических модулей · 3D-тренажёр')};
 const mInfo=m=>{const n=m.steps.length,min=Math.max(2,Math.round(n*(m.cat==='d3'?1:.6)));return {min,lv:min<=3?0:min<=8?1:2}};
 function card(m){const rs=st.res[m.id],stars=rs?starsOf(rs.s):-1,{min,lv}=mInfo(m);
-  return `<button class="mcard${m.cat==='d3'?' m3':''}${rs?' done':''}" data-m="${m.id}">${m.cat==='d3'?'<span class="tag3">3D</span>':''}<h3>${esc(t(m.title))}</h3><p>${esc(t(m.desc))}</p><div class="info"><span class="lvl l${lv}" title="${esc(t(UX.diff))}"><i></i><i></i><i></i>${esc(t([UX.easy,UX.mid,UX.hard][lv]))}</span><span>≈ ${min} ${esc(t(UX.min))}</span></div><div class="meta"><span>${m.steps.length} ${esc(t(UI.steps))}</span>${rs?`<span class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}">${ACHI}</svg>`).join('')}</span><span class="badge g${rs.g}">${rs.s}%</span>`:`<span class="badge">${esc(t(UI.start))}</span>`}</div></button>`}
+  return `<button class="mcard${m.cat==='d3'?' m3':''}${rs?' done':''}" data-m="${m.id}">${m.cat==='d3'?'<span class="tag3">3D</span>':''}<h3>${esc(t(m.title))}</h3><p>${esc(t(m.desc))}</p><div class="info"><span class="lvl l${lv}" title="${esc(t(UX.diff))}"><i></i><i></i><i></i>${esc(t([UX.easy,UX.mid,UX.hard][lv]))}</span><span>≈ ${min} ${esc(t(UX.min))}</span></div><div class="meta"><span>${m.steps.length} ${esc(t(UI.steps))}</span>${rs?`<span class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}">${ACHI}</svg>`).join('')}</span><span class="badge g${rs.g}">${rs.s}%</span>`:`<span class="badge go">${esc(t(UI.start))}<i aria-hidden="true">→</i></span>`}</div></button>`}
 function renderFilt(){
   $('#mq').placeholder=t(UX.search);$('#mq').setAttribute('aria-label',t(UX.search));
   $('#mf').innerHTML=['all','todo','done'].map(k=>`<button data-f="${k}" aria-pressed="${F.s===k}">${esc(t(UX[k]))}</button>`).join('');
@@ -3174,7 +3257,10 @@ function renderFilt(){
   $('#mf').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.s=b.dataset.f;renderFilt();renderGrid()});
   $('#mc').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.c=b.dataset.c;renderFilt();renderGrid()});
 }
-function renderGrid(){
+const RV=!RM&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;RV.unobserve(el);el.classList.add('in');el.addEventListener('animationend',()=>el.classList.remove('rv','in'),{once:true})}),{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
+function reveal(root,sel){if(!RV)return;root.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*70+'ms');RV.observe(el)})}
+let bandShown=false;
+function renderGrid(quiet){
   const q=F.q.trim().toLowerCase();let found=0;
   const ok=m=>(F.c==='all'||m.cat===F.c)&&(F.s==='all'||(F.s==='done'?!!st.res[m.id]:!st.res[m.id]))&&(!q||[t(m.title),t(m.desc),m.title.kg||'',m.title.ru||''].join(' ').toLowerCase().includes(q));
   const html=CATS.map(([k,n])=>{const ms=M.filter(m=>m.cat===k&&ok(m));if(!ms.length)return '';found+=ms.length;const [d,tot]=catDone(k);return `<h3 class="cat">${esc(t(n))} <span>${d}/${tot} ${esc(t(UC.prog))}</span>${d===tot?`<button class="btnA cert" data-c="${k}">${esc(t(UC.get))}</button>`:`<i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i>`}</h3><div class="grid">${ms.map(card).join('')}</div>`}).join('');
@@ -3182,6 +3268,7 @@ function renderGrid(){
   $('#mcount').textContent=(q||F.s!=='all'||F.c!=='all')?`${found} / ${M.length}`:`${M.length}`;
   $('#grid').querySelectorAll('.cert').forEach(b=>b.onclick=()=>openCert(b.dataset.c));
   $('#grid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{sfx('click');start(b.dataset.m)});
+  if(!quiet)$('#grid').querySelectorAll('.grid').forEach(g=>reveal(g,'.mcard'));
 }
 function renderCta(){
   const lm=st.last&&M.find(m=>m.id===st.last);
@@ -3195,7 +3282,7 @@ function applyLang(){
   $('#md-learn').setAttribute('aria-pressed',!st.exam);$('#md-exam').setAttribute('aria-pressed',st.exam);
   document.body.classList.toggle('exam',st.exam);
   $('#md-learn').textContent=t(UI.learn);$('#md-exam').textContent=t(UI.exam);
-  $('#brand').textContent=t(UI.brand);$('#h-title').textContent=t(UI.title);$('#h-sub').textContent=t(UI.sub);
+  $('#brand').textContent=t(UI.brand);$('#h-title').textContent=t(UI.title);$('#h-eye').textContent=t(UX.eye);$('#h-sub').textContent=t(UI.sub);
   $('#l-name').textContent=t(UI.name);$('#sname').placeholder=t(UI.ph);$('#sgroup').placeholder=t(UR.gph);$('#sgroup').setAttribute('aria-label',t(UR.grp));$('#m-title').textContent=t(UI.mods);
   $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open-t').textContent=t(UX.forT);$('#a-open-t').textContent=t(UA.link);renderFoot();renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
   $('#res-retry').textContent=t(UI.again);$('#res-home').textContent=t(UI.back);
@@ -3206,6 +3293,7 @@ function applyLang(){
 }
 function renderHome(){
   renderGrid();renderCta();
+  if(!bandShown){bandShown=true;reveal($('#band'),'.bcard')}
   const xp=st.xp||0,i=lvOf(xp),nx=LV[i+1]?LV[i+1][0]:xp,pv=LV[i][0],pc=nx>pv?Math.round((xp-pv)/(nx-pv)*100):100,best=(st.mis||{})[daySeed()];
   $('#band').innerHTML=`<div class="bcard mis"><h3>${esc(t(UG.mis))}</h3><p>${esc(t(UG.misD))}</p><div class="brow"><button class="btnA" id="mis-go">${esc(t(UG.misGo))}</button>${best!=null?`<span class="note">${esc(t(UG.misBest))}: ${best}/10</span>`:''}</div></div>
    <div class="bcard"><h3>${esc(t(LV[i][1]))}</h3><p class="big2">${xp} XP</p><div class="xpbar"><i style="width:${pc}%"></i></div><p class="note">${LV[i+1]?`${nx-xp} XP → ${esc(t(LV[i+1][1]))}`:''}</p></div>
@@ -3667,7 +3755,9 @@ $('#t-form').onsubmit=teachLoad;
 $('#t-open').onclick=()=>{show('teacher');history.replaceState(null,'','#teacher');$('#t-key').focus()};
 $('#t-back').onclick=()=>{show('home');history.replaceState(null,'',location.pathname+location.search)};
 $('#menu').onclick=()=>{const o=$('.top').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
-$('#mq').oninput=e=>{F.q=e.target.value;renderGrid()};
+$('#mq').oninput=e=>{F.q=e.target.value;renderGrid(true)};
+$('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.mcard');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+{const tp=$('.top'),onS=()=>tp.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS()}
 
 document.getElementById('defs').innerHTML=DEFS;
 apiPing();
