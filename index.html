@@ -2,7 +2,7 @@
 <html lang="ky">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Виртуалдык устакана: компьютер жана принтер</title>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 80 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -106,17 +106,20 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .mcard.done{box-shadow:inset 5px 0 0 var(--ok)}
 </style>
 <main class="wrap mods" id="home">
-  <div id="band" class="band"></div>
-  <div class="mhead"><h2 id="m-title">Модулдар</h2><span class="note" id="mcount" aria-live="polite"></span></div>
+  <div id="strip" class="strip"></div>
+  <div class="mhead"><button class="btn2 back hide" id="m-back" type="button"></button><h2 id="m-title">Модулдар</h2><span class="note" id="mcount" aria-live="polite"></span></div>
   <div class="filt" role="search"><input id="mq" type="search" autocomplete="off"><div class="seg" role="group" id="mf"></div></div>
-  <div class="chips" role="group" id="mc"></div>
   <div id="grid"></div>
+</main>
+<section class="wrap prog hide" id="prog" aria-labelledby="p-title">
+  <div class="rhead"><h2 id="p-title"></h2><button class="btn2" id="p-back" type="button"></button></div>
+  <div id="band" class="band"></div>
   <div class="res">
     <h3 id="r-title"></h3>
     <pre id="r-text"></pre>
     <button class="btn2" id="r-copy"></button> <span class="note" id="r-note"></span>
   </div>
-</main>
+</section>
 
 <style>
 .run{padding-block:16px 40px}
@@ -477,7 +480,7 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 
 /* ылдый жылганда пайда болуу */
 .rv{opacity:0}
-.rv.in{animation:fadeUp .65s var(--ease) both;animation-delay:var(--d,0s)}
+.rv.in{animation:fadeUp .5s var(--ease) both;animation-delay:var(--d,0s)}
 
 /* бөлүмдөр жана терезелер */
 #result:not(.hide),#teacher:not(.hide){animation:fadeUp .45s var(--ease) both}
@@ -488,6 +491,109 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .fcol a,.fcol button{background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 88%;background-repeat:no-repeat;transition:color .2s,background-size .3s var(--ease)}
 .fcol a:hover,.fcol button:hover{background-size:100% 1px}
 </style>
+<style id="mobile">
+/* ===== телефон ===== */
+button,a,input,.mcard{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.seeall{display:none}
+#fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:var(--brand-s);color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(10,22,140,.6);opacity:0;transform:translateY(16px) scale(.8);pointer-events:none;transition:opacity .25s,transform .25s var(--ease)}
+#fab.on{opacity:1;transform:none;pointer-events:auto}
+body.running #fab{display:none}
+@media (hover:none){
+ .mcard:hover,.bcard:hover,.btnA:hover,.btn2:hover,.ghb:hover{transform:none}
+ .mcard:hover{box-shadow:var(--sh1);border-color:transparent}.mcard.done:hover{box-shadow:inset 5px 0 0 var(--ok),var(--sh1)}
+ .mcard:hover::after{opacity:0}.mcard:hover .badge.go{background:var(--line);color:var(--ink);gap:0}.mcard:hover .badge.go i{width:0;opacity:0}
+ .mcard.m3:hover .badge.go{background:var(--line);color:var(--ink)}
+ .mcard:active{transform:scale(.98);transition-duration:.1s}
+ .btnA::after{display:none}
+}
+@media (pointer:coarse){
+ .hud button,.chips button,.seg button,.fcol a,.fcol button,.fbar button,.menu{min-height:44px}
+ .hud button{min-width:44px}
+}
+@media(max-width:640px){
+ .top{padding-top:env(safe-area-inset-top)}
+ .top .wrap{padding-block:8px;gap:8px}
+ .brand img{width:40px;height:40px}
+ .hero .wrap{padding-block:26px 30px;gap:18px}
+ .hero h1{font-size:clamp(28px,8.4vw,36px)}
+ .hero p{margin:12px 0 16px;font-size:15.5px}
+ .eyebrow{font-size:12px;margin-bottom:14px}
+ .who{gap:10px}.who input,.who .grp{flex:1 1 100%}
+ .cta{flex-direction:column}.cta>button{width:100%;justify-content:center;text-align:center}
+ .mods{padding-block:20px}
+ /* жогорку карталар: капталга сүрүлөт */
+ .band{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 22px;padding:2px 16px 12px;scrollbar-width:none;align-items:flex-start}
+ .band::-webkit-scrollbar,#grid.rail .grid::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+ .band>.bcard{flex:0 0 86%;scroll-snap-align:center;min-height:190px}
+ .mhead h2{font-size:22px}
+ .filt{gap:8px}.filt .seg{width:100%}.filt .seg button{flex:1}
+ .chips{margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+ /* модулдар: категория боюнча сүрүлүүчү тилке */
+ #grid.rail .grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px;scroll-padding-inline:16px;scrollbar-width:none}
+ #grid.rail .mcard{flex:0 0 84%;scroll-snap-align:start}
+ #grid.rail .seeall{display:inline-flex;margin-inline-start:auto;min-height:36px;padding:6px 12px;border-radius:999px;background:none;border:1px solid var(--line);color:var(--brand);font-weight:700;font-size:13.5px;white-space:nowrap}
+ #grid.rail .cat .cbar{display:none}
+ .cat{font-size:18px;margin:18px 0 10px}
+ .mcard{padding:16px;gap:8px}.mcard h3{font-size:17px}
+ .mcard p{font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ /* модуль жана башка бөлүмдөр */
+ .rhead{flex-direction:column-reverse;align-items:flex-start;gap:8px}
+ .rhead .btn2{min-height:40px;padding:6px 14px;font-size:14px}
+ .rhead h2{font-size:21px}
+ .stat{flex-wrap:wrap;gap:4px 14px}
+ .q{font-size:17px}
+ .opt{padding:14px;font-size:15.5px}
+ #run .nav{position:sticky;bottom:0;z-index:20;margin:14px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+ #run .nav .btnA{width:100%;min-height:52px;font-size:17px}
+ .res .btn2,#result .nav button{flex:1}
+ .tform>*{flex:1 1 100%}.tform .btnA{width:100%}
+ .mbox.about{padding:20px}
+}
+</style>
+<style id="ia">
+/* ===== жаңы түзүлүш: бөлүмдөр, прогресс тилкеси ===== */
+.prog{padding-block:22px 40px}.prog .rhead{margin-bottom:16px}.prog h2{font-size:clamp(24px,3.4vw,32px)}
+.mhead{align-items:center}.mhead .back{min-height:38px;padding:6px 14px;font-size:14px}
+.strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin:4px 0 34px}
+.s-card{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sh1);display:flex;flex-direction:column;gap:6px;text-align:start;border:2px solid transparent;min-height:0}
+.s-lv .lvp{align-self:flex-start;background:var(--acc);color:#101418;font-weight:800;font-size:13px;border-radius:8px;padding:2px 10px}
+.s-lv b{font-size:26px;font-weight:800;line-height:1.1}.s-lv .xpbar{margin:2px 0}.s-lv .note{margin:0;font-size:13px}
+.s-mis{flex-direction:row;align-items:center;justify-content:space-between;gap:14px;color:#f3f5f7;background:linear-gradient(120deg,#0a1a78,#1630b8,#0b1446,#0a1a78);background-size:300% 300%;animation:gshift 12s ease infinite}
+.s-mis b{font-size:18px}.s-mis small{display:block;color:#c3cad3;font-size:14px;margin-top:4px;line-height:1.4}.s-mis .btnA{flex:none}
+.s-prog{flex-direction:row;align-items:center;gap:14px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .25s}
+.s-prog:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.s-prog b{display:block;font-size:16px}.s-prog small{display:block;color:var(--mut);font-size:13.5px;margin-top:2px;line-height:1.35}
+.trophy{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:#fff2c2;color:#a07400}.trophy svg{width:24px;height:24px}
+.tgo{margin-inline-start:auto;align-self:center;font-size:20px;color:var(--mut);transition:transform .25s var(--ease),color .25s}
+.s-prog:hover .tgo,.tile:hover .tgo{transform:translateX(4px);color:var(--brand)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.tile{position:relative;display:flex;gap:16px;align-items:flex-start;text-align:start;background:var(--card);border:2px solid transparent;border-radius:18px;padding:20px;box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+.ticon{flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand-s) 13%,var(--bg));color:var(--brand)}.ticon svg{width:28px;height:28px}
+.tbody{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tbody b{font-size:18px;line-height:1.25}.tbody small{color:var(--mut);font-size:14.5px;line-height:1.45}
+.tmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mut);margin-top:4px}
+.tile .cbar,.chead .cbar{flex:none;width:100%;margin:2px 0 0}
+.tile.t3{grid-column:1/-1;background:linear-gradient(135deg,#0b1446,#13227a);color:#f3f5f7}
+.tile.t3 small,.tile.t3 .tmeta,.tile.t3 .tgo{color:#c3cad3}.tile.t3:hover{border-color:var(--acc)}.tile.t3:hover .tgo{color:var(--acc)}
+.tile.t3 .ticon{background:rgba(255,216,74,.16);color:var(--acc)}.tile.t3 .cbar{background:rgba(255,255,255,.16)}
+.tile.full{box-shadow:inset 5px 0 0 var(--ok),var(--sh1)}
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 16px}.chead .cbar{width:220px}.chead .cert{min-height:38px;padding:6px 14px;font-size:14px}
+@media(max-width:900px){.strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.s-mis{grid-column:1/-1;order:-1}}
+@media (hover:none){.tile:hover,.s-prog:hover{transform:none;box-shadow:var(--sh1);border-color:transparent}.tile.t3:hover{border-color:transparent}.tile:active,.s-prog:active{transform:scale(.98)}}
+@media(max-width:640px){
+ .strip{gap:10px;margin-bottom:26px}.s-card{padding:14px}.s-lv b{font-size:22px}
+ .s-mis{flex-direction:column;align-items:stretch}.s-mis .btnA{width:100%}
+ .s-prog{flex-direction:column;align-items:flex-start;gap:8px}.s-prog small{display:none}.s-prog .tgo{display:none}.trophy{width:38px;height:38px}
+ .tile{padding:16px;gap:14px}.ticon{width:46px;height:46px;border-radius:13px}.ticon svg{width:24px;height:24px}
+ .tbody b{font-size:17px}.tbody small{font-size:14px}.tile .tgo{display:none}
+ .mhead .back{min-height:40px}
+ .chead .cbar{width:100%}
+ #prog .band{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible;margin:0 0 22px;padding:0}
+ #prog .band>.bcard{min-height:0}
+}
+</style>
+<button id="fab" type="button" aria-label="Жогору">↑</button>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
@@ -3224,7 +3330,7 @@ function confetti(){if(RM)return;const cv=$('#confetti'),g=cv.getContext('2d');c
   const P=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,c:['#ffd84a','#2f6fdf','#4fd08a','#ff5a4f','#d81b7a'][Math.random()*5|0]}));
   let n=0;const step=()=>{g.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-5,-3,10,6);g.restore()});if(++n<170)requestAnimationFrame(step);else{g.clearRect(0,0,cv.width,cv.height);cv.classList.remove('on')}};step()}
 function checkAch(){st.ach=st.ach||{};ACH.forEach(([id,n])=>{if(!st.ach[id]&&ACH.find(a=>a[0]===id)[3]()){st.ach[id]=1;save();setTimeout(()=>{sfx('ach');toast(`<svg viewBox="0 0 24 24" class="ai">${ACHI}</svg><b>${esc(t(UG.newAch))}</b> ${esc(t(n))}`)},900)}})}
-function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button>`;$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')}}
+function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button>`;$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')};{const lv=$('#hud .lv');lv.tabIndex=0;lv.setAttribute('role','link');lv.title=t(UX.myprog);lv.style.cursor='pointer';lv.onclick=()=>go('#progress');lv.onkeydown=e=>{if(e.key==='Enter')go('#progress')}}}
 const daySeed=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 function mission(){
   const R_=rng(daySeed()),pool=[];M.forEach(m=>{if(m.cat==='d3'||m.cat==='diag')return;m.steps.forEach((s,k)=>{if(s.type==='choice'&&s.opts.length)pool.push({...s,_mod:m,_k:k})})});
@@ -3242,38 +3348,79 @@ const toolOf=s=>s.tool||(s.type==='spots'&&s.hot.some(h=>/screw/.test(h.anim||''
 const F={q:'',s:'all',c:'all'};
 const UX={search:L('Модулду издөө…','Поиск модуля…'),all:L('Баары','Все'),todo:L('Өтүлө элек','Не пройдены'),done:L('Өтүлгөн','Пройдены'),
  none:L('Эч нерсе табылган жок. Издөөнү же чыпканы өзгөртүп көрүңүз.','Ничего не найдено. Измените запрос или фильтр.'),
- go:L('Модулдарга өтүү ↓','К модулям ↓'),cont:L('Улантуу:','Продолжить:'),
+ go:L('Бөлүмдөрдү көрүү ↓','К разделам ↓'),cont:L('Улантуу:','Продолжить:'),
  easy:L('Жеңил','Легко'),mid:L('Орто','Средне'),hard:L('Татаал','Сложно'),min:L('мүн','мин'),diff:L('Кыйындыгы','Сложность'),menu:L('Меню','Меню'),
  offS:L('Рейтинг азыр жеткиликсиз. Интернетке туташып, кийинчерээк кайра ачыңыз.','Рейтинг сейчас недоступен. Подключитесь к интернету и откройте позже.'),
  forT:L('Мугалим үчүн','Для преподавателя'),needId:L('Рейтингге кошулуу үчүн жогоруда аты-жөнүңүздү жана тайпаңызды жазыңыз.','Чтобы попасть в рейтинг, укажите вверху ФИО и группу.'),
- home:L('Башкы бет','Главная'),eye:L('80 практикалык модуль · 3D тренажёр','80 практических модулей · 3D-тренажёр')};
+ home:L('Башкы бет','Главная'),eye:L('80 практикалык модуль · 3D тренажёр','80 практических модулей · 3D-тренажёр'),seeall:L('Баары','Все'),up:L('Жогору','Наверх'),
+ secs:L('Бөлүмдөр','Разделы'),modsW:L('модуль','модулей'),results:L('Издөөнүн жыйынтыгы','Результаты поиска'),back2:L('← Бөлүмдөр','← Разделы'),
+ myprog:L('Менин прогрессим','Мой прогресс'),progD:L('рейтинг жана жыйынтыктар','рейтинг и результаты'),achW:L('жетишкендик','достижений')};
+const SVGI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const CICON={d3:SVGI('<path d="M12 2.5 3.5 7.2v9.6L12 21.5l8.5-4.7V7.2z"/><path d="M3.5 7.2 12 12l8.5-4.8M12 12v9.5"/>'),
+ diag:SVGI('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.3v3.7M10.5 13.6v.01"/>'),
+ pc:SVGI('<rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M9.5 6.5h5M9.5 9.5h5"/><circle cx="12" cy="16" r="1.5"/>'),
+ lap:SVGI('<rect x="4.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M2 19.5h20"/>'),
+ print:SVGI('<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>'),
+ net:SVGI('<rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5V12M5.5 16.5V12h13v4.5"/>'),
+ soft:SVGI('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8.5h18M8 14l2.5 2.5L16 11"/>')};
+const CDESC={d3:L('Компьютерди, ноутбукту жана принтерди 3D моделде ачып, оңдоп, чогултуу','Разборка, ремонт и сборка ПК, ноутбука и принтера в 3D'),
+ diag:L('Белгилери боюнча бузулуунун себебин табуу','Поиск причины неисправности по симптомам'),
+ pc:L('Бөлүктөрдү орнотуу, тазалоо, диагностика жана коопсуздук','Установка комплектующих, чистка, диагностика и безопасность'),
+ lap:L('RAM, SSD, батарея, тазалоо жана заряд көйгөйлөрү','RAM, SSD, батарея, чистка и проблемы с зарядкой'),
+ print:L('Картридж, сыя, тыгылган кагаз, орнотуу жана сканерлөө','Картридж, чернила, замятие бумаги, установка и сканирование'),
+ net:L('Кабель кысуу, роутер, IP, Wi‑Fi жана DHCP/DNS','Обжим кабеля, роутер, IP, Wi‑Fi и DHCP/DNS'),
+ soft:L('Windows орнотуу, драйверлер, дисктер, коопсуздук жана BIOS','Установка Windows, драйверы, диски, безопасность и BIOS')};
 const mInfo=m=>{const n=m.steps.length,min=Math.max(2,Math.round(n*(m.cat==='d3'?1:.6)));return {min,lv:min<=3?0:min<=8?1:2}};
 function card(m){const rs=st.res[m.id],stars=rs?starsOf(rs.s):-1,{min,lv}=mInfo(m);
   return `<button class="mcard${m.cat==='d3'?' m3':''}${rs?' done':''}" data-m="${m.id}">${m.cat==='d3'?'<span class="tag3">3D</span>':''}<h3>${esc(t(m.title))}</h3><p>${esc(t(m.desc))}</p><div class="info"><span class="lvl l${lv}" title="${esc(t(UX.diff))}"><i></i><i></i><i></i>${esc(t([UX.easy,UX.mid,UX.hard][lv]))}</span><span>≈ ${min} ${esc(t(UX.min))}</span></div><div class="meta"><span>${m.steps.length} ${esc(t(UI.steps))}</span>${rs?`<span class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}">${ACHI}</svg>`).join('')}</span><span class="badge g${rs.g}">${rs.s}%</span>`:`<span class="badge go">${esc(t(UI.start))}<i aria-hidden="true">→</i></span>`}</div></button>`}
 function renderFilt(){
   $('#mq').placeholder=t(UX.search);$('#mq').setAttribute('aria-label',t(UX.search));
   $('#mf').innerHTML=['all','todo','done'].map(k=>`<button data-f="${k}" aria-pressed="${F.s===k}">${esc(t(UX[k]))}</button>`).join('');
-  $('#mc').innerHTML=[['all',UX.all],...CATS].map(([k,n])=>`<button data-c="${k}" aria-pressed="${F.c===k}">${esc(t(n))}</button>`).join('');
   $('#mf').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.s=b.dataset.f;renderFilt();renderGrid()});
-  $('#mc').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.c=b.dataset.c;renderFilt();renderGrid()});
 }
 const RV=!RM&&'IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;RV.unobserve(el);el.classList.add('in');el.addEventListener('animationend',()=>el.classList.remove('rv','in'),{once:true})}),{rootMargin:'0px 0px -6% 0px',threshold:.06}):null;
-function reveal(root,sel){if(!RV)return;root.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*70+'ms');RV.observe(el)})}
+function reveal(root,sel){if(!RV)return;root.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');el.style.setProperty('--d',(i%4)*50+'ms');RV.observe(el)})}
 let bandShown=false;
 function renderGrid(quiet){
-  const q=F.q.trim().toLowerCase();let found=0;
-  const ok=m=>(F.c==='all'||m.cat===F.c)&&(F.s==='all'||(F.s==='done'?!!st.res[m.id]:!st.res[m.id]))&&(!q||[t(m.title),t(m.desc),m.title.kg||'',m.title.ru||''].join(' ').toLowerCase().includes(q));
-  const html=CATS.map(([k,n])=>{const ms=M.filter(m=>m.cat===k&&ok(m));if(!ms.length)return '';found+=ms.length;const [d,tot]=catDone(k);return `<h3 class="cat">${esc(t(n))} <span>${d}/${tot} ${esc(t(UC.prog))}</span>${d===tot?`<button class="btnA cert" data-c="${k}">${esc(t(UC.get))}</button>`:`<i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i>`}</h3><div class="grid">${ms.map(card).join('')}</div>`}).join('');
-  $('#grid').innerHTML=html||`<p class="empty">${esc(t(UX.none))}</p>`;
-  $('#mcount').textContent=(q||F.s!=='all'||F.c!=='all')?`${found} / ${M.length}`:`${M.length}`;
+  const q=F.q.trim().toLowerCase(),mode=q?'search':(F.c==='all'?'tiles':'cat');
+  $('#m-back').classList.toggle('hide',mode!=='cat');$('#mf').classList.toggle('hide',mode==='tiles');$('#grid').classList.remove('rail');
+  if(mode==='tiles'){
+    $('#m-title').textContent=t(UX.secs);$('#mcount').textContent=`${M.length} ${t(UX.modsW)}`;
+    $('#grid').innerHTML=`<div class="tiles">${CATS.map(([k,n])=>{const [d,tot]=catDone(k);return `<button class="tile${k==='d3'?' t3':''}${d===tot?' full':''}" type="button" data-c="${k}"><span class="ticon">${CICON[k]||''}</span><span class="tbody"><b>${esc(t(n))}</b><small>${esc(t(CDESC[k]||''))}</small><span class="tmeta"><span>${tot} ${esc(t(UX.modsW))}</span><span>${d}/${tot} ${esc(t(UC.prog))}</span></span><i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i></span><span class="tgo" aria-hidden="true">→</span></button>`}).join('')}</div>`;
+    $('#grid').querySelectorAll('.tile').forEach(b=>b.onclick=()=>{sfx('click');go('#c-'+b.dataset.c)});
+    if(!quiet)reveal($('#grid .tiles'),'.tile');
+    return;
+  }
+  let found=0;
+  const ok=m=>(mode==='search'||m.cat===F.c)&&(F.s==='all'||(F.s==='done'?!!st.res[m.id]:!st.res[m.id]))&&(!q||[t(m.title),t(m.desc),m.title.kg||'',m.title.ru||''].join(' ').toLowerCase().includes(q));
+  let html;
+  if(mode==='cat'){
+    const cat=CATS.find(c=>c[0]===F.c),ms=M.filter(ok),[d,tot]=catDone(F.c);found=ms.length;
+    $('#m-title').textContent=t(cat[1]);
+    html=`<div class="chead"><span class="note">${d}/${tot} ${esc(t(UC.prog))}</span>${d===tot?`<button class="btnA cert" data-c="${F.c}">${esc(t(UC.get))}</button>`:''}<i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i></div>`+(ms.length?`<div class="grid">${ms.map(card).join('')}</div>`:'');
+    if(!ms.length)html+=`<p class="empty">${esc(t(UX.none))}</p>`;
+  }else{
+    $('#m-title').textContent=t(UX.results);
+    html=CATS.map(([k,n])=>{const ms=M.filter(m=>m.cat===k&&ok(m));if(!ms.length)return '';found+=ms.length;return `<h3 class="cat">${esc(t(n))} <span>${ms.length}</span></h3><div class="grid">${ms.map(card).join('')}</div>`}).join('')||`<p class="empty">${esc(t(UX.none))}</p>`;
+  }
+  $('#grid').innerHTML=html;
+  $('#mcount').textContent=mode==='cat'&&F.s==='all'?`${found} ${t(UX.modsW)}`:`${found} / ${mode==='cat'?catDone(F.c)[1]:M.length}`;
   $('#grid').querySelectorAll('.cert').forEach(b=>b.onclick=()=>openCert(b.dataset.c));
   $('#grid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{sfx('click');start(b.dataset.m)});
   if(!quiet)$('#grid').querySelectorAll('.grid').forEach(g=>reveal(g,'.mcard'));
 }
+function renderStrip(){
+  const xp=st.xp||0,i=lvOf(xp),nx=LV[i+1]?LV[i+1][0]:xp,pv=LV[i][0],pc=nx>pv?Math.round((xp-pv)/(nx-pv)*100):100,na=Object.keys(st.ach||{}).length;
+  $('#strip').innerHTML=`<div class="s-card s-lv"><span class="lvp">${esc(t(LV[i][1]))}</span><b>${xp} XP</b><div class="xpbar"><i style="width:${pc}%"></i></div><p class="note">${LV[i+1]?`${nx-xp} XP → ${esc(t(LV[i+1][1]))}`:''}</p></div>
+  <div class="s-card s-mis"><div><b>${esc(t(UG.mis))}</b><small>${esc(t(UG.misD))}</small></div><button class="btnA" id="mis-go2" type="button">${esc(t(UG.misGo))}</button></div>
+  <button class="s-card s-prog" id="go-prog" type="button"><span class="trophy"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ACHI}</svg></span><span><b>${esc(t(UX.myprog))}</b><small>${na}/${ACH.length} ${esc(t(UX.achW))} · ${esc(t(UX.progD))}</small></span><span class="tgo" aria-hidden="true">→</span></button>`;
+  $('#mis-go2').onclick=()=>{sfx('click');startM(mission())};
+  $('#go-prog').onclick=()=>{sfx('click');go('#progress')};
+}
 function renderCta(){
   const lm=st.last&&M.find(m=>m.id===st.last);
   $('#h-cta').innerHTML=`<button class="btnA" id="go-mods">${esc(t(UX.go))}</button>${lm?`<button class="ghb" id="go-last">▶ ${esc(t(UX.cont))} <b>${esc(t(lm.title))}</b></button>`:''}`;
-  $('#go-mods').onclick=()=>$('#m-title').scrollIntoView({behavior:RM?'auto':'smooth'});
+  $('#go-mods').onclick=()=>{if(F.c!=='all'||F.q){F.q='';$('#mq').value='';go('')}$('#m-title').scrollIntoView({behavior:RM?'auto':'smooth'})};
   if(lm)$('#go-last').onclick=()=>{sfx('click');start(lm.id)};
 }
 function applyLang(){
@@ -3284,7 +3431,7 @@ function applyLang(){
   $('#md-learn').textContent=t(UI.learn);$('#md-exam').textContent=t(UI.exam);
   $('#brand').textContent=t(UI.brand);$('#h-title').textContent=t(UI.title);$('#h-eye').textContent=t(UX.eye);$('#h-sub').textContent=t(UI.sub);
   $('#l-name').textContent=t(UI.name);$('#sname').placeholder=t(UI.ph);$('#sgroup').placeholder=t(UR.gph);$('#sgroup').setAttribute('aria-label',t(UR.grp));$('#m-title').textContent=t(UI.mods);
-  $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open-t').textContent=t(UX.forT);$('#a-open-t').textContent=t(UA.link);renderFoot();renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
+  $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open-t').textContent=t(UX.forT);$('#m-back').textContent=t(UX.back2);$('#p-back').textContent=t(UX.back2);$('#p-title').textContent=t(UX.myprog);$('#fab').setAttribute('aria-label',t(UX.up));$('#a-open-t').textContent=t(UA.link);renderFoot();renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
   $('#res-retry').textContent=t(UI.again);$('#res-home').textContent=t(UI.back);
   $('#hero-art').innerHTML=`<svg class="scene" viewBox="0 0 1000 625" role="img" aria-label="PC">${interiorV({...ALL,on:true},'')}</svg>`;
   renderHud();renderHome();
@@ -3292,7 +3439,7 @@ function applyLang(){
   if(R&&!$('#result').classList.contains('hide'))renderResult();
 }
 function renderHome(){
-  renderGrid();renderCta();
+  renderGrid();renderCta();renderStrip();
   if(!bandShown){bandShown=true;reveal($('#band'),'.bcard')}
   const xp=st.xp||0,i=lvOf(xp),nx=LV[i+1]?LV[i+1][0]:xp,pv=LV[i][0],pc=nx>pv?Math.round((xp-pv)/(nx-pv)*100):100,best=(st.mis||{})[daySeed()];
   $('#band').innerHTML=`<div class="bcard mis"><h3>${esc(t(UG.mis))}</h3><p>${esc(t(UG.misD))}</p><div class="brow"><button class="btnA" id="mis-go">${esc(t(UG.misGo))}</button>${best!=null?`<span class="note">${esc(t(UG.misBest))}: ${best}/10</span>`:''}</div></div>
@@ -3307,9 +3454,9 @@ function resText(){
   if(!done.length)return t(UI.nores);
   return `${t(UI.student)}: ${st.name||'—'}${st.group?' ('+st.group+')':''} · ${t(LV[lvOf(st.xp||0)][1])} · ${st.xp||0} XP\n`+done.map(m=>{const rs=st.res[m.id];return `• ${t(m.title)} — ${rs.s}% (${t(UI.grade).toLowerCase()} ${rs.g}), ${rs.d}${rs.x?' · '+t(UI.exam):''}`}).join('\n');
 }
-function show(id){$('.top').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');['home','home-hero','run','result','teacher'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0)}
+function show(id){$('.top').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');document.body.classList.toggle('running',id==='run');['home','home-hero','run','result','teacher','prog'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0);if(id==='home'&&F.c!=='all'&&!F.q)$('#m-title').scrollIntoView({behavior:'instant'})}
 function start(id){startM(M.find(x=>x.id===id))}
-function startM(m){if(!m.mission&&m.id){st.last=m.id;save()}if(m.gen)m={...m,steps:m.gen()};R={m,i:0,mist:[],seen:new Set(),v:m.init(),tool:'hand',xp:0,t0:Date.now(),lives:3,ok:0,runId:++runN};show('run');renderStep();clearInterval(tick);tick=setInterval(updStat,1000)}
+function startM(m){if(location.hash!=='#run')history.pushState(null,'','#run');if(!m.mission&&m.id){st.last=m.id;save()}if(m.gen)m={...m,steps:m.gen()};R={m,i:0,mist:[],seen:new Set(),v:m.init(),tool:'hand',xp:0,t0:Date.now(),lives:3,ok:0,runId:++runN};show('run');renderStep();clearInterval(tick);tick=setInterval(updStat,1000)}
 const cur=()=>R.m.steps[R.i];
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function updStat(){if(!R)return;const sec=Math.round((Date.now()-R.t0)/1000);
@@ -3537,8 +3684,8 @@ function renderResult(){
   $('#res-list').classList.toggle('hide',!R.mist.length);
 }
 $('#res-retry').onclick=()=>{sfx('click');R.m.mission?startM(mission()):start(R.m.id)};
-$('#res-home').onclick=()=>{show('home');renderHome()};
-$('#run-back').onclick=()=>{clearInterval(tmpTimer);show('home');renderHome()};
+$('#res-home').onclick=()=>leaveRun();
+$('#run-back').onclick=()=>leaveRun();
 $('#lg-kg').onclick=()=>{st.lang='kg';save();applyLang()};
 $('#lg-ru').onclick=()=>{st.lang='ru';save();applyLang()};
 $('#md-learn').onclick=()=>{st.exam=false;save();applyLang()};
@@ -3707,7 +3854,7 @@ function renderFoot(){
   $('#f-p1').textContent=t(UFT.mods);$('#f-p3').textContent=t(UFT.off);$('#f-h1').textContent=t(UFT.secs);$('#f-h2').textContent=t(UFT.cont);
   $('#f-auth').textContent=`© ${new Date().getFullYear()} ${t(UA.foot)}`;$('#f-top').textContent=t(UFT.top);
   $('#f-cats').innerHTML=CATS.map(([k,n])=>`<li><button type="button" data-c="${k}">${esc(t(n))}</button></li>`).join('');
-  $('#f-cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.c=b.dataset.c;F.s='all';F.q='';$('#mq').value='';renderFilt();renderGrid();show('home');$('#m-title').scrollIntoView()});
+  $('#f-cats').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.q='';$('#mq').value='';go('#c-'+b.dataset.c)});
 }
 $('#f-top').onclick=()=>window.scrollTo({top:0,behavior:RM?'auto':'smooth'});
 /* ===== мугалим бети ===== */
@@ -3752,19 +3899,37 @@ function teachLoad(e){e&&e.preventDefault();const key=$('#t-key').value.trim(),g
   }).catch(()=>{msg.className='tmsg err';msg.textContent=t(UT.errNet)});
 }
 $('#t-form').onsubmit=teachLoad;
-$('#t-open').onclick=()=>{show('teacher');history.replaceState(null,'','#teacher');$('#t-key').focus()};
-$('#t-back').onclick=()=>{show('home');history.replaceState(null,'',location.pathname+location.search)};
+/* ===== навигация (телефондогу «Артка» баскычы да иштейт) ===== */
+function go(h){if(location.hash!==h)history.pushState(null,'',h||location.pathname+location.search);route()}
+function leaveRun(){clearInterval(tmpTimer);if(location.hash==='#run')history.back();else{show('home');renderHome()}}
+function route(){
+  const h=location.hash;
+  if(h==='#run'){if(R&&($('#run').classList.contains('hide')===false||$('#result').classList.contains('hide')===false))return;history.replaceState(null,'',F.c!=='all'?'#c-'+F.c:location.pathname+location.search);return route()}
+  clearInterval(tmpTimer);
+  if(h==='#teacher'){show('teacher');return}
+  if(h==='#progress'){show('prog');renderHome();return}
+  const was=F.c,c=h.startsWith('#c-')?h.slice(3):'all';
+  F.c=CATS.some(x=>x[0]===c)?c:'all';
+  if(F.c!==was){F.s='all';F.q='';$('#mq').value=''}
+  renderFilt();show('home');renderHome();
+  if(F.c==='all'&&was!=='all')$('#m-title').scrollIntoView({behavior:'instant'});
+}
+addEventListener('popstate',route);
+$('#m-back').onclick=()=>{sfx('click');go('')};
+$('#p-back').onclick=()=>go('');
+$('#t-open').onclick=()=>{go('#teacher');$('#t-key').focus()};
+$('#t-back').onclick=()=>go('');
 $('#menu').onclick=()=>{const o=$('.top').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
 $('#mq').oninput=e=>{F.q=e.target.value;renderGrid(true)};
 $('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.mcard');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
-{const tp=$('.top'),onS=()=>tp.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS()}
+{const tp=$('.top'),fb=$('#fab'),onS=()=>{tp.classList.toggle('scrolled',scrollY>8);fb.classList.toggle('on',scrollY>1400)};fb.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});addEventListener('scroll',onS,{passive:true});onS()}
 
 document.getElementById('defs').innerHTML=DEFS;
 apiPing();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}catch(e){}}
 window.__lab={get R(){return R},D3,d3Hit,cur,start,openCert,jpegPdf,certCanvas};
 applyLang();
-if(location.hash==='#teacher')show('teacher');
+if(location.hash&&location.hash!=='#author')route();
 if(location.hash==='#author')openAbout();
 
 }
