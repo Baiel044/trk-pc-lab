@@ -3431,11 +3431,18 @@ async function openCert(k){
   $('#c-pdf').onclick=()=>dl(jpegPdf(cv),fn+'.pdf');$('#c-png').onclick=()=>cv.toBlob(b=>dl(b,fn+'.png'));$('#c-x').onclick=()=>m.classList.add('hide');m.onclick=e=>{if(e.target===m)m.classList.add('hide')};
 }
 /* ===== online rating ===== */
-const API='api.php';let ONL=false,BOARD=null;
-const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг тренажёр ebilim.trk.kg сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда тренажёр будет размещён на ebilim.trk.kg. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Мисалы: ПОВ-1-25','Например: ПОВ-1-25')};
-function apiPing(){try{fetch(API+'?ping',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.ok){ONL=true;loadBoard()}}).catch(()=>{})}catch(e){}}
-function loadBoard(){if(!ONL)return;fetch(API+'?board',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.ok){BOARD=j;if(!$('#home').classList.contains('hide'))renderHome()}}).catch(()=>{})}
-function apiSend(){if(!ONL||!st.name||!st.group||!R)return;try{fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:st.name,group:st.group,mod:R.m.id,score:R.score,xp:R.xp,mission:!!R.m.mission})}).then(()=>setTimeout(loadBoard,500)).catch(()=>{})}catch(e){}}
+/* ==== РЕЙТИНГ ====
+   Google Таблица колдонуу үчүн: Apps Script'тен алган шилтемени (https://script.google.com/macros/s/.../exec)
+   төмөнкү GS_URL ичине коюңуз. Бош калса, ушул папкадагы api.php колдонулат. */
+const GS_URL='';
+const API=GS_URL||'api.php';let ONL=false,BOARD=null;
+const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Мисалы: ПОВ-1-25','Например: ПОВ-1-25')};
+function apiGet(a){return fetch(GS_URL?(GS_URL+'?a='+a):(API+'?'+a),{cache:'no-store',redirect:'follow'}).then(r=>r.ok?r.json():null)}
+function apiPing(){try{apiGet('ping').then(j=>{if(j&&j.ok){ONL=true;loadBoard()}}).catch(()=>{})}catch(e){}}
+function loadBoard(){if(!ONL)return;apiGet('board').then(j=>{if(j&&j.ok){BOARD=j;if(!$('#home').classList.contains('hide'))renderHome()}}).catch(()=>{})}
+function apiSend(){if(!ONL||!st.name||!st.group||!R)return;try{const body=JSON.stringify({name:st.name,group:st.group,mod:R.m.id,score:R.score,xp:R.xp,mission:!!R.m.mission});
+  const p=GS_URL?fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow'}):fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
+  p.then(()=>setTimeout(loadBoard,800)).catch(()=>setTimeout(loadBoard,1500))}catch(e){}}
 function rankHTML(){
   if(!ONL||!BOARD)return `<p class="note">${esc(t(UR.off))}</p>`;
   if(!BOARD.groups.length)return `<p class="note">${esc(t(UR.none))}</p>`;
