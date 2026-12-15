@@ -14,4 +14,11 @@
 Рейтингди Google Таблицага туташтыруу: [google-apps-script/README-google-sheets.md](google-apps-script/README-google-sheets.md).
 Өз серверге (PHP) орнотуу: [INSTALL.txt](INSTALL.txt).
 
-Автор: Бактыбек уулу Байэл, ТРК.
+## Автор
+**Бактыбек уулу Байэл** — окутуучу, Таш-Көмүр аймактык колледжи (ТРК).
+
+- Email: AUTHOR_EMAIL
+- Telegram: [@baiel044](https://t.me/baiel044)
+- GitHub: [Baiel044](https://github.com/Baiel044)
+
+Сунуш же ката тапсаңыз, жогорудагы байланыштар аркылуу жазыңыз.
