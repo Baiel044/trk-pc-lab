@@ -3452,7 +3452,7 @@ function rankHTML(){
 
 document.getElementById('defs').innerHTML=DEFS;
 apiPing();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}catch(e){}}
 window.__lab={get R(){return R},D3,d3Hit,cur,start,openCert,jpegPdf,certCanvas};
 applyLang();
 
