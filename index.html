@@ -328,11 +328,19 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .mlist small{display:block;color:var(--mut)}
 </style>
 <section class="wrap result hide" id="result">
-  <h2 id="res-title" style="font-size:clamp(26px,4vw,40px)"></h2>
-  <div class="big"><span class="sc" id="res-score"></span><span class="gr" id="res-grade"></span></div>
-  <h3 id="res-mh" style="margin:10px 0"></h3>
+  <div class="rcard">
+    <div class="rring" id="res-ring"><span id="res-score"></span><small id="res-gl"></small></div>
+    <div class="rinfo">
+      <p class="reye" id="res-eye"></p>
+      <h2 id="res-title"></h2>
+      <div class="rstars" id="res-stars"></div>
+      <div class="gr" id="res-grade"></div>
+      <div class="rstats" id="res-stats"></div>
+      <div class="nav"><button class="btnA" id="res-next"></button><button class="btn2" id="res-retry"></button><button class="btn2" id="res-home"></button></div>
+    </div>
+  </div>
+  <h3 id="res-mh"></h3>
   <div class="mlist" id="res-list"></div>
-  <div class="nav"><button class="btnA" id="res-retry"></button><button class="btn2" id="res-home"></button></div>
 </section>
 
 <style>
@@ -593,6 +601,76 @@ body.running #fab{display:none}
  #prog .band>.bcard{min-height:0}
 }
 </style>
+<style id="polish">
+/* header сегменттери — бренд түсү */
+.top .seg{background:color-mix(in srgb,var(--brand-s) 7%,var(--card));border:1px solid color-mix(in srgb,var(--brand-s) 14%,var(--line))}
+.seg button{border-radius:9px;color:var(--mut)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--brand-s);color:#fff;box-shadow:0 4px 12px -4px color-mix(in srgb,var(--brand-s) 70%,transparent)}
+#md-exam[aria-pressed=true]{background:linear-gradient(135deg,#e0435a,#b8213a);box-shadow:0 4px 12px -4px #e0435a99}
+/* run бети */
+.run .rhead h2{letter-spacing:-.01em}
+.run .bar{height:10px;background:color-mix(in srgb,var(--brand-s) 10%,var(--line));position:relative}
+.run .bar i{background:linear-gradient(90deg,var(--brand-s),#5b6bff 60%,var(--acc));box-shadow:0 0 14px -2px color-mix(in srgb,var(--acc) 70%,transparent);transition:width .5s var(--ease);border-radius:inherit}
+.run .stat{flex-wrap:wrap;gap:8px;margin-top:10px}
+.run .stat span:not(:empty){display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13px}
+.run .stat .xpv:not(:empty){background:color-mix(in srgb,var(--ok) 12%,var(--card));border-color:color-mix(in srgb,var(--ok) 30%,var(--line));color:var(--ok)}
+.run .q{padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--brand-s) 6%,var(--card));border-inline-start:4px solid var(--brand-s);max-width:none}
+.opt{position:relative;transition:transform .18s var(--ease),border-color .2s,box-shadow .25s,background-color .25s}
+.opt:hover{border-color:color-mix(in srgb,var(--brand-s) 55%,var(--line));transform:translateY(-1px);box-shadow:0 6px 18px -10px color-mix(in srgb,var(--brand-s) 60%,transparent)}
+.opt.ok,.opt.ok:hover{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}.opt.bad:hover{border-color:var(--bad)}
+.fb{display:block;position:relative;padding-inline-start:52px;animation:fbIn .35s var(--ease) both}
+.fb::before{content:"";position:absolute;inset-inline-start:16px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.fb.err::before{background:var(--bad) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/14px no-repeat}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}}
+#run-next{min-width:220px;box-shadow:0 10px 24px -10px color-mix(in srgb,var(--acc) 90%,transparent)}
+/* жыйынтык бети */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.result{padding-block:28px 56px}
+.rcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(20px,4vw,40px);border-radius:24px;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--brand-s) 16%,transparent),transparent 60%),radial-gradient(80% 120% at 100% 100%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 60%),var(--card);
+  border:1px solid var(--line);box-shadow:var(--sh2,0 20px 50px -24px rgba(10,22,96,.35));animation:fadeUp .6s var(--ease) both}
+.rring{--c:var(--ok);width:clamp(150px,22vw,200px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;transition:--p 1.4s cubic-bezier(.2,.8,.2,1);
+  background:radial-gradient(closest-side,var(--bg) 79%,transparent 80% 100%),conic-gradient(var(--c) calc(var(--p)*1%),color-mix(in srgb,var(--line) 80%,transparent) 0)}
+.rring.g4{--c:#2f9e5b}.rring.g3{--c:#e6a100}.rring.g2{--c:var(--bad)}
+.rring.g5{--c:var(--ok)}
+.rring span{font-size:clamp(40px,6vw,56px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.rring small{margin-top:6px;font-size:13px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.reye{display:inline-block;margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.rinfo h2{font-size:clamp(22px,3.2vw,34px);line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+.rinfo .rstars{margin:0 0 6px}.rinfo .rstars svg{width:38px;height:38px}
+.rinfo .gr{font-size:15px;color:var(--mut);font-weight:600;min-height:0}
+.rstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 4px;max-width:520px}
+.rst{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.rst svg{grid-row:span 2;width:28px;height:28px;padding:6px;border-radius:10px;box-sizing:content-box;fill:var(--brand-s);background:color-mix(in srgb,var(--brand-s) 12%,transparent)}
+.rst.s1 svg{fill:#c99700;background:color-mix(in srgb,var(--acc) 26%,transparent)}
+.rst.s2 svg{fill:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.rst b{font-size:20px;line-height:1.1}.rst span{font-size:12px;color:var(--mut);font-weight:600}
+.rinfo .nav{margin-top:18px}
+#res-next{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2;text-align:start}
+#res-next small{font-size:12px;font-weight:600;opacity:.75;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#res-mh{margin:30px 0 12px;font-size:20px}
+#res-mh.nomist{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}
+#result .mlist{background:none;padding:0;display:grid;gap:10px;max-width:none}
+#result .mlist div{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-inline-start:4px solid var(--bad);border-radius:14px;background:var(--card)}
+#result .mlist div:last-child{border:1px solid var(--line);border-inline-start:4px solid var(--bad)}
+#result .mlist i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-style:normal;font-weight:800;font-size:13px}
+#result .mlist p{margin:0}
+#result .mlist small{margin-top:4px}
+@media(max-width:640px){
+ .rcard{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .rinfo{display:flex;flex-direction:column;align-items:center;width:100%}
+ .rstats{width:100%;gap:8px}
+ .rst{grid-template-columns:1fr;justify-items:center;text-align:center;padding:10px 6px;row-gap:4px}.rst svg{grid-row:auto}
+ .rinfo .nav{width:100%;flex-direction:column}.rinfo .nav button{width:100%;justify-content:center}
+ #res-next{align-items:center;text-align:center}
+ .run .q{padding:12px 14px}
+}
+#toast{display:block;width:max-content;line-height:1.4;text-align:center;bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:0 14px 34px -12px rgba(0,0,0,.5)}
+#toast .ai{vertical-align:-5px;margin-inline-end:8px}#toast b{margin-inline-end:5px}
+@media (prefers-reduced-motion:reduce){.rring{transition:none}}
+</style>
+
 <button id="fab" type="button" aria-label="Жогору">↑</button>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
@@ -3675,12 +3753,29 @@ function finish(over){
   R.xp+=R.stars*10;st.xp=(st.xp||0)+R.xp;save();renderHud();
   apiSend();show('result');renderResult();if(R.stars>=2&&!over){sfx('win');confetti()}else sfx(over?'err':'ok');checkAch();
 }
+function nextMod(){if(!R.m||R.m.mission)return null;const i=M.indexOf(R.m),c=R.m.cat;
+  const rest=M.slice(i+1).concat(M.slice(0,i)).filter(m=>!m.mission);
+  return rest.find(m=>m.cat===c&&!st.res[m.id])||rest.find(m=>!st.res[m.id])||null}
 function renderResult(){
-  $('#res-title').textContent=R.over?t(UG.over):`${t(UI.res)}: ${t(R.m.title)}`;
-  $('#res-score').innerHTML=`${R.score}%<span class="rstars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<R.stars?'on':''}" style="animation-delay:${.2+i*.25}s">${ACHI}</svg>`).join('')}</span>`;
-  $('#res-grade').innerHTML=`${esc(t(UI.grade))}: ${R.grade}${st.name?' · '+esc(st.name):''}<br><small>${esc(t(UG.time))} ${mmss(R.tm||0)} · ${esc(t(UG.gain))}: +${R.xp} XP</small>`;
+  const sc=R.score,ring=$('#res-ring');
+  ring.className='rring '+(sc>=85?'g5':sc>=70?'g4':sc>=50?'g3':'g2');ring.style.setProperty('--p',0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>ring.style.setProperty('--p',sc)));
+  $('#res-score').textContent=sc+'%';$('#res-gl').textContent=`${t(UI.grade)}: ${R.grade}`;
+  $('#res-eye').textContent=R.over?t(UI.res):t(R.stars>=3?L('Мыкты иш!','Отличная работа!'):R.stars>=2?L('Жакшы натыйжа','Хороший результат'):L('Дагы аракет кылыңыз','Попробуйте ещё раз'));
+  $('#res-title').textContent=R.over?t(UG.over):t(R.m.title);
+  $('#res-stars').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<R.stars?'on':''}" style="animation-delay:${.35+i*.2}s">${ACHI}</svg>`).join('');
+  $('#res-grade').textContent=st.name?st.name+(st.group?' · '+st.group:''):'';
+  const ic=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  $('#res-stats').innerHTML=[
+    [ic('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 5v5.4l3.6 2.1-1 1.7L11 13.6V7h2Z'),mmss(R.tm||0),t(UG.time).replace(/:$/,'')],
+    [ic('M12 2 14.9 8.6 22 9.3l-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.3l7.1-.7L12 2Z'),'+'+R.xp,'XP'],
+    [ic('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2v2Zm0-4h-2V7h2v6Z'),R.mist.length,t(UI.mist)]
+  ].map(([i,v,k],n)=>`<div class="rst s${n}">${i}<b>${esc(String(v))}</b><span>${esc(k)}</span></div>`).join('');
+  const nx=nextMod(),nb=$('#res-next');nb.classList.toggle('hide',!nx);
+  if(nx){nb.innerHTML=`${esc(t(L('Кийинки модуль','Следующий модуль')))} →<small>${esc(t(nx.title))}</small>`;nb.onclick=()=>{sfx('click');startM(nx)}}
   $('#res-mh').textContent=R.mist.length?`${t(UI.mlist)} (${R.mist.length})`:t(UI.noMist);
-  $('#res-list').innerHTML=R.mist.map(x=>`<div>${esc(t(x.msg))}<small>${esc(t(x.q))}</small></div>`).join('');
+  $('#res-mh').classList.toggle('nomist',!R.mist.length);
+  $('#res-list').innerHTML=R.mist.map((x,i)=>`<div><i>${i+1}</i><p>${esc(t(x.msg))}<small>${esc(t(x.q))}</small></p></div>`).join('');
   $('#res-list').classList.toggle('hide',!R.mist.length);
 }
 $('#res-retry').onclick=()=>{sfx('click');R.m.mission?startM(mission()):start(R.m.id)};
