@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Виртуалдык устакана: компьютер жана принтер</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 80 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 80 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#5b6573,#9aa4b1);--line:light-dark(#dfe3e8,#2a313a);--card:light-dark(#f4f6f8,#171c22);--acc:#ffd84a;--ok:light-dark(#127a3e,#4fd08a);--bad:light-dark(#c2261d,#ff7a70)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#5b6573,#9aa4b1);--line:light-dark(#dfe3e8,#2a313a);--card:light-dark(#f4f6f8,#171c22);--acc:#ffd84a;--brand:light-dark(#0000cc,#a3adff);--brand-s:light-dark(#0000cc,#3343e0);--navy:#0a1660;--ok:light-dark(#127a3e,#4fd08a);--bad:light-dark(#c2261d,#ff7a70)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
@@ -26,35 +26,48 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 <style>
 .top{border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-block:10px}
-.brand{font-weight:800;font-size:15px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:inherit;text-decoration:none;border-radius:10px}
+.brand span{color:var(--brand)}
+.brand img{width:44px;height:44px;flex:none;border-radius:50%;background:#fff}
+.brand:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
+.ctrls{display:flex;gap:8px;flex-wrap:wrap}
+.menu{display:none;background:var(--card);min-height:40px;min-width:44px;padding:8px;place-items:center}.menu svg{width:22px;height:22px}
+@media(max-width:640px){.menu{display:grid}.top .ctrls{display:none;width:100%;justify-content:space-between}.top.open .ctrls{display:flex}.top .hud{margin-inline-start:auto}}
+@media(max-width:480px){#brand{display:none}}
 .seg{display:inline-flex;background:var(--card);border-radius:12px;padding:3px}
 .seg button{background:none;min-height:38px;padding:6px 12px;font-weight:600;font-size:14px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
 <header class="top"><div class="wrap">
-  <span class="brand" id="brand">ТАК · IT устакана</span><div id="hud" class="hud"></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
+  <a class="brand" href="./" aria-label="Таш-Көмүр аймактык колледжи — башкы бет"><img src="logo.svg" alt="" width="44" height="44"><span id="brand">ТРК · IT устакана</span></a><div id="hud" class="hud"></div>
+  <button id="menu" class="menu" aria-expanded="false" aria-controls="ctrls" aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  <div id="ctrls" class="ctrls">
     <div class="seg" role="group" aria-label="Тил / Язык"><button id="lg-kg" aria-pressed="true">KG</button><button id="lg-ru" aria-pressed="false">RU</button></div>
     <div class="seg" role="group"><button id="md-learn" aria-pressed="true">Үйрөнүү</button><button id="md-exam" aria-pressed="false">Сынак</button></div>
   </div>
 </div></header>
 
 <style>
-.hero{background:#101418;color:#f3f5f7}
+.hero{background:linear-gradient(135deg,#0a1a78 0%,#0b1446 52%,#101418 100%);color:#f3f5f7}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:30px}
 .hero h1{font-size:clamp(32px,5vw,50px);font-weight:800;letter-spacing:-.02em}
 .hero p{color:#c3cad3;max-width:56ch;margin:14px 0 20px}
 .hero svg{width:100%;height:auto;display:block;border-radius:16px}
 .who{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .who label{font-size:14px;color:#c3cad3;width:100%}
-.who input{flex:1 1 220px;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid #3a434e;background:#1a2028;color:#fff}
-@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.who input{flex:1 1 220px;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff}
+.who input::placeholder{color:#a9b3c6}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}#hero-art{display:none}}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.cta .ghb{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:600;text-align:start}
+.cta .ghb b{font-weight:800}
 </style>
 <section class="hero" id="home-hero"><div class="wrap">
   <div>
     <h1 id="h-title">Виртуалдык устакана: компьютер жана принтер</h1>
     <p id="h-sub"></p>
     <div class="who"><label for="sname" id="l-name"></label><input id="sname" autocomplete="name"><input id="sgroup" class="grp" autocomplete="off" maxlength="20"></div>
+    <div class="cta" id="h-cta"></div>
   </div>
   <div id="hero-art"></div>
 </div></section>
@@ -77,10 +90,25 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .btn2{background:var(--card);border:1px solid var(--line);font-weight:600}
 .btnA{background:var(--acc);color:#101418;font-weight:800}
 .note{font-size:14px;color:var(--mut)}
+.mhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.mods .mhead h2{margin-bottom:12px}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.filt input{flex:1 1 260px;font-size:16px;min-height:44px;padding:10px 14px 10px 42px;border-radius:12px;border:1px solid var(--line);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5' fill='none' stroke='%237a8594' stroke-width='2.2'/%3E%3Cpath d='M15.5 15.5L21 21' stroke='%237a8594' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 13px 50%/19px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:thin}
+.chips button{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:14px;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--brand-s);border-color:var(--brand-s);color:#fff}
+.empty{color:var(--mut);padding:36px 0;text-align:center}
+.info{display:flex;gap:14px;align-items:center;font-size:13px;color:var(--mut)}
+.mcard.m3 .info{color:#c3cad3}
+.lvl{display:inline-flex;gap:3px;align-items:center}.lvl i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.28}.lvl i:nth-of-type(3){margin-inline-end:5px}
+.lvl.l0 i:nth-of-type(1),.lvl.l1 i:nth-of-type(-n+2),.lvl.l2 i{opacity:1}
+.lvl.l0{color:var(--ok)}.lvl.l2{color:var(--bad)}.mcard.m3 .lvl.l0{color:#4fd08a}.mcard.m3 .lvl.l2{color:#ff8f86}
+.mcard.done{box-shadow:inset 5px 0 0 var(--ok)}
 </style>
 <main class="wrap mods" id="home">
   <div id="band" class="band"></div>
-  <h2 id="m-title">Модулдар</h2>
+  <div class="mhead"><h2 id="m-title">Модулдар</h2><span class="note" id="mcount" aria-live="polite"></span></div>
+  <div class="filt" role="search"><input id="mq" type="search" autocomplete="off"><div class="seg" role="group" id="mf"></div></div>
+  <div class="chips" role="group" id="mc"></div>
   <div id="grid"></div>
   <div class="res">
     <h3 id="r-title"></h3>
@@ -215,7 +243,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .bcard{background:var(--card);border-radius:16px;padding:18px}
 .bcard h3{font-size:18px;margin-bottom:6px}
 .bcard p{margin:0 0 10px;color:var(--mut);font-size:15px}
-.bcard.mis{background:#101418;color:#f3f5f7}.bcard.mis p{color:#c3cad3}
+.tdet summary{cursor:pointer;font-size:14px;color:var(--brand);font-weight:600;margin-top:4px}.tdet p{margin-top:6px!important}
+.bcard.mis{background:linear-gradient(135deg,#0a1a78,#0b1446);color:#f3f5f7}.bcard.mis p{color:#c3cad3}
 .brow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .big2{font-size:34px!important;font-weight:800;color:var(--ink)!important;margin:0!important}
 .xpbar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:8px 0}
@@ -225,7 +254,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .ach svg{width:14px;height:14px;fill:currentColor}
 .ach.on{background:#fff2c2;color:#6b5100}
 .mcard{position:relative}
-.mcard.m3{background:linear-gradient(135deg,#101418,#1d2733);color:#f3f5f7}.mcard.m3 p,.mcard.m3 .meta{color:#c3cad3}
+.mcard.m3{background:linear-gradient(135deg,#0b1446,#13227a);color:#f3f5f7}.mcard.m3 p,.mcard.m3 .meta{color:#c3cad3}
+.mcard.m3 h3{padding-inline-end:44px}
 .tag3{position:absolute;top:12px;right:12px;background:var(--acc);color:#101418;font-weight:800;font-size:12px;border-radius:6px;padding:2px 7px}
 .stars{display:inline-flex;gap:2px}.stars svg{width:16px;height:16px;fill:var(--line)}.stars svg.on{fill:#f2b705}
 .xpv{color:var(--ok);font-weight:700}
@@ -277,8 +307,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .opt.ck.found{border-color:#e0a100;background:color-mix(in srgb,#ffd84a 22%,var(--card))}.opt.ck.found small{color:var(--bad)}
 .modal{position:fixed;inset:0;background:rgba(10,12,16,.7);z-index:95;display:grid;place-items:center;padding:16px}
 .mbox{background:var(--bg);border-radius:16px;padding:16px;max-width:min(980px,100%);max-height:100%;overflow:auto}.mbox img{width:100%;height:auto;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:#101418;color:#fff;padding:12px 18px;border-radius:14px;z-index:90;display:flex;gap:8px;align-items:center;transition:transform .35s;max-width:92vw}
-#toast.on{transform:translate(-50%,0)}#toast .ai{width:22px;height:22px;fill:#ffd84a}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;transition:transform .35s,visibility 0s .35s;background:#101418;color:#fff;padding:12px 18px;border-radius:14px;z-index:90;display:flex;gap:8px;align-items:center;transition:transform .35s;max-width:92vw}
+#toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .35s}#toast .ai{width:22px;height:22px;fill:#ffd84a}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80;display:none}#confetti.on{display:block}
 .plus{color:var(--ok);margin-inline-start:6px}
 .rstars{display:inline-flex;gap:6px;margin-inline-start:18px;vertical-align:middle}.rstars svg{width:46px;height:46px;fill:var(--line)}.rstars svg.on{fill:#f2b705;animation:pop .6s cubic-bezier(.2,.8,.2,1.4) both}
@@ -301,6 +331,42 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   <div class="nav"><button class="btnA" id="res-retry"></button><button class="btn2" id="res-home"></button></div>
 </section>
 
+<style>
+.foot{border-top:1px solid var(--line);margin-top:24px;color:var(--mut);font-size:14px}
+.foot .wrap{display:flex;gap:16px;align-items:center;padding-block:22px 28px}
+.foot img{width:72px;height:72px;flex:none;border-radius:50%;background:#fff}
+.foot b{color:var(--ink);font-size:15px}
+</style>
+<style>
+.teach{padding-block:22px 40px}
+.teach h2{font-size:clamp(22px,3.2vw,30px);margin-bottom:8px}
+.tform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:16px 0}
+.tform label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);flex:1 1 200px}
+.tform input{font-size:16px;min-height:44px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+.tbl th{background:var(--card);font-size:13px;color:var(--mut);position:sticky;top:0}
+.tbl .n{text-align:end;font-variant-numeric:tabular-nums}
+.tbl tr:last-child td{border-bottom:0}
+.tmsg{margin:10px 0}.tmsg.err{color:var(--bad)}
+.linkb{background:none;border:0;padding:0;min-height:0;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+</style>
+<section class="wrap teach hide" id="teacher" aria-labelledby="t-title">
+  <div class="rhead"><h2 id="t-title"></h2><button class="btn2" id="t-back"></button></div>
+  <p class="note" id="t-intro"></p>
+  <form class="tform" id="t-form">
+    <label><span id="t-lkey"></span><input id="t-key" type="password" autocomplete="off" required></label>
+    <label><span id="t-lgrp"></span><input id="t-grp" autocomplete="off" maxlength="20"></label>
+    <button class="btnA" id="t-load" type="submit"></button>
+  </form>
+  <div id="t-msg" class="tmsg" role="status" aria-live="polite"></div>
+  <div id="t-out"></div>
+</section>
+<footer class="foot"><div class="wrap">
+  <img src="logo.svg" alt="Таш-Көмүр аймактык колледжинин логотиби" width="72" height="72">
+  <div><b>Таш-Көмүр аймактык колледжи</b><br><span>Таш-Кумырский региональный колледж</span><br><span>Виртуалдык устакана · Автор: Бактыбек уулу Байэл</span><br><button class="linkb" id="t-open" type="button">Мугалим үчүн</button></div>
+</div></footer>
 <div id="toast" role="status" aria-live="polite"></div><div id="modal" class="modal hide" role="dialog" aria-modal="true"></div><canvas id="confetti" aria-hidden="true"></canvas>
 <svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 <script>
@@ -316,11 +382,12 @@ const t=o=>o==null?'':(typeof o==='string'?o:(o[st.lang]??o.kg));
 
 const UI={
  learn:L('Үйрөнүү','Обучение'),exam:L('Сынак','Экзамен'),
- brand:L('ТАК · IT устакана','ТРК · IT мастерская'),
+ brand:L('ТРК · IT устакана','ТРК · IT мастерская'),
  title:L('Виртуалдык устакана: компьютер жана принтер','Виртуальная мастерская: компьютер и принтер'),
- sub:L('80 практикалык модуль: 14 3D модуль, 6 «Бузулууну тап» сценарийи: компьютерди, ноутбукту жана принтерди айландырып карап, куралды тандап, бурамаларды кармап бурайсыз. XP, жылдыздар жана күндүн миссиясы бар. Компьютерди өчүрүп, корпусун ачып тазалаңыз, бөлүктөрдү орнотуңуз, термопастаны жана картридждерди алмаштырыңыз. Ар бир аракет анимация менен көрсөтүлөт, ар бир ката түшүндүрүлөт, аягында баа коюлат.','80 практических модулей: 14 в 3D, 6 сценариев «Найди неисправность»: вращайте компьютер, ноутбук и принтер, выбирайте инструмент и откручивайте винты. Есть XP, звёзды и миссия дня. Выключите компьютер, вскройте и почистите корпус, установите комплектующие, замените термопасту и картриджи. Каждое действие показано анимацией, каждая ошибка объясняется, в конце ставится оценка.'),
+ sub:L('80 практикалык модуль: 3D моделде компьютерди, ноутбукту жана принтерди ачып, оңдоп, чогултууну үйрөнөсүз. Ар бир ката түшүндүрүлөт, аягында баа жана сертификат.','80 практических модулей: в 3D разбираете, чините и собираете компьютер, ноутбук и принтер. Каждая ошибка объясняется, в конце — оценка и сертификат.'),
+
  name:L('Студенттин аты-жөнү жана тайпасы','ФИО студента и группа'),
- ph:L('Мисалы: Асанов Бакыт, ПОВ-1-25','Например: Асанов Бакыт, ПОВ-1-25'),
+ ph:L('Мисалы: Асанов Бакыт','Например: Асанов Бакыт'),
  mods:L('Модулдар','Модули'),myres:L('Менин жыйынтыктарым','Мои результаты'),
  copy:L('Көчүрүү','Копировать'),copied:L('Көчүрүлдү — мугалимге жөнөтсөңүз болот','Скопировано — можно отправить преподавателю'),
  nores:L('Азырынча өтүлгөн модуль жок.','Пока нет пройденных модулей.'),
@@ -3051,6 +3118,39 @@ const scoreOf=n=>Math.max(0,100-10*n);
 const starsOf=s=>s>=90?3:s>=75?2:s>=60?1:0;
 const toolOf=s=>s.tool||(s.type==='spots'&&s.hot.some(h=>/screw/.test(h.anim||''))?'driver':null);
 
+const F={q:'',s:'all',c:'all'};
+const UX={search:L('Модулду издөө…','Поиск модуля…'),all:L('Баары','Все'),todo:L('Өтүлө элек','Не пройдены'),done:L('Өтүлгөн','Пройдены'),
+ none:L('Эч нерсе табылган жок. Издөөнү же чыпканы өзгөртүп көрүңүз.','Ничего не найдено. Измените запрос или фильтр.'),
+ go:L('Модулдарга өтүү ↓','К модулям ↓'),cont:L('Улантуу:','Продолжить:'),
+ easy:L('Жеңил','Легко'),mid:L('Орто','Средне'),hard:L('Татаал','Сложно'),min:L('мүн','мин'),diff:L('Кыйындыгы','Сложность'),menu:L('Меню','Меню'),
+ offS:L('Рейтинг азыр жеткиликсиз. Интернетке туташып, кийинчерээк кайра ачыңыз.','Рейтинг сейчас недоступен. Подключитесь к интернету и откройте позже.'),
+ forT:L('Мугалим үчүн','Для преподавателя'),needId:L('Рейтингге кошулуу үчүн жогоруда аты-жөнүңүздү жана тайпаңызды жазыңыз.','Чтобы попасть в рейтинг, укажите вверху ФИО и группу.'),
+ home:L('Башкы бет','Главная')};
+const mInfo=m=>{const n=m.steps.length,min=Math.max(2,Math.round(n*(m.cat==='d3'?1:.6)));return {min,lv:min<=3?0:min<=8?1:2}};
+function card(m){const rs=st.res[m.id],stars=rs?starsOf(rs.s):-1,{min,lv}=mInfo(m);
+  return `<button class="mcard${m.cat==='d3'?' m3':''}${rs?' done':''}" data-m="${m.id}">${m.cat==='d3'?'<span class="tag3">3D</span>':''}<h3>${esc(t(m.title))}</h3><p>${esc(t(m.desc))}</p><div class="info"><span class="lvl l${lv}" title="${esc(t(UX.diff))}"><i></i><i></i><i></i>${esc(t([UX.easy,UX.mid,UX.hard][lv]))}</span><span>≈ ${min} ${esc(t(UX.min))}</span></div><div class="meta"><span>${m.steps.length} ${esc(t(UI.steps))}</span>${rs?`<span class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}">${ACHI}</svg>`).join('')}</span><span class="badge g${rs.g}">${rs.s}%</span>`:`<span class="badge">${esc(t(UI.start))}</span>`}</div></button>`}
+function renderFilt(){
+  $('#mq').placeholder=t(UX.search);$('#mq').setAttribute('aria-label',t(UX.search));
+  $('#mf').innerHTML=['all','todo','done'].map(k=>`<button data-f="${k}" aria-pressed="${F.s===k}">${esc(t(UX[k]))}</button>`).join('');
+  $('#mc').innerHTML=[['all',UX.all],...CATS].map(([k,n])=>`<button data-c="${k}" aria-pressed="${F.c===k}">${esc(t(n))}</button>`).join('');
+  $('#mf').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.s=b.dataset.f;renderFilt();renderGrid()});
+  $('#mc').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.c=b.dataset.c;renderFilt();renderGrid()});
+}
+function renderGrid(){
+  const q=F.q.trim().toLowerCase();let found=0;
+  const ok=m=>(F.c==='all'||m.cat===F.c)&&(F.s==='all'||(F.s==='done'?!!st.res[m.id]:!st.res[m.id]))&&(!q||[t(m.title),t(m.desc),m.title.kg||'',m.title.ru||''].join(' ').toLowerCase().includes(q));
+  const html=CATS.map(([k,n])=>{const ms=M.filter(m=>m.cat===k&&ok(m));if(!ms.length)return '';found+=ms.length;const [d,tot]=catDone(k);return `<h3 class="cat">${esc(t(n))} <span>${d}/${tot} ${esc(t(UC.prog))}</span>${d===tot?`<button class="btnA cert" data-c="${k}">${esc(t(UC.get))}</button>`:`<i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i>`}</h3><div class="grid">${ms.map(card).join('')}</div>`}).join('');
+  $('#grid').innerHTML=html||`<p class="empty">${esc(t(UX.none))}</p>`;
+  $('#mcount').textContent=(q||F.s!=='all'||F.c!=='all')?`${found} / ${M.length}`:`${M.length}`;
+  $('#grid').querySelectorAll('.cert').forEach(b=>b.onclick=()=>openCert(b.dataset.c));
+  $('#grid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{sfx('click');start(b.dataset.m)});
+}
+function renderCta(){
+  const lm=st.last&&M.find(m=>m.id===st.last);
+  $('#h-cta').innerHTML=`<button class="btnA" id="go-mods">${esc(t(UX.go))}</button>${lm?`<button class="ghb" id="go-last">▶ ${esc(t(UX.cont))} <b>${esc(t(lm.title))}</b></button>`:''}`;
+  $('#go-mods').onclick=()=>$('#m-title').scrollIntoView({behavior:RM?'auto':'smooth'});
+  if(lm)$('#go-last').onclick=()=>{sfx('click');start(lm.id)};
+}
 function applyLang(){
   document.documentElement.lang=st.lang==='kg'?'ky':'ru';
   $('#lg-kg').setAttribute('aria-pressed',st.lang==='kg');$('#lg-ru').setAttribute('aria-pressed',st.lang==='ru');
@@ -3059,7 +3159,7 @@ function applyLang(){
   $('#md-learn').textContent=t(UI.learn);$('#md-exam').textContent=t(UI.exam);
   $('#brand').textContent=t(UI.brand);$('#h-title').textContent=t(UI.title);$('#h-sub').textContent=t(UI.sub);
   $('#l-name').textContent=t(UI.name);$('#sname').placeholder=t(UI.ph);$('#sgroup').placeholder=t(UR.gph);$('#sgroup').setAttribute('aria-label',t(UR.grp));$('#m-title').textContent=t(UI.mods);
-  $('#r-title').textContent=t(UI.myres);$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
+  $('#r-title').textContent=t(UI.myres);renderFilt();$('#menu').setAttribute('aria-label',t(UX.menu));$('#t-open').textContent=t(UX.forT);renderTeacher();$('#r-copy').textContent=t(UI.copy);$('#run-back').textContent=t(UI.back);
   $('#res-retry').textContent=t(UI.again);$('#res-home').textContent=t(UI.back);
   $('#hero-art').innerHTML=`<svg class="scene" viewBox="0 0 1000 625" role="img" aria-label="PC">${interiorV({...ALL,on:true},'')}</svg>`;
   renderHud();renderHome();
@@ -3067,10 +3167,7 @@ function applyLang(){
   if(R&&!$('#result').classList.contains('hide'))renderResult();
 }
 function renderHome(){
-  const card=m=>{const rs=st.res[m.id],stars=rs?starsOf(rs.s):-1;return `<button class="mcard${m.cat==='d3'?' m3':''}" data-m="${m.id}">${m.cat==='d3'?'<span class="tag3">3D</span>':''}<h3>${esc(t(m.title))}</h3><p>${esc(t(m.desc))}</p><div class="meta"><span>${m.steps.length} ${esc(t(UI.steps))}</span>${rs?`<span class="stars">${[0,1,2].map(i=>`<svg viewBox="0 0 24 24" class="${i<stars?'on':''}">${ACHI}</svg>`).join('')}</span><span class="badge g${rs.g}">${rs.s}%</span>`:`<span class="badge">${esc(t(UI.start))}</span>`}</div></button>`};
-  $('#grid').innerHTML=CATS.map(([k,n])=>{const ms=M.filter(m=>m.cat===k);if(!ms.length)return '';const [d,tot]=catDone(k);return `<h3 class="cat">${esc(t(n))} <span>${d}/${tot} ${esc(t(UC.prog))}</span>${d===tot?`<button class="btnA cert" data-c="${k}">${esc(t(UC.get))}</button>`:`<i class="cbar"><b style="width:${Math.round(d/tot*100)}%"></b></i>`}</h3><div class="grid">${ms.map(card).join('')}</div>`}).join('');
-  $('#grid').querySelectorAll('.cert').forEach(b=>b.onclick=()=>openCert(b.dataset.c));
-  $('#grid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{sfx('click');start(b.dataset.m)});
+  renderGrid();renderCta();
   const xp=st.xp||0,i=lvOf(xp),nx=LV[i+1]?LV[i+1][0]:xp,pv=LV[i][0],pc=nx>pv?Math.round((xp-pv)/(nx-pv)*100):100,best=(st.mis||{})[daySeed()];
   $('#band').innerHTML=`<div class="bcard mis"><h3>${esc(t(UG.mis))}</h3><p>${esc(t(UG.misD))}</p><div class="brow"><button class="btnA" id="mis-go">${esc(t(UG.misGo))}</button>${best!=null?`<span class="note">${esc(t(UG.misBest))}: ${best}/10</span>`:''}</div></div>
    <div class="bcard"><h3>${esc(t(LV[i][1]))}</h3><p class="big2">${xp} XP</p><div class="xpbar"><i style="width:${pc}%"></i></div><p class="note">${LV[i+1]?`${nx-xp} XP → ${esc(t(LV[i+1][1]))}`:''}</p></div>
@@ -3084,9 +3181,9 @@ function resText(){
   if(!done.length)return t(UI.nores);
   return `${t(UI.student)}: ${st.name||'—'}${st.group?' ('+st.group+')':''} · ${t(LV[lvOf(st.xp||0)][1])} · ${st.xp||0} XP\n`+done.map(m=>{const rs=st.res[m.id];return `• ${t(m.title)} — ${rs.s}% (${t(UI.grade).toLowerCase()} ${rs.g}), ${rs.d}${rs.x?' · '+t(UI.exam):''}`}).join('\n');
 }
-function show(id){['home','home-hero','run','result'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0)}
+function show(id){$('.top').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');['home','home-hero','run','result','teacher'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0)}
 function start(id){startM(M.find(x=>x.id===id))}
-function startM(m){if(m.gen)m={...m,steps:m.gen()};R={m,i:0,mist:[],seen:new Set(),v:m.init(),tool:'hand',xp:0,t0:Date.now(),lives:3,ok:0,runId:++runN};show('run');renderStep();clearInterval(tick);tick=setInterval(updStat,1000)}
+function startM(m){if(!m.mission&&m.id){st.last=m.id;save()}if(m.gen)m={...m,steps:m.gen()};R={m,i:0,mist:[],seen:new Set(),v:m.init(),tool:'hand',xp:0,t0:Date.now(),lives:3,ok:0,runId:++runN};show('run');renderStep();clearInterval(tick);tick=setInterval(updStat,1000)}
 const cur=()=>R.m.steps[R.i];
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function updStat(){if(!R)return;const sec=Math.round((Date.now()-R.t0)/1000);
@@ -3383,18 +3480,22 @@ const UC={get:L('Сертификат алуу','Получить сертифи
  prog:L('өтүлдү','пройдено')};
 const catDone=k=>{const ms=M.filter(m=>m.cat===k);return [ms.filter(m=>st.res[m.id]&&st.res[m.id].s>=60).length,ms.length,ms]};
 const hash36=s=>{let h=5381;for(const ch of s)h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36).toUpperCase().slice(0,6)};
+const LOGO_SVG="<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"2000\" height=\"2000\" viewBox=\"0 0 2000 2000\">\n  <title>TRK logo — Таш-Көмүр аймактык колледжи</title>\n  <defs><path id=\"path-top\" fill=\"none\" d=\"M146.41,917.19 A860,860 0 0 1 1853.59,1126.81 A860,860 0 0 1 141.18,1067.01\"/><path id=\"path-bot\" fill=\"none\" d=\"M109.27,1244.08 A918,918 0 0 0 1890.73,799.92 A918,918 0 0 0 84.24,1086.04\"/></defs>\n  <g id=\"logo\">\n    <circle id=\"background\" cx=\"1000\" cy=\"1022\" r=\"978\" fill=\"#FFFFFF\"/>\n    <g id=\"rings\" fill=\"none\" stroke=\"#0000CC\" stroke-width=\"9\">\n      <circle cx=\"1000\" cy=\"1022\" r=\"973.5\"/>\n      <circle cx=\"1000\" cy=\"1022\" r=\"807.5\"/>\n    </g>\n    <g id=\"segments\" fill=\"#0000CC\">\n      <path id=\"segment-top\" d=\"M485.55,470.59 L819.69,776.72 A308.5,308.5 0 0 1 978,733 L1210,733 L1491.6,450.4 A760,760 0 0 0 485.55,470.59 Z\"/>\n      <path id=\"segment-left\" d=\"M377.7,593.72 L705.98,895.98 A308.5,308.5 0 0 0 724.58,1217.42 L420.86,1522.14 A760,760 0 0 1 377.7,593.72 Z\"/>\n      <path id=\"segment-bottom\" d=\"M540.01,1634.99 L851.24,1322.76 A308.5,308.5 0 0 0 978,1350 L1198,1350 L1485.64,1614.59 A760,760 0 0 1 540.01,1634.99 Z\"/>\n    </g>\n    <g id=\"tower\" fill=\"none\" stroke=\"#FFFFFF\" stroke-linecap=\"round\" stroke-linejoin=\"round\" transform=\"translate(780,280) scale(0.5)\"><path d=\"M425,38 L401,185 L384,320 L368,520 L302,860\" stroke-width=\"15\"/><path d=\"M425,38 L462,185 L478,320 L494,520 L572,860\" stroke-width=\"15\"/><path d=\"M401,185 L462,185\" stroke-width=\"8\"/><path d=\"M392.81,250 L469.7,250\" stroke-width=\"8\"/><path d=\"M384,320 L478,320\" stroke-width=\"8\"/><path d=\"M376,420 L486,420\" stroke-width=\"8\"/><path d=\"M368,520 L494,520\" stroke-width=\"8\"/><path d=\"M352.47,600 L512.35,600\" stroke-width=\"8\"/><path d=\"M335,690 L533,690\" stroke-width=\"8\"/><path d=\"M318.5,775 L552.5,775\" stroke-width=\"8\"/><path d=\"M302,860 L572,860\" stroke-width=\"8\"/><path d=\"M414.88,100 L462,185\" stroke-width=\"7\"/><path d=\"M440.61,100 L401,185\" stroke-width=\"7\"/><path d=\"M401,185 L469.7,250\" stroke-width=\"7\"/><path d=\"M462,185 L392.81,250\" stroke-width=\"7\"/><path d=\"M392.81,250 L478,320\" stroke-width=\"7\"/><path d=\"M469.7,250 L384,320\" stroke-width=\"7\"/><path d=\"M384,320 L486,420\" stroke-width=\"7\"/><path d=\"M478,320 L376,420\" stroke-width=\"7\"/><path d=\"M376,420 L494,520\" stroke-width=\"7\"/><path d=\"M486,420 L368,520\" stroke-width=\"7\"/><path d=\"M368,520 L512.35,600\" stroke-width=\"7\"/><path d=\"M494,520 L352.47,600\" stroke-width=\"7\"/><path d=\"M352.47,600 L533,690\" stroke-width=\"7\"/><path d=\"M512.35,600 L335,690\" stroke-width=\"7\"/><path d=\"M335,690 L552.5,775\" stroke-width=\"7\"/><path d=\"M533,690 L318.5,775\" stroke-width=\"7\"/><path d=\"M318.5,775 L572,860\" stroke-width=\"7\"/><path d=\"M552.5,775 L302,860\" stroke-width=\"7\"/><path d=\"M400.12,192 L252,188\" stroke-width=\"10\"/><path d=\"M403.78,168 L252,188\" stroke-width=\"9\"/><path d=\"M400.12,192 L373.42,172 L340.87,190.4 L312.71,180 L281.62,188.8 L252,188\" stroke-width=\"6\"/><path d=\"M462.83,192 L588,188\" stroke-width=\"10\"/><path d=\"M457.72,168 L588,188\" stroke-width=\"9\"/><path d=\"M462.83,192 L483.78,172 L512.9,190.4 L535.89,180 L562.97,188.8 L588,188\" stroke-width=\"6\"/><path d=\"M382.88,334 L206,330\" stroke-width=\"10\"/><path d=\"M386.52,300 L206,330\" stroke-width=\"9\"/><path d=\"M382.88,334 L350.41,306 L312.13,332.4 L278.21,318 L241.38,330.8 L206,330\" stroke-width=\"6\"/><path d=\"M479.12,334 L638,330\" stroke-width=\"10\"/><path d=\"M475.63,300 L638,330\" stroke-width=\"9\"/><path d=\"M479.12,334 L508.1,306 L542.67,332.4 L573.05,318 L606.22,330.8 L638,330\" stroke-width=\"6\"/><path d=\"M366.06,530 L268,526\" stroke-width=\"10\"/><path d=\"M369.76,498 L268,526\" stroke-width=\"9\"/><path d=\"M366.06,530 L349.41,503.6 L326.84,528.4 L308.7,514.8 L287.61,526.8 L268,526\" stroke-width=\"6\"/><path d=\"M496.29,530 L584,526\" stroke-width=\"10\"/><path d=\"M492.24,498 L584,526\" stroke-width=\"9\"/><path d=\"M496.29,530 L510.59,503.6 L531.38,528.4 L547.3,514.8 L566.46,526.8 L584,526\" stroke-width=\"6\"/><path d=\"M252,190 Q180,150 78,96\" stroke-width=\"6\"/><path d=\"M252,199 Q180,159 78,105\" stroke-width=\"6\"/><path d=\"M206,332 Q150,315 72,300\" stroke-width=\"6\"/><path d=\"M206,341 Q150,324 72,309\" stroke-width=\"6\"/><path d=\"M268,526 Q200,522 120,518\" stroke-width=\"6\"/><path d=\"M268,535 Q200,531 120,527\" stroke-width=\"6\"/><path d=\"M258,196 Q282,240 322,275\" stroke-width=\"6\"/><path d=\"M258,205 Q282,249 322,284\" stroke-width=\"6\"/><path d=\"M212,340 Q250,400 300,468\" stroke-width=\"6\"/><path d=\"M212,349 Q250,409 300,477\" stroke-width=\"6\"/><path d=\"M282,536 Q305,575 345,615\" stroke-width=\"6\"/><path d=\"M282,545 Q305,584 345,624\" stroke-width=\"6\"/><path d=\"M560,186 Q520,140 468,80\" stroke-width=\"6\"/><path d=\"M560,195 Q520,149 468,89\" stroke-width=\"6\"/><path d=\"M582,196 Q590,245 596,290\" stroke-width=\"6\"/><path d=\"M582,205 Q590,254 596,299\" stroke-width=\"6\"/><path d=\"M605,342 Q650,470 712,585\" stroke-width=\"6\"/><path d=\"M605,351 Q650,479 712,594\" stroke-width=\"6\"/><path d=\"M548,544 Q640,640 772,702\" stroke-width=\"6\"/><path d=\"M548,553 Q640,649 772,711\" stroke-width=\"6\"/></g>\n    <g id=\"book\" fill=\"#FFFFFF\" transform=\"translate(250,880) scale(0.5)\"><g id=\"book-left\"><path d=\"M68,120 C205,112 365,165 432,284 C360,205 225,166 100,168 L100,598 L68,605 Z\"/><path d=\"M145,186 C272,180 392,226 437,302 C378,250 280,226 172,228 L172,540 C292,536 398,574 435,652 L435,682 C398,616 300,582 145,585 Z\"/><path d=\"M194,476 C300,454 396,470 437,517 L437,640 C398,560 302,500 194,476 Z\"/></g><g id=\"book-right\" transform=\"translate(870,0) scale(-1,1)\"><path d=\"M68,120 C205,112 365,165 432,284 C360,205 225,166 100,168 L100,598 L68,605 Z\"/><path d=\"M145,186 C272,180 392,226 437,302 C378,250 280,226 172,228 L172,540 C292,536 398,574 435,652 L435,682 C398,616 300,582 145,585 Z\"/><path d=\"M194,476 C300,454 396,470 437,517 L437,640 C398,560 302,500 194,476 Z\"/></g><g id=\"cap\"><path d=\"M325,355 L432,328 L542,355 L440,373 Z\"/><path d=\"M379,374 L491,374 L490,397 L380,397 Z\"/><path d=\"M379,404 L491,404 A56,60 0 0 1 379,404 Z\"/><path d=\"M345,358 L345,460\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"345\" cy=\"463\" r=\"7\"/></g></g>\n    <g id=\"computer\" transform=\"translate(760,1430) scale(0.5)\"><g fill=\"#FFFFFF\"><rect x=\"68\" y=\"57\" width=\"222\" height=\"432\" rx=\"14\"/><rect x=\"75\" y=\"476\" width=\"208\" height=\"52\" rx=\"8\"/><rect x=\"310\" y=\"50\" width=\"533\" height=\"360\" rx=\"22\"/><rect x=\"500\" y=\"404\" width=\"145\" height=\"62\"/><path d=\"M425,462 L717,462 L728,494 L412,494 Z\"/><path d=\"M306,502 L827,502 Q833,502 835,508 L864,578 Q866,586 858,586 L282,586 Q274,586 276,578 L298,508 Q300,502 306,502 Z\"/><rect x=\"862\" y=\"512\" width=\"116\" height=\"60\" rx=\"30\"/></g><g fill=\"#0000CC\"><rect x=\"90\" y=\"82\" width=\"177\" height=\"176\" rx=\"16\"/><rect x=\"93\" y=\"491\" width=\"172\" height=\"21\"/><rect x=\"333\" y=\"76\" width=\"487\" height=\"309\" rx=\"3\"/><path d=\"M321,512 L812,512 L838,571 L300,571 Z\"/></g><g fill=\"#FFFFFF\"><rect x=\"90\" y=\"127\" width=\"177\" height=\"8\"/><rect x=\"90\" y=\"171\" width=\"177\" height=\"8\"/><rect x=\"90\" y=\"216\" width=\"177\" height=\"8\"/></g><rect x=\"518\" y=\"418\" width=\"109\" height=\"18\" rx=\"9\" fill=\"#1F5FC4\"/></g>\n    <g id=\"stars\" fill=\"#0000CC\"><polygon points=\"111.5,1023 123.85,1061 163.81,1061 131.48,1084.49 143.83,1122.5 111.5,1099.01 79.17,1122.5 91.52,1084.49 59.19,1061 99.15,1061\"/><polygon points=\"1889.5,1023 1901.85,1061 1941.81,1061 1909.48,1084.49 1921.83,1122.5 1889.5,1099.01 1857.17,1122.5 1869.52,1084.49 1837.19,1061 1877.15,1061\"/></g>\n    <g id=\"text-top\"><text font-family=\"'Times New Roman', 'Liberation Serif', serif\" font-weight=\"bold\" font-size=\"142\" letter-spacing=\"-5.15\" fill=\"#0000CC\"><textPath href=\"#path-top\" xlink:href=\"#path-top\" startOffset=\"-2.22\">Таш-Кумырский региональный колледж</textPath></text></g>\n    <g id=\"text-bottom\"><text font-family=\"'Times New Roman', 'Liberation Serif', serif\" font-weight=\"bold\" font-size=\"142\" letter-spacing=\"12.32\" fill=\"#0000CC\"><textPath href=\"#path-bot\" xlink:href=\"#path-bot\" startOffset=\"-2.22\">Таш-Көмүр аймактык колледжи</textPath></text></g>\n    <g id=\"TRK\"><text y=\"1234\" font-family=\"Arial, 'Liberation Sans', Helvetica, sans-serif\" font-weight=\"bold\" font-size=\"514.54\" fill=\"#0000CC\"><tspan x=\"769.22\">Т</tspan><tspan x=\"1069.58\">Р</tspan><tspan x=\"1401.58\">К</tspan></text></g>\n  </g>\n</svg>\n";
+let LOGO_IMG=null;
+const logoImg=()=>LOGO_IMG?Promise.resolve(LOGO_IMG):new Promise(res=>{const i=new Image();i.onload=()=>{LOGO_IMG=i;res(i)};i.onerror=()=>res(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(LOGO_SVG)});
+logoImg();
 function certCanvas(k){
   const [n,,ms]=catDone(k),cat=CATS.find(c=>c[0]===k)[1],W=1754,H=1240,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
   const dn=ms.filter(m=>st.res[m.id]),avg=dn.length?Math.round(dn.reduce((a,m)=>a+st.res[m.id].s,0)/dn.length):0,d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
   const id='TRK-'+hash36(st.name+'|'+(st.group||'')+'|'+k+'|'+ds);
-  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#101418';g.fillRect(0,0,W,26);g.fillRect(0,H-26,W,26);g.fillRect(0,0,26,H);g.fillRect(W-26,0,26,H);
-  g.strokeStyle='#ffd84a';g.lineWidth=8;g.strokeRect(58,58,W-116,H-116);g.strokeStyle='#101418';g.lineWidth=2;g.strokeRect(78,78,W-156,H-156);
+  g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.fillStyle='#0a1660';g.fillRect(0,0,W,26);g.fillRect(0,H-26,W,26);g.fillRect(0,0,26,H);g.fillRect(W-26,0,26,H);
+  g.strokeStyle='#ffd84a';g.lineWidth=8;g.strokeRect(58,58,W-116,H-116);g.strokeStyle='#0000cc';g.lineWidth=2;g.strokeRect(78,78,W-156,H-156);
   [[78,78],[W-78,78],[78,H-78],[W-78,H-78]].forEach(([x,y])=>{g.fillStyle='#ffd84a';g.beginPath();g.arc(x,y,16,0,7);g.fill()});
   const T=(s,y,font,col='#101418')=>{g.font=font;g.fillStyle=col;g.textAlign='center';g.fillText(s,W/2,y)};
   const wrap=(s,y,font,maxW,lh,col)=>{g.font=font;const ws=s.split(' ');let line='',yy=y;ws.forEach(w=>{const tt=line?line+' '+w:w;if(g.measureText(tt).width>maxW){T(line,yy,font,col);line=w;yy+=lh}else line=tt});T(line,yy,font,col);return yy};
-  g.fillStyle='#101418';g.fillRect(W/2-34,120,68,46);g.fillStyle='#ffd84a';g.fillRect(W/2-26,128,52,30);g.fillStyle='#101418';g.fillRect(W/2-8,166,16,10);g.fillRect(W/2-24,176,48,6);
-  T(t(UC.college),240,'800 44px Inter, sans-serif');
-  wrap(t(UC.sub),292,'600 28px Inter, sans-serif',1300,36,'#5b6573');
+  if(LOGO_IMG)g.drawImage(LOGO_IMG,W/2-58,94,116,116);
+  T(t(UC.college),254,'800 44px Inter, sans-serif','#0000cc');
+  wrap(t(UC.sub),300,'600 28px Inter, sans-serif',1300,36,'#5b6573');
   T(t(UC.title),440,'800 128px Inter, sans-serif');g.fillStyle='#ffd84a';g.fillRect(W/2-170,466,340,12);
   T(t(UC.given),548,'400 32px Inter, sans-serif','#3a424b');
   T(st.name,650,'800 78px Inter, sans-serif');
@@ -3425,7 +3526,7 @@ function dl(blob,name){if(DLNS){DLNS.save({filename:name,data:blob}).catch(e=>{i
 function dlA(blob,name){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)}catch(e){}}
 async function openCert(k){
   if(!st.name){toast(esc(t(UC.needName)));show('home');$('#sname').focus();return}
-  try{await document.fonts.load('800 40px Inter');await document.fonts.load('400 30px Inter')}catch(e){}
+  await logoImg();try{await document.fonts.load('800 40px Inter');await document.fonts.load('400 30px Inter')}catch(e){}
   const {cv,id}=certCanvas(k),fn=`Sertifikat_${id}`;sfx('win');confetti();
   const m=$('#modal');m.innerHTML=`<div class="mbox"><img alt="${esc(t(UC.title))}" src="${cv.toDataURL('image/png')}"><div class="nav"><button class="btnA" id="c-pdf">${esc(t(UC.pdf))}</button><button class="btn2" id="c-png">${esc(t(UC.png))}</button><button class="btn2" id="c-x">${esc(t(UC.close))}</button></div><p class="note">${esc(t(UC.note))}</p></div>`;m.classList.remove('hide');
   $('#c-pdf').onclick=()=>dl(jpegPdf(cv),fn+'.pdf');$('#c-png').onclick=()=>cv.toBlob(b=>dl(b,fn+'.png'));$('#c-x').onclick=()=>m.classList.add('hide');m.onclick=e=>{if(e.target===m)m.classList.add('hide')};
@@ -3436,7 +3537,7 @@ async function openCert(k){
    төмөнкү GS_URL ичине коюңуз. Бош калса, ушул папкадагы api.php колдонулат. */
 const GS_URL='https://script.google.com/macros/s/AKfycbw3mm1LERwNUjdz8LpQDz5ULhRUVDtjTVgZf-E2z4KuJhra8N9vfXCSGcD2ran18mitqA/exec';
 const API=GS_URL||'api.php';let ONL=false,BOARD=null;
-const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Мисалы: ПОВ-1-25','Например: ПОВ-1-25')};
+const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Тайпа: ПОВ-1-25','Группа: ПОВ-1-25')};
 function apiGet(a){return fetch(GS_URL?(GS_URL+'?a='+a):(API+'?'+a),{cache:'no-store',redirect:'follow'}).then(r=>r.ok?r.json():null)}
 function apiPing(){try{apiGet('ping').then(j=>{if(j&&j.ok){ONL=true;loadBoard()}}).catch(()=>{})}catch(e){}}
 function loadBoard(){if(!ONL)return;apiGet('board').then(j=>{if(j&&j.ok){BOARD=j;if(!$('#home').classList.contains('hide'))renderHome()}}).catch(()=>{})}
@@ -3444,17 +3545,66 @@ function apiSend(){if(!ONL||!st.name||!st.group||!R)return;try{const body=JSON.s
   const p=GS_URL?fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow'}):fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
   p.then(()=>setTimeout(loadBoard,800)).catch(()=>setTimeout(loadBoard,1500))}catch(e){}}
 function rankHTML(){
-  if(!ONL||!BOARD)return `<p class="note">${esc(t(UR.off))}</p>`;
-  if(!BOARD.groups.length)return `<p class="note">${esc(t(UR.none))}</p>`;
+  if(!ONL||!BOARD)return `<p class="note">${esc(t(UX.offS))}</p><details class="tdet"><summary>${esc(t(UX.forT))}</summary><p class="note">${esc(t(UR.off))}</p></details>`;
+  const need=(!st.name||!st.group)?`<p class="note" style="margin-top:8px">${esc(t(UX.needId))}</p>`:'';
+  if(!BOARD.groups.length)return `<p class="note">${esc(t(UR.none))}</p>`+need;
   const mx=Math.max(...BOARD.groups.map(g=>g.xp),1);
-  return `<div class="rk">${BOARD.groups.slice(0,6).map((g,i)=>`<div class="rr${st.group&&g.group===st.group.toUpperCase()?' me':''}"><span>${i+1}. ${esc(g.group)}</span><i style="width:${Math.round(g.xp/mx*100)}%"></i><b>${g.xp}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">${esc(t(UR.top))}: ${BOARD.top.slice(0,5).map(s=>`${esc(s.name)} (${esc(s.group)}) ${s.xp}`).join(' · ')}</p>`;
+  return `<div class="rk">${BOARD.groups.slice(0,6).map((g,i)=>`<div class="rr${st.group&&g.group===st.group.toUpperCase()?' me':''}"><span>${i+1}. ${esc(g.group)}</span><i style="width:${Math.round(g.xp/mx*100)}%"></i><b>${g.xp}</b></div>`).join('')}</div><p class="note" style="margin-top:8px">${esc(t(UR.top))}: ${BOARD.top.slice(0,5).map(s=>`${esc(s.name)} (${esc(s.group)}) ${s.xp}`).join(' · ')}</p>`+need;
 }
+
+/* ===== мугалим бети ===== */
+const UT={title:L('Мугалим үчүн: студенттердин жыйынтыктары','Для преподавателя: результаты студентов'),
+ intro:L('Жыйынтыктар Google Таблицадан (же api.php) алынат. Ачкыч Code.gs файлындагы TEACHER_KEY (же api.php ичиндеги $TEACHER_KEY) менен бирдей болушу керек. Таблицаны Excel үчүн CSV катары жүктөп алсаңыз болот.','Результаты берутся из Google Таблицы (или api.php). Ключ должен совпадать с TEACHER_KEY в Code.gs (или $TEACHER_KEY в api.php). Таблицу можно скачать в CSV для Excel.'),
+ key:L('Мугалимдин ачкычы','Ключ преподавателя'),grp:L('Тайпа (бош калса — баары)','Группа (пусто — все)'),load:L('Жүктөө','Загрузить'),
+ loading:L('Жүктөлүүдө…','Загрузка…'),errKey:L('Ачкыч туура эмес.','Неверный ключ.'),
+ errOld:L('Сервердеги скрипт эски. Code.gs файлынын жаңы версиясын жайгаштырыңыз (README-google-sheets.md).','Скрипт на сервере устарел. Разверните новую версию Code.gs (README-google-sheets.md).'),
+ errNet:L('Серверге туташуу мүмкүн болгон жок.','Не удалось подключиться к серверу.'),empty:L('Жыйынтык жок.','Результатов нет.'),
+ csvS:L('Жыйынтык — Excel (CSV)','Сводка — Excel (CSV)'),csvD:L('Толук — Excel (CSV)','Подробно — Excel (CSV)'),
+ cols:[L('Тайпа','Группа'),L('Аты-жөнү','ФИО'),L('Өтүлгөн модуль','Пройдено модулей'),L('Орточо балл','Средний балл'),L('XP','XP'),L('Акыркы жолу','Последний раз')],
+ dcols:[L('Тайпа','Группа'),L('Аты-жөнү','ФИО'),L('Модуль','Модуль'),L('Мыкты балл %','Лучший балл %'),L('Баа','Оценка'),L('Аракет','Попыток'),L('Акыркы жолу','Последний раз')],
+ found:L('студент','студентов')};
+let TD=null;
+const fmtD=v=>{const d=new Date(v);return isNaN(d)?String(v||''):`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+function teachAgg(rows){
+  const S={};
+  rows.forEach(r=>{if(!r.m||r.m==='mission')return;const k=r.g+'|'+r.n;const o=S[k]=S[k]||{g:r.g,n:r.n,xp:0,last:0,mods:{}};
+    o.xp+=Number(r.x)||0;const tt=new Date(r.t).getTime()||0;if(tt>o.last)o.last=tt;
+    const md=o.mods[r.m]=o.mods[r.m]||{best:0,tries:0,last:0};md.tries++;md.best=Math.max(md.best,Number(r.s)||0);if(tt>md.last)md.last=tt});
+  return Object.values(S).map(o=>{const b=Object.values(o.mods).map(x=>x.best);return {...o,passed:b.filter(x=>x>=60).length,avg:b.length?Math.round(b.reduce((a,x)=>a+x,0)/b.length):0}})
+    .sort((a,b)=>a.g.localeCompare(b.g)||a.n.localeCompare(b.n));
+}
+function renderTeacher(){
+  $('#t-title').textContent=t(UT.title);$('#t-intro').textContent=t(UT.intro);$('#t-back').textContent=t(UX.home);
+  $('#t-lkey').textContent=t(UT.key);$('#t-lgrp').textContent=t(UT.grp);$('#t-load').textContent=t(UT.load);
+  if(!TD){$('#t-out').innerHTML='';return}
+  if(!TD.length){$('#t-out').innerHTML=`<p class="note">${esc(t(UT.empty))}</p>`;return}
+  $('#t-out').innerHTML=`<div class="nav" style="margin:0 0 12px"><button class="btnA" id="t-csvs">${esc(t(UT.csvS))}</button><button class="btn2" id="t-csvd">${esc(t(UT.csvD))}</button><span class="note" style="align-self:center">${TD.length} ${esc(t(UT.found))}</span></div>
+  <div class="tbl"><table><thead><tr>${UT.cols.map((c,i)=>`<th${i>=2&&i<=4?' class="n"':''}>${esc(t(c))}</th>`).join('')}</tr></thead><tbody>${TD.map(o=>`<tr><td>${esc(o.g)}</td><td>${esc(o.n)}</td><td class="n">${o.passed} / ${M.length}</td><td class="n">${o.avg}%</td><td class="n">${o.xp}</td><td>${esc(fmtD(o.last))}</td></tr>`).join('')}</tbody></table></div>`;
+  $('#t-csvs').onclick=()=>dl(csvBlob([UT.cols.map(t),...TD.map(o=>[o.g,o.n,o.passed,o.avg,o.xp,fmtD(o.last)])]),'TRK_jyiyntyk.csv');
+  $('#t-csvd').onclick=()=>{const rows=[UT.dcols.map(t)];TD.forEach(o=>Object.entries(o.mods).forEach(([id,md])=>{const m=M.find(x=>x.id===id);rows.push([o.g,o.n,m?t(m.title):id,md.best,gradeOf(md.best),md.tries,fmtD(md.last)])}));dl(csvBlob(rows),'TRK_toluk.csv')};
+}
+function csvBlob(rows){const c=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  return new Blob(['﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})}
+function teachLoad(e){e&&e.preventDefault();const key=$('#t-key').value.trim(),grp=$('#t-grp').value.trim().toUpperCase();if(!key)return;
+  const msg=$('#t-msg');msg.className='tmsg';msg.textContent=t(UT.loading);
+  const q='key='+encodeURIComponent(key)+(grp?'&group='+encodeURIComponent(grp):'');
+  fetch(GS_URL?(GS_URL+'?a=results&'+q):(API+'?results&'+q),{cache:'no-store',redirect:'follow'}).then(r=>r.json()).then(j=>{
+    if(!j||!j.ok){msg.className='tmsg err';msg.textContent=t(j&&j.err==='key'?UT.errKey:UT.errOld);return}
+    msg.textContent='';TD=teachAgg(j.rows||[]);renderTeacher();
+  }).catch(()=>{msg.className='tmsg err';msg.textContent=t(UT.errNet)});
+}
+$('#t-form').onsubmit=teachLoad;
+$('#t-open').onclick=()=>{show('teacher');history.replaceState(null,'','#teacher');$('#t-key').focus()};
+$('#t-back').onclick=()=>{show('home');history.replaceState(null,'',location.pathname+location.search)};
+$('#menu').onclick=()=>{const o=$('.top').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)};
+$('#mq').oninput=e=>{F.q=e.target.value;renderGrid()};
 
 document.getElementById('defs').innerHTML=DEFS;
 apiPing();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}catch(e){}}
 window.__lab={get R(){return R},D3,d3Hit,cur,start,openCert,jpegPdf,certCanvas};
 applyLang();
+if(location.hash==='#teacher')show('teacher');
 
 }
 </script>

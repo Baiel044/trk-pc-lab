@@ -51,6 +51,17 @@ if (isset($_GET['board'])) {
   out(['ok' => true, 'week' => $week, 'groups' => array_slice($groups, 0, 10), 'top' => $top]);
 }
 
+if (isset($_GET['results'])) {
+  if ($TEACHER_KEY === 'CHANGE-ME' || !hash_equals($TEACHER_KEY, (string)($_GET['key'] ?? ''))) out(['ok' => false, 'err' => 'key'], 403);
+  $grp = mb_strtoupper(trim((string)($_GET['group'] ?? '')));
+  $res = [];
+  foreach ($rows as $r) {
+    if ($grp !== '' && $r['group'] !== $grp) continue;
+    $res[] = ['t' => date('c', $r['t']), 'g' => $r['group'], 'n' => $r['name'], 'm' => $r['mod'], 's' => $r['score'], 'x' => $r['xp']];
+  }
+  out(['ok' => true, 'rows' => $res]);
+}
+
 if (isset($_GET['export'])) {
   if ($TEACHER_KEY === 'CHANGE-ME' || !hash_equals($TEACHER_KEY, (string)($_GET['key'] ?? ''))) out(['ok' => false, 'err' => 'key'], 403);
   header('Content-Type: text/csv; charset=utf-8');

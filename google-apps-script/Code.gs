@@ -13,6 +13,9 @@
 const SHEET_NAME = 'Жыйынтыктар';
 const HEADER = ['Убакыт', 'Жума', 'Тайпа', 'Аты-жөнү', 'Модуль', 'Балл %', 'XP', 'Миссия'];
 const TOP_N = 10;
+// Мугалимдин ачкычы: тренажёрдогу «Мугалим үчүн» бети ушул ачкыч менен жыйынтыктарды алат.
+// СӨЗСҮЗ өзгөртүңүз! 'CHANGE-ME' бойдон калса, жыйынтыктар берилбейт.
+const TEACHER_KEY = 'CHANGE-ME';
 
 function sheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -51,6 +54,7 @@ function doGet(e) {
   const a = (e && e.parameter && e.parameter.a) || 'ping';
   if (a === 'ping') return json_({ ok: true });
   if (a === 'board') return json_(board_());
+  if (a === 'results') return json_(results_(e.parameter.key, e.parameter.group));
   return json_({ ok: false });
 }
 
@@ -80,6 +84,23 @@ function doPost(e) {
   }
   CacheService.getScriptCache().remove('board');
   return json_({ ok: true });
+}
+
+/** Мугалим үчүн: бардык жыйынтыктар (тайпа боюнча чыпкаланат) */
+function results_(key, group) {
+  if (TEACHER_KEY === 'CHANGE-ME' || String(key || '') !== TEACHER_KEY) return { ok: false, err: 'key' };
+  const grp = String(group || '').trim().toUpperCase();
+  const sh = sheet_();
+  const n = sh.getLastRow() - 1;
+  const rows = n > 0 ? sh.getRange(2, 1, n, 7).getValues() : [];
+  const out = [];
+  rows.forEach(r => {
+    const g = String(r[2]).replace(/^'/, '');
+    if (grp && g !== grp) return;
+    const t = r[0] instanceof Date ? r[0].toISOString() : String(r[0]);
+    out.push({ t: t, g: g, n: String(r[3]).replace(/^'/, ''), m: String(r[4]), s: Number(r[5]) || 0, x: Number(r[6]) || 0 });
+  });
+  return { ok: true, rows: out };
 }
 
 function board_() {
