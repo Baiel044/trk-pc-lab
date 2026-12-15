@@ -17,7 +17,7 @@
 ## Автор
 **Бактыбек уулу Байэл** — окутуучу, Таш-Көмүр аймактык колледжи (ТРК).
 
-- Email: AUTHOR_EMAIL
+- Email: [baiel290304@gmail.com](mailto:baiel290304@gmail.com)
 - Telegram: [@baiel044](https://t.me/baiel044)
 - GitHub: [Baiel044](https://github.com/Baiel044)
 
