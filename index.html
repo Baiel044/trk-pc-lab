@@ -107,6 +107,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 </style>
 <main class="wrap mods" id="home">
   <div id="strip" class="strip"></div>
+  <div id="xtiles"></div>
   <div class="mhead"><button class="btn2 back hide" id="m-back" type="button"></button><img id="m-ic" class="i3d hide" alt="" width="48" height="48"><h2 id="m-title">Модулдар</h2><span class="note" id="mcount" aria-live="polite"></span></div>
   <div class="filt" role="search"><input id="mq" type="search" autocomplete="off"><div class="seg" role="group" id="mf"></div></div>
   <div id="grid"></div>
@@ -157,7 +158,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
 .hint{font-size:14px;color:var(--mut);margin:10px 0 0}
 </style>
 <section class="wrap run hide" id="run">
-  <div class="rhead"><h2 id="run-title"></h2><button class="btn2" id="run-back"></button></div>
+  <div class="rhead"><h2 id="run-title"></h2><div class="rbtns"><button class="btn2 hide" id="run-demo" type="button"></button><button class="btn2" id="run-back"></button></div></div>
   <div class="bar"><i id="run-bar" style="width:0"></i></div>
   <div class="stat"><span id="run-step"></span><span id="run-mist"></span><span id="run-time"></span><span id="run-xp" class="xpv"></span></div>
   <div class="q" id="run-q"></div>
@@ -402,12 +403,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   <div id="t-msg" class="tmsg" role="status" aria-live="polite"></div>
   <div id="t-out"></div>
 </section>
+<section class="wrap xt hide" id="xt"></section>
 <footer class="foot">
   <div class="wrap fgrid">
     <div class="fbrand">
       <div class="fhead"><img src="logo.svg" alt="Таш-Көмүр аймактык колледжинин логотиби" width="68" height="68"><div><b id="f-col">Таш-Көмүр аймактык колледжи</b><span id="f-col2">Таш-Кумырский региональный колледж</span></div></div>
       <p id="f-tag"></p>
-      <ul class="fpills"><li id="f-p1">100 модуль</li><li>14 × 3D</li><li id="f-p3"></li><li>KG / RU</li></ul>
+      <ul class="fpills"><li id="f-p1">103 модуль</li><li>17 × 3D</li><li id="f-p3"></li><li>KG / RU</li></ul>
     </div>
     <nav class="fcol" aria-labelledby="f-h1"><h3 id="f-h1"></h3><ul id="f-cats"></ul></nav>
     <div class="fcol"><h3 id="f-h2"></h3><ul>
@@ -419,6 +421,89 @@ button:focus-visible,input:focus-visible{outline:3px solid #2f6fdf;outline-offse
   </div>
   <div class="fbar"><div class="wrap"><span id="f-auth"></span><button id="f-top" type="button"></button></div></div>
 </footer>
+
+<style id="xt-css">
+/* ===== куралдар (XT) ===== */
+#xtiles:empty{display:none}
+.xthead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 12px}.xthead h2{font-size:clamp(20px,2.6vw,26px)}
+.xstreak{display:inline-flex;align-items:center;gap:6px;padding:4px 12px 4px 6px;border-radius:999px;background:color-mix(in srgb,#ff7a1a 14%,var(--bg));border:1px solid color-mix(in srgb,#ff7a1a 40%,var(--line));font-size:14px}.xstreak .i3d{width:26px;height:26px}.xstreak b{font-size:16px}
+.xtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:30px}
+@media(max-width:900px){.xtiles{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.xtiles{grid-template-columns:minmax(0,1fr)}}
+.xtile{position:relative;display:flex;align-items:center;gap:12px;text-align:start;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh1);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;min-height:84px}
+.xtile:hover{transform:translateY(-2px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--brand-s) 45%,var(--line))}
+.xtile .i3d{width:48px;height:48px;flex:none}.xtile b{display:block;font-size:16px}.xtile small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.xtile em{position:absolute;top:10px;inset-inline-end:12px;font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--acc);color:#101418}
+.xt{padding-block:18px 40px}.xt .rhead .th{display:flex;align-items:center;gap:12px}.xt .rhead .th .i3d{width:56px;height:56px}.xt .rhead .note{margin:2px 0 0;max-width:70ch}
+.xgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}@media(max-width:820px){.xgrid2{grid-template-columns:minmax(0,1fr)}}
+.xcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.xcard h3{font-size:17px;margin:0 0 10px}
+.xcen{text-align:center}.xhero{width:96px;height:96px}.xbig{font-size:46px;font-weight:800;line-height:1.1;margin:6px 0 0}
+.xul{margin:0;padding-inline-start:20px}.xul li{margin:6px 0}
+.xh{margin:24px 0 10px;font-size:19px}.xlist{display:grid;gap:8px}.xlist div{padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}.xlist small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.xchip{display:inline-block;margin:14px 0 0;padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.xme{margin:14px 0 0;font-size:16px}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:22px 0 6px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:2px;width:min(150px,30vw);text-align:center}.pod .pm{font-size:34px}.pod b{font-size:18px}.pod small{color:var(--mut);font-size:12px}
+.pod i{display:block;width:100%;margin-top:6px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,var(--brand-s),color-mix(in srgb,var(--brand-s) 55%,#101418))}.pod.p0 i{background:linear-gradient(180deg,#ffd84a,#c99a14)}.pod.me b{color:var(--brand)}
+.pod{animation:fadeUp .6s var(--ease) both}.pod.p1{animation-delay:.1s}.pod.p0{animation-delay:.25s}.pod.p2{animation-delay:.35s}
+.xtab{width:100%;border-collapse:collapse;font-size:14px}.xtab th,.xtab td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start}.xtab .n{text-align:end}.xtab tr.me td{background:color-mix(in srgb,var(--acc) 16%,transparent);font-weight:700}
+.xol{margin:0;padding-inline-start:22px}.xol li{display:flex;gap:6px;align-items:baseline;padding:5px 0;border-bottom:1px dashed var(--line)}.xol li small{color:var(--mut)}.xol li span{margin-inline-start:auto;font-weight:700}
+/* кураштыруу */
+.pbscn{flex-wrap:wrap;margin-top:16px}.pbscn button{font-size:14px}
+.pbd{margin:12px 0;max-width:90ch}
+.pbgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:900px){.pbgrid{grid-template-columns:minmax(0,1fr)}}
+.pbparts{display:grid;gap:10px}.pbrow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:15px}
+@media(max-width:560px){.pbrow{grid-template-columns:minmax(0,1fr)}}
+.pbrow select,.nsping select,.nsping input,.nsf input,.glq{font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;width:100%;box-sizing:border-box}
+.pbside{position:sticky;top:80px}.pbt{font-size:26px;font-weight:800;margin:0}.pbt small{font-size:15px;color:var(--mut);font-weight:600}
+.pbbar i{transition:width .4s var(--ease)}.pbbar.over i{background:var(--bad)}
+.pbchk{list-style:none;margin:12px 0;padding:0;display:grid;gap:6px;font-size:14px}.pbchk li{padding:7px 10px;border-radius:10px}
+.pbchk .ok{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}.pbchk .warn{background:color-mix(in srgb,var(--acc) 18%,transparent)}.pbchk .err{background:color-mix(in srgb,var(--bad) 10%,transparent);color:var(--bad)}
+/* карточкалар */
+#gl-tab{margin:16px 0}
+.fcwrap{max-width:620px;margin:0 auto}.fcwrap>.note{text-align:center}
+.fc{display:block;width:100%;height:300px;padding:0;border:0;background:none;perspective:1200px;margin:12px 0;cursor:pointer}
+.fcin{position:relative;display:block;width:100%;height:100%;transition:transform .6s var(--ease);transform-style:preserve-3d}.fc.flip .fcin{transform:rotateY(180deg)}
+.fcf,.fcb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:22px;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:var(--sh2);text-align:center}
+.fcf{background:linear-gradient(135deg,#0a1a78,#2a3eb8);color:#fff}.fcf small{opacity:.7;text-transform:uppercase;letter-spacing:.08em;font-size:12px}.fcf b{font-size:clamp(26px,4.4vw,38px)}.fcf em{font-style:normal;opacity:.85}.fcf i{font-style:normal;font-size:13px;opacity:.6;margin-top:10px}
+.fcb{background:var(--card);border:2px solid var(--acc);transform:rotateY(180deg);color:var(--ink)}.fcb small{color:var(--mut)}.fcb p{font-size:clamp(17px,2.3vw,20px);margin:0;max-width:44ch}
+.fcnav{justify-content:center}
+.glq{margin:0 0 14px}.gllist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.gli{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.gli b{font-size:16px}.gli small{display:block;color:var(--mut);font-size:13px}.gli i{font-style:normal}.gli p{margin:6px 0 0;font-size:14px}.gli.kn{border-inline-start:4px solid var(--ok)}
+/* тармак */
+.nsgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:14px}@media(max-width:980px){.nsgrid{grid-template-columns:minmax(0,1fr)}}
+.nsbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.nsbar [aria-pressed=true]{background:var(--acc);color:#101418;border-color:var(--acc)}
+.nssvg{background:#101722}.nsl{stroke:#4fd08a;stroke-width:5;stroke-linecap:round}.nsl.wan{stroke:#ffd84a;stroke-dasharray:12 7}.nslink{cursor:pointer}.nslink:hover .nsl{stroke:#ff7a70}
+.nsdev{cursor:pointer}.nsdev:focus{outline:none}.nsdev:focus-visible>*:first-child,.nsdev.sel>*:first-child{filter:drop-shadow(0 0 8px #4fa3ff)}.nsdev.arm>*:first-child{filter:drop-shadow(0 0 10px #ffd84a)}
+.nsn{fill:#e9edf1;font:700 17px Inter,system-ui,sans-serif;text-anchor:middle}.nsip{fill:#9fd4ff;font:600 14px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}.nst{fill:#fff;font:800 15px Inter,sans-serif;text-anchor:middle}
+.nsside{display:grid;gap:12px}.nsside p{margin:0 0 8px}
+.nsping{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center}.nsping select{width:auto}.nsping span{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700}
+.nsterm{margin:10px 0 0;min-height:110px;max-height:240px;overflow:auto;padding:10px 12px;border-radius:10px;background:#0b0f14;color:#c3cad3;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}.nsterm.ok{color:#7ee2a8}.nsterm.bad{color:#ff9a90}
+.nsf{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center;margin:6px 0;font-size:14px}.nsf input{font-family:ui-monospace,Menlo,Consolas,monospace}.nsf input:disabled{opacity:.7}
+.nschk{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:600}.nschk input{width:20px;height:20px}
+.nsmode{margin:6px 0 8px}.note.bad{color:var(--bad)}
+.nsdots{display:flex;gap:6px;margin-top:10px}.nsdots i{width:22px;height:8px;border-radius:4px;background:var(--line)}.nsdots i.on{background:var(--ok)}.nsdots i.cur{outline:2px solid var(--acc);outline-offset:1px}
+/* мугалим */
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}@media(max-width:640px){.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tstats div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.tstats b{display:block;font-size:22px}.tstats span{color:var(--mut);font-size:13px}
+.tsort{background:none;border:0;padding:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;min-height:0}.tsort:hover{text-decoration:underline}
+.trow{cursor:pointer}.trow:hover td,.trow:focus td{background:color-mix(in srgb,var(--brand-s) 8%,transparent)}
+.tstud{width:min(860px,100%)}.tcats{display:grid;gap:8px;margin-bottom:14px}.tcats div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}.tcats .xpbar{margin:0}.tcats small{text-align:end;color:var(--mut)}
+/* көрсөтмө */
+.rbtns{display:flex;gap:8px;flex-wrap:wrap}
+.demo{width:min(980px,100%)}.demo .reye{display:flex;align-items:center;gap:6px}.demo .dmi{width:28px;height:28px;box-shadow:none;border-radius:0}
+.dmbody{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px;animation:fadeUp .45s var(--ease) both}.dmbody:not(:has(svg)){grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.dmbody{grid-template-columns:minmax(0,1fr)}}
+.dmtxt .q{margin-top:0}.dmans{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-inline-start:5px solid var(--ok)}.dmans ul{margin:6px 0 0;padding-inline-start:20px}
+.dmans li{animation:fadeUp .5s var(--ease) both}.dmwhy{margin:12px 0 0}.dmtool{margin:0 0 10px}
+.dmh rect{fill:rgba(255,216,74,.16);stroke:#ffd84a;stroke-width:4;stroke-dasharray:10 6;animation:dmPulse 1.4s ease-in-out infinite}.dmh circle{fill:#ffd84a}.dmh text{fill:#101418;font:800 18px Inter,sans-serif;text-anchor:middle}
+.dmh{animation:fadeUp .5s var(--ease) both}@keyframes dmPulse{50%{fill:rgba(255,216,74,.34)}}
+/* текшерүү */
+.vfy{width:min(520px,100%);text-align:center}.vfy .vfi{width:84px;height:84px;box-shadow:none;border-radius:0}.vfl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:start;margin:14px 0}.vfl dt{color:var(--mut)}.vfl dd{margin:0;font-weight:600}.vfy .nav{justify-content:center}
+/* HUD офлайн белгиси */
+.netst:empty{display:none}.netst{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--card);border:1px solid var(--line)}.netst.off{background:color-mix(in srgb,var(--bad) 14%,var(--bg));color:var(--bad)}.netst.wait{color:var(--brand)}
+#run-time.hurry{color:var(--bad);font-weight:800;animation:sh .5s infinite}
+@media (prefers-reduced-motion:reduce){.pod,.dmbody,.dmans li,.dmh,.dmh rect,#run-time.hurry{animation:none}.fcin{transition:none}}
+</style>
 <style id="modern">
 /* ===== заманбап дизайн жана анимациялар ===== */
 :root{--ease:cubic-bezier(.2,.8,.2,1);--sh1:0 1px 2px rgba(12,20,60,.06),0 6px 18px rgba(12,20,60,.06);--sh2:0 4px 10px rgba(12,20,60,.08),0 22px 44px -10px rgba(10,22,120,.28)}
@@ -1058,7 +1143,7 @@ const UI={
  learn:L('Үйрөнүү','Обучение'),exam:L('Сынак','Экзамен'),
  brand:L('ТРК · IT устакана','ТРК · IT мастерская'),
  title:L('Виртуалдык устакана: компьютер жана принтер','Виртуальная мастерская: компьютер и принтер'),
- sub:L('100 модуль: 3D моделде компьютерди, ноутбукту жана принтерди ачып, оңдоп, чогултууну үйрөнөсүз. Ар бир ката түшүндүрүлөт, аягында баа жана сертификат.','100 модулей: в 3D разбираете, чините и собираете компьютер, ноутбук и принтер. Каждая ошибка объясняется, в конце — оценка и сертификат.'),
+ sub:L('103 модуль: 3D моделде компьютерди, ноутбукту жана принтерди ачып, оңдоп, чогултууну үйрөнөсүз. Ар бир ката түшүндүрүлөт, аягында баа жана сертификат.','103 модулей: в 3D разбираете, чините и собираете компьютер, ноутбук и принтер. Каждая ошибка объясняется, в конце — оценка и сертификат.'),
 
  name:L('Студенттин аты-жөнү жана тайпасы','ФИО студента и группа'),
  ph:L('Мисалы: Асанов Бакыт','Например: Асанов Бакыт'),
@@ -4418,6 +4503,8 @@ B3.lap=(E,variant)=>{
   const T=E.T,b=E.box,c=E.cyl,g=E.grp([0,0,0]);E.objs.lapG=g;
   const shell=M3(0x3a4049,.6,.38),blk=M3(0x111316,.3,.6),wht=M3(0xe9e4d8,.1,.6),gold=M3(0xd9a63a,.9,.3),met=M3(0xcdd3d9,.95,.22);
   const base=E.grp([0,0,0],g);b(3.4,.04,2.3,shell,[0,.16,0],base);const kt=new T.Mesh(new T.PlaneGeometry(3.2,1.45),M3(0xffffff,0,.7,{map:TX.kbd}));kt.rotation.x=-Math.PI/2;kt.position.set(0,.181,-.3);base.add(kt);
+  if(variant==='kbd'){const kg=E.grp([0,.181,-.3],base);kt.position.set(0,0,0);kg.add(kt);E.tag(kg,'kbd');const kc=b(.5,.004,.2,M3(0xd9c9a0,.1,.6),[0,.184,.3],base,'kcab');kc.visible=false;
+   const nk=E.grp([0,.04,3.4]);const k2=new T.Mesh(new T.PlaneGeometry(3.2,1.45),M3(0xffffff,0,.7,{map:TX.kbd}));k2.rotation.x=-Math.PI/2;nk.add(k2);b(3.2,.03,1.45,blk,[0,-.02,0],nk);E.tag(nk,'newkbd')}
   b(1.1,.006,.62,M3(0x4a525b,.5,.35),[0,.182,.72],base);b(3.4,.14,.04,shell,[0,.08,1.13],base);b(3.4,.14,.04,shell,[0,.08,-1.13],base);b(.04,.14,2.3,shell,[1.68,.08,0],base);b(.04,.14,2.3,shell,[-1.68,.08,0],base);E.tag(base,'base');
   const bt0=(id,p)=>{const o=E.grp(p);b(2.9,.07,.8,M3(0x15171a,.3,.6),[0,0,0],o);b(1.2,.002,.3,M3(0xffffff,.1,.6),[0,-.036,0],o);E.tag(o,id);return o};
   g.attach(bt0('batt',[0,.1,.62]));
@@ -4434,6 +4521,15 @@ B3.lap=(E,variant)=>{
   [[1.5,1.0],[-1.5,1.0],[1.5,-1.0],[-1.5,-1.0]].forEach(([x,z],i)=>E.screw('l'+(i+1),[x,-.008,z],[0,-1,0],g,.05));
   const lp=E.grp([0,.18,-1.15],g);const lid=E.grp([0,0,0],lp);b(3.4,.06,2.3,shell,[0,.03,1.15],lid);
   const sp=new T.Mesh(new T.PlaneGeometry(3.1,1.95),new T.MeshBasicMaterial({map:E.screenTex}));sp.rotation.x=Math.PI/2;sp.position.set(0,-.002,1.15);lid.add(sp);E.tag(lid,'lid');lp.rotation.x=-1.95;E.hasScreen=true;
+  if(variant==='scr'){lid.remove(sp);const sg=E.grp([0,-.012,1.15],lid);b(3.12,.014,1.98,M3(0x0c0f14,.3,.4),[0,0,0],sg);
+   const cc=document.createElement('canvas');cc.width=512;cc.height=330;const cg=cc.getContext('2d');cg.fillStyle='#0c1220';cg.fillRect(0,0,512,330);cg.strokeStyle='rgba(235,242,255,.85)';cg.lineWidth=1.6;
+   const R_=rng(77);for(let i=0;i<14;i++){let x=330,y=120;cg.beginPath();cg.moveTo(x,y);const a=i/14*Math.PI*2+R_()*.3;for(let k=0;k<6;k++){x+=Math.cos(a+(R_()-.5)*.8)*(26+R_()*30);y+=Math.sin(a+(R_()-.5)*.8)*(26+R_()*30);cg.lineTo(x,y)}cg.stroke()}
+   cg.strokeStyle='rgba(235,242,255,.5)';for(let r=14;r<60;r+=15){cg.beginPath();cg.arc(330,120,r,0,7);cg.stroke()}
+   const crack=new T.Mesh(new T.PlaneGeometry(3.1,1.95),new T.MeshBasicMaterial({map:new T.CanvasTexture(cc)}));crack.rotation.x=Math.PI/2;crack.position.set(0,-.009,0);sg.add(crack);E.tag(sg,'scr');
+   const bz=E.grp([0,-.024,1.15],lid),bm=M3(0x23272d,.3,.5);b(3.4,.012,.2,bm,[0,0,1.05],bz);b(3.4,.012,.2,bm,[0,0,-1.05],bz);b(.2,.012,2.3,bm,[1.6,0,0],bz);b(.2,.012,2.3,bm,[-1.6,0,0],bz);E.tag(bz,'lbez');
+   [[1.6,.45],[-1.6,.45],[1.6,1.85],[-1.6,1.85]].forEach(([x,z],i)=>E.screw('ss'+(i+1),[x,-.016,z],[0,-1,0],lid,.03));
+   b(.42,.02,.12,M3(0xe9e4d8,.1,.6),[0,-.026,.2],lid,'edp');
+   const ns=E.grp([4.4,1.05,.8],null,[-1.95,0,0]);b(3.12,.014,1.98,M3(0x0c0f14,.3,.4),[0,0,0],ns);const np=new T.Mesh(new T.PlaneGeometry(3.1,1.95),new T.MeshBasicMaterial({map:E.screenTex}));np.rotation.x=Math.PI/2;np.position.set(0,-.009,0);ns.add(np);E.tag(ns,'newscr')}
   E.lid=open=>{E.tween(lp,{r:[open?-1.95:0,0,0]},900);E.screen(open?'desk':'off')};
   E.flip=down=>{E.tween(g,{dp:[0,1.4,0]},500);E.tween(g,{r:[0,0,down?Math.PI:0]},800,520);E.tween(g,{p:[0,down?.26:0,0]},500,1340)};
   E.bottomOff=()=>{E.mv('bottom',[0,-.5,0],450);E.to('bottom',{wp:[3.9,.05,.4]},900,480)};
@@ -4441,8 +4537,9 @@ B3.lap=(E,variant)=>{
   c(.4,.34,.06,M3(0x9aa3ac,.8,.3),[-3.2,.03,1.8]);E.tray=[-3.4,.09,1.6];
   if(variant==='ssd'){ss('newssd',[3.0,.03,2.0]);E.toTray('m2screw')}
   if(variant==='batt')bt0('newbatt',[.2,.05,2.9]);
+  if(variant==='ram'){const nr=E.grp([2.4,.03,2.6]);b(1.0,.02,.38,M3(0x1f6b3a,.3,.5),[0,0,0],nr);b(.5,.012,.22,blk,[.12,.014,0],nr);b(1.0,.022,.06,M3(0xd9a63a,.9,.3),[0,0,.19],nr);E.tag(nr,'newlram')}
   E.CAM={front:[[0,3.8,6.4],[0,.6,0]],top:[[.6,6.6,3.4],[0,.3,0]],desk:[[3.6,5.6,5.6],[1,.4,1]]};
-  E.screen('desk');
+  E.screen(variant==='scr'?'off':'desk');
 };
 
 /* ---------- laser printer ---------- */
@@ -4664,6 +4761,31 @@ MD3('d3lapbatt',["3D: Ноутбуктун батареясын алмаштыр
  S3(["Жаңы батареяны ордуна коюңуз.","Установите новую батарею на место."],['newbatt'],E=>E.install('newbatt','batt'),["Батарея ошол эле партномердеги болушу керек.","Батарея должна быть с тем же партномером."],{cam:'top'}),
  ...L_CLOSE()]);
 
+MD3('d3lapram',["3D: Ноутбуктун RAM модулун (SO-DIMM) алмаштыруу","3D: Замена модуля RAM (SO-DIMM) в ноутбуке"],["Капкакты ачуу, илгичтерди ажыратуу, эски модулду чыгарып, жаңысын 30° бурч менен коюу.","Снятие крышки, разведение защёлок, извлечение старого модуля и установка нового под углом 30°."],'lap','ram',[
+ ...L_OPEN(),
+ S3(["RAM модулунун эки капталындагы илгичтерди ачыңыз.","Разведите защёлки по бокам модуля RAM."],['lram'],E=>E.to('lram',{r:[.5,0,0]},450),["Илгичтер ачылганда модуль өзү 30° бурч менен көтөрүлөт.","Когда защёлки разведены, модуль сам приподнимается под углом 30°."],{cam:'top'}),
+ S3(["Эски модулду слоттон сууруп, столго коюңуз.","Извлеките старый модуль из слота и положите на стол."],['lram'],E=>E.toDesk('lram',[-.4,.05,3.0],[0,0,0]),["Модулду алтын контакттарынан кармабаңыз — четинен кармаңыз.","Не берите модуль за золотые контакты — только за края."],{cam:'desk'}),
+ S3(["Жаңы модулду 30° бурч менен слотко салып, «чырк» эткенче ылдый басыңыз.","Вставьте новый модуль в слот под углом 30° и прижмите до щелчка."],['newlram'],E=>E.install('newlram','lram'),["Модулдагы оюкча слоттогу чыгыңкы жерге дал келиши керек — тескери кирбейт.","Вырез на модуле должен совпасть с выступом в слоте — наоборот не встанет."],{cam:'top'}),
+ ...L_CLOSE()]);
+MD3('d3lapkbd',["3D: Ноутбуктун клавиатурасын алмаштыруу","3D: Замена клавиатуры ноутбука"],["Батареяны ажыратып, клавиатураны калак менен көтөрүү, шлейфти ажыратуу жана жаңысын орнотуу.","Отключение батареи, поддевание клавиатуры лопаткой, отключение шлейфа и установка новой."],'lap','kbd',[
+ ...L_OPEN(),
+ S3(["Ноутбукту кайра оодарып, клавиатураны өйдө каратыңыз.","Переверните ноутбук клавиатурой вверх."],['base'],E=>E.flip(false),["Батарея ажыратылды — эми клавиатура менен коопсуз иштесе болот.","Батарея отключена — теперь с клавиатурой можно работать безопасно."],{any:1,cam:'front'}),
+ S3(["Пластик калак менен клавиатураны жогорку четинен акырын көтөрүңүз.","Пластиковой лопаткой аккуратно подденьте клавиатуру за верхний край."],['kbd'],E=>{E.to('kbd',{p:[0,.3,-.3],r:[.38,0,0]},600);E.fade('kcab',1,300,500)},["Клавиатура кичинекей илгичтерге бекитилген — бир жерден катуу тартпаңыз.","Клавиатура держится на мелких защёлках — не тяните сильно в одном месте."],{tool:'spudger',cam:'top'}),
+ S3(["Шлейфтин кулпусун ачып, клавиатуранын шлейфин ажыратыңыз.","Откройте замок разъёма и отключите шлейф клавиатуры."],['kcab'],E=>{E.mv('kcab',[0,0,.14],400);E.fade('kcab',0,300,420)},["ZIF кулпусун өйдө көтөрбөй шлейфти тартса, уясы сынып калат.","Если тянуть шлейф, не открыв ZIF-замок, разъём сломается."],{cam:'top'}),
+ S3(["Эски клавиатураны алып, столго коюңуз.","Снимите старую клавиатуру и положите на стол."],['kbd'],E=>E.toDesk('kbd',[-3.7,.05,-.4],[0,0,0]),["Эски клавиатураны дароо таштабаңыз — жаңысы менен салыштырыңыз.","Не выбрасывайте старую сразу — сверьте с новой."],{cam:'desk'}),
+ S3(["Жаңы клавиатуранын шлейфин туташтырып, клавиатураны ордуна басып орнотуңуз.","Подключите шлейф новой клавиатуры и прижмите её на место."],['newkbd'],E=>{E.fade('kcab',1);E.home('kcab',300);E.install('newkbd','kbd');E.fade('kcab',0,200,1250)},["Клавиатура жергиликтүү тилдин тамгалары менен болушу мүмкүн — модели (партномери) дал келсин.","Раскладка может отличаться — главное, чтобы совпадала модель (партномер)."],{cam:'top'}),
+ S3(["Ноутбукту кайра тескери буруңуз.","Снова переверните ноутбук."],['base'],E=>E.flip(true),["Эми батареяны туташтырып, капкакты жабабыз.","Теперь подключаем батарею и закрываем крышку."],{any:1,cam:'front'}),
+ ...L_CLOSE()]);
+MD3('d3lapscr',["3D: Ноутбуктун экранын (матрицасын) алмаштыруу","3D: Замена экрана (матрицы) ноутбука"],["Рамканы ажыратуу, бурамаларды чыгаруу, eDP шлейфин ажыратуу жана жаңы матрицаны орнотуу.","Снятие рамки, выкручивание винтов, отключение шлейфа eDP и установка новой матрицы."],'lap','scr',[
+ S3(["Экран жарылган. Пластик калак менен экрандын рамкасын (безелди) четинен ажыратыңыз.","Экран разбит. Пластиковой лопаткой подденьте рамку экрана (безель) по краю."],['lbez'],E=>{E.mv('lbez',[0,-.3,0],400);E.to('lbez',{wp:[4.6,1.0,-1.6]},1000,420)},["Рамка клей же илгичтерге бекитилет — калак менен акырын айлантып чыгыңыз.","Рамка держится на клее или защёлках — обходите лопаткой по кругу."],{tool:'spudger',cam:'front'}),
+ S3(["Бурагыч менен матрицанын 4 бурамасын бурап чыгарыңыз.","Отвёрткой выкрутите 4 винта матрицы."],['ss1','ss2','ss3','ss4'],(E,id)=>E.unscrew(id),["Бурамалар кичинекей — табакка салыңыз.","Винты мелкие — складывайте в тарелку."],{tool:'driver',hold:1,cam:'front'}),
+ S3(["Матрицаны алдыга жантайтып, eDP шлейфин ажыратыңыз.","Наклоните матрицу вперёд и отключите шлейф eDP."],['edp'],E=>{E.to('scr',{p:[0,-.35,1.15],r:[-.25,0,0]},500);E.mv('edp',[0,-.2,0],400,520)},["eDP — экранга сүрөт жана кубат берген шлейф. Аны жулбай, скотчун ачып ажыратыңыз.","eDP — шлейф изображения и питания экрана. Не дёргайте: снимите скотч и отключите."],{cam:'front'}),
+ S3(["Жарылган матрицаны алып, столго коюңуз.","Снимите разбитую матрицу и положите на стол."],['scr'],E=>E.to('scr',{wp:[-4.4,1.05,.6],r:[0,0,0]},1100),["Жарылган айнек колду кесип алышы мүмкүн — этият болуңуз.","Разбитое стекло может порезать руки — будьте осторожны."],{cam:'desk'}),
+ S3(["Жаңы матрицаны ордуна коюңуз.","Установите новую матрицу на место."],['newscr'],E=>E.install('newscr','scr',[-1.95,0,0],1300),["Матрица ошол эле өлчөмдө, ажыратымдуулукта жана туташтыргычта (30 pin eDP) болушу керек.","Матрица должна совпадать по размеру, разрешению и разъёму (30 pin eDP)."],{cam:'front'}),
+ S3(["eDP шлейфин жаңы матрицага туташтырыңыз.","Подключите шлейф eDP к новой матрице."],['edp'],E=>E.home('edp',400),["Туташтыргыч аягына чейин тегиз кирип, скотч менен бекитилет.","Разъём входит ровно до конца и фиксируется скотчем."],{cam:'front'}),
+ S3(["Матрицанын 4 бурамасын кайра бураңыз.","Закрутите 4 винта матрицы обратно."],['ss1','ss2','ss3','ss4'],(E,id)=>E.screwIn(id),["Бурамаларды катуу бурабаңыз — матрица жарылып кетиши мүмкүн.","Не перетягивайте винты — матрица может треснуть."],{tool:'driver',hold:1,cam:'front'}),
+ S3(["Рамканы ордуна коюп, четтерин басып бекитиңиз.","Установите рамку на место и прижмите по краям."],['lbez'],E=>E.home('lbez',1000),["Рамка экрандын четин чаңдан жана басымдан коргойт.","Рамка защищает края экрана от пыли и давления."],{cam:'front'}),
+ S3(["Ноутбукту күйгүзүп, жаңы экранды текшериңиз.","Включите ноутбук и проверьте новый экран."],['newscr','lid'],E=>E.screen('desk'),["Сүрөт так, «өлүк» пикселдер жок — иш бүттү.","Изображение чёткое, «битых» пикселей нет — работа выполнена."],{any:1,cam:'front'})]);
 MD3('d3cart',["3D: Лазердик принтердин картриджин алмаштыруу","3D: Замена картриджа лазерного принтера"],["Капкакты ачуу, эски картриджди чыгаруу, жаңысын силкилдетүү, пломбаны алуу, коюу жана басып чыгаруу.","Открыть крышку, вынуть старый картридж, покачать новый, снять пломбу, установить и напечатать."],'laser','cart',[
  S3(["Принтердин алдыңкы капкагын ачыңыз.","Откройте переднюю крышку принтера."],['cover'],E=>{E.cover(true);E.hot(true)},["Ичиндеги термоблок (кызгылт сары) абдан ысык — ага тийбеңиз.","Термоблок внутри (оранжевый) очень горячий — не трогайте."],{cam:'open'}),
  S3(["Эски картриджди туткасынан кармап чыгарыңыз.","Возьмитесь за ручку и извлеките старый картридж."],['cart'],E=>{E.to('cart',{dp:[0,0,1.6]},700);E.to('cart',{wp:[-3.8,.26,1.6],r:[0,Math.PI/2,0]},900,720);E.fade('cslot',1,300,1500)},
@@ -4845,7 +4967,7 @@ function confetti(){if(RM)return;const cv=$('#confetti'),g=cv.getContext('2d');c
   const P=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,c:['#ffd84a','#2f6fdf','#4fd08a','#ff5a4f','#d81b7a'][Math.random()*5|0]}));
   let n=0;const step=()=>{g.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-5,-3,10,6);g.restore()});if(++n<170)requestAnimationFrame(step);else{g.clearRect(0,0,cv.width,cv.height);cv.classList.remove('on')}};step()}
 function checkAch(){st.ach=st.ach||{};ACH.forEach(([id,n])=>{if(!st.ach[id]&&ACH.find(a=>a[0]===id)[3]()){st.ach[id]=1;save();setTimeout(()=>{sfx('ach');toast(`${I3('medal','ai')}<b>${esc(t(UG.newAch))}</b> ${esc(t(n))}`)},900)}})}
-function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button>${THM.btn()}${NY.on?NY.btn():''}`;NY.bind();THM.bind();$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')};{const lv=$('#hud .lv');lv.tabIndex=0;lv.setAttribute('role','link');lv.title=t(UX.myprog);lv.style.cursor='pointer';lv.onclick=()=>go('#progress');lv.onkeydown=e=>{if(e.key==='Enter')go('#progress')}}}
+function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button><span id="netst" class="netst" aria-live="polite"></span>${THM.btn()}${NY.on?NY.btn():''}`;NY.bind();THM.bind();renderNet();$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')};{const lv=$('#hud .lv');lv.tabIndex=0;lv.setAttribute('role','link');lv.title=t(UX.myprog);lv.style.cursor='pointer';lv.onclick=()=>go('#progress');lv.onkeydown=e=>{if(e.key==='Enter')go('#progress')}}}
 const daySeed=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 function mission(){
   const R_=rng(daySeed()),pool=[];M.forEach(m=>{if(m.cat==='d3'||m.cat==='diag')return;m.steps.forEach((s,k)=>{if(s.type==='choice'&&s.opts.length)pool.push({...s,_mod:m,_k:k})})});
@@ -4867,7 +4989,7 @@ const UX={search:L('Модулду издөө…','Поиск модуля…'),
  easy:L('Жеңил','Легко'),mid:L('Орто','Средне'),hard:L('Татаал','Сложно'),min:L('мүн','мин'),diff:L('Кыйындыгы','Сложность'),menu:L('Меню','Меню'),
  offS:L('Рейтинг азыр жеткиликсиз. Интернетке туташып, кийинчерээк кайра ачыңыз.','Рейтинг сейчас недоступен. Подключитесь к интернету и откройте позже.'),
  forT:L('Мугалим үчүн','Для преподавателя'),needId:L('Рейтингге кошулуу үчүн жогоруда аты-жөнүңүздү жана тайпаңызды жазыңыз.','Чтобы попасть в рейтинг, укажите вверху ФИО и группу.'),
- home:L('Башкы бет','Главная'),eye:L('100 модуль · 3D тренажёр, практика жана теория','100 модулей · 3D-тренажёр, практика и теория'),seeall:L('Баары','Все'),up:L('Жогору','Наверх'),
+ home:L('Башкы бет','Главная'),eye:L('103 модуль · 3D тренажёр, практика жана теория','103 модулей · 3D-тренажёр, практика и теория'),seeall:L('Баары','Все'),up:L('Жогору','Наверх'),
  secs:L('Бөлүмдөр','Разделы'),modsW:L('модуль','модулей'),results:L('Издөөнүн жыйынтыгы','Результаты поиска'),back2:L('← Бөлүмдөр','← Разделы'),
  myprog:L('Менин прогрессим','Мой прогресс'),progD:L('рейтинг жана жыйынтыктар','рейтинг и результаты'),achW:L('жетишкендик','достижений')};
 const SVGI=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -4958,7 +5080,7 @@ function applyLang(){
   if(R&&!$('#result').classList.contains('hide'))renderResult();
 }
 function renderHome(){
-  renderGrid();renderCta();renderStrip();
+  renderGrid();renderCta();renderStrip();renderTiles();
   if(!bandShown){bandShown=true;reveal($('#band'),'.bcard')}
   const xp=st.xp||0,i=lvOf(xp),nx=LV[i+1]?LV[i+1][0]:xp,pv=LV[i][0],pc=nx>pv?Math.round((xp-pv)/(nx-pv)*100):100,best=(st.mis||{})[daySeed()];
   $('#band').innerHTML=`<div class="bcard mis">${I3('mission','bic')}<h3>${esc(t(UG.mis))}</h3><p>${esc(t(UG.misD))}</p><div class="brow"><button class="btnA" id="mis-go">${esc(t(UG.misGo))}</button>${best!=null?`<span class="note">${esc(t(UG.misBest))}: ${best}/10</span>`:''}</div></div>
@@ -4987,7 +5109,7 @@ function resText(){
   if(!done.length)return t(UI.nores);
   return `${t(UI.student)}: ${st.name||'—'}${st.group?' ('+st.group+')':''} · ${t(LV[lvOf(st.xp||0)][1])} · ${st.xp||0} XP\n`+done.map(m=>{const rs=st.res[m.id];return `• ${t(m.title)} — ${rs.s}% (${t(UI.grade).toLowerCase()} ${rs.g}), ${rs.d}${rs.x?' · '+t(UI.exam):''}`}).join('\n');
 }
-function show(id){$('.top').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');document.body.classList.toggle('running',id==='run');['home','home-hero','run','result','teacher','prog'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0);if(id==='home'&&F.c!=='all'&&!F.q)$('#m-title').scrollIntoView({behavior:'instant'})}
+function show(id){$('.top').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');document.body.classList.toggle('running',id==='run');['home','home-hero','run','result','teacher','prog','xt'].forEach(s=>$('#'+s).classList.toggle('hide',!(id==='home'?(s==='home'||s==='home-hero'):s===id)));if(id!=='run'){D3.raf&&cancelAnimationFrame(D3.raf);D3.raf=0;clearInterval(tick)}window.scrollTo(0,0);if(id==='home'&&F.c!=='all'&&!F.q)$('#m-title').scrollIntoView({behavior:'instant'})}
 function start(id){startM(M.find(x=>x.id===id))}
 function startM(m){if(location.hash!=='#run')history.pushState(null,'','#run');if(!m.mission&&m.id){st.last=m.id;save()}if(m.gen)m={...m,steps:m.gen()};R={m,i:0,mist:[],seen:new Set(),v:m.init(),tool:'hand',xp:0,t0:Date.now(),lives:3,ok:0,runId:++runN};show('run');renderStep();clearInterval(tick);tick=setInterval(updStat,1000)}
 const cur=()=>R.m.steps[R.i];
@@ -4995,13 +5117,14 @@ const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function updStat(){if(!R)return;const sec=Math.round((Date.now()-R.t0)/1000);
   $('#run-step').textContent=`${t(UI.step)} ${R.i+1} / ${R.m.steps.length}`;
   $('#run-mist').textContent=R.m.mission?'♥'.repeat(Math.max(0,R.lives))+'♡'.repeat(3-Math.max(0,R.lives)):`${t(UI.mist)}: ${R.mist.length}`;
-  $('#run-time').textContent=`${t(UG.time)} ${mmss(sec)}`;$('#run-xp').textContent=`+${R.xp} XP`}
+  $('#run-time').textContent=`${t(UG.time)} ${mmss(sec)}`;$('#run-xp').textContent=`+${R.xp} XP`;$('#run-time').classList.remove('hurry');xtStat()}
 
 function renderStep(keep){
   const m=R.m,s=cur();
   if(!keep){R.done=false;R.sel=null;R.prog=[];R.placed={};R.stepErr=false;
     if(m.mission)R.v=s._mod.init();
     if(s.pre)s.pre(R.v);R.fx=s.enter||'';if(s.type==='choice')R.optOrd=s.opts.map((_,k)=>k).sort(()=>Math.random()-.5);if(s.type==='diag'){R.dlog=[];R.dOrd=s.faults.map((_,k)=>k).sort(()=>Math.random()-.5)}if(s.type==='order'){R.v.ord=0;R.ordList=s.items.map((_,k)=>k).sort(()=>Math.random()-.5)}}
+  {const db=$('#run-demo');db.classList.toggle('hide',!!m.mission);db.textContent='▶ '+t(L('Көрсөтмө','Демонстрация'));db.onclick=()=>{sfx('click');openDemo(R.m)}}
   $('#run-title').textContent=m.mission?`${t(UG.mis)} · ${t(s._mod.title)}`:t(m.title);
   $('#run-bar').style.width=((R.i+(R.done?1:0))/m.steps.length*100)+'%';
   updStat();
@@ -5113,7 +5236,7 @@ function bindItems(s){
 }
 /* 3D glue */
 const NM3={pwrbtn:['Кубат баскычы','Кнопка питания'],plug:['Кубат кабели','Кабель питания'],ts1:['Капкактын бурамасы','Винт крышки'],ts2:['Капкактын бурамасы','Винт крышки'],panel:['Капталдагы капкак','Боковая крышка'],frame:['Корпустун металл рамкасы','Металлическая рама корпуса'],bezel:['Алдыңкы панель','Передняя панель'],mb:['Энелик плата','Материнская плата'],rfan:['Арткы желдеткич','Задний вентилятор'],psu:['Кубат блогу','Блок питания'],cage:['Диск себети','Корзина дисков'],cpu:['Процессор','Процессор'],cooler:['Процессордун кулери','Кулер процессора'],cfp:['Кулердин кабели (CPU_FAN)','Кабель кулера (CPU_FAN)'],cs1:['Кулердин бурамасы','Винт кулера'],cs2:['Кулердин бурамасы','Винт кулера'],rslot:['RAM слоту','Слот RAM'],ram1:['RAM модулу','Модуль RAM'],ram2:['RAM модулу','Модуль RAM'],newram:['Жаңы RAM модулу','Новый модуль RAM'],latchT:['RAM илгичи','Защёлка RAM'],latchB:['RAM илгичи','Защёлка RAM'],gpu:['Видеокарта','Видеокарта'],newgpu:['Жаңы видеокарта','Новая видеокарта'],gpupow:['Видеокартанын кубат кабели','Кабель питания видеокарты'],gscrew:['Кронштейндин бурамасы','Винт планки'],platch:['PCIe илгичи','Защёлка PCIe'],
- base:['Ноутбуктун корпусу','Корпус ноутбука'],lid:['Капкак (экран)','Крышка (экран)'],batt:['Батарея','Батарея'],newbatt:['Жаңы батарея','Новая батарея'],bconn:['Батареянын коннектору','Разъём батареи'],lfan:['Желдеткич жана радиатор','Вентилятор и радиатор'],lram:['RAM (SO-DIMM)','RAM (SO-DIMM)'],m2:['M.2 слоту','Слот M.2'],ssd:['M.2 SSD','M.2 SSD'],newssd:['Жаңы M.2 SSD','Новый M.2 SSD'],m2screw:['M.2 бурамасы','Винт M.2'],bottom:['Түбүндөгү капкак','Нижняя крышка'],l1:['Түбүндөгү бурама','Винт дна'],l2:['Түбүндөгү бурама','Винт дна'],l3:['Түбүндөгү бурама','Винт дна'],l4:['Түбүндөгү бурама','Винт дна'],
+ base:['Ноутбуктун корпусу','Корпус ноутбука'],lid:['Капкак (экран)','Крышка (экран)'],batt:['Батарея','Батарея'],newbatt:['Жаңы батарея','Новая батарея'],bconn:['Батареянын коннектору','Разъём батареи'],lfan:['Желдеткич жана радиатор','Вентилятор и радиатор'],lram:['RAM (SO-DIMM)','RAM (SO-DIMM)'],newlram:['Жаңы RAM модулу','Новый модуль RAM'],kbd:['Клавиатура','Клавиатура'],newkbd:['Жаңы клавиатура','Новая клавиатура'],kcab:['Клавиатуранын шлейфи','Шлейф клавиатуры'],scr:['Жарылган матрица','Разбитая матрица'],newscr:['Жаңы матрица','Новая матрица'],lbez:['Экрандын рамкасы','Рамка экрана'],edp:['eDP шлейфи','Шлейф eDP'],ss1:['Матрицанын бурамасы','Винт матрицы'],ss2:['Матрицанын бурамасы','Винт матрицы'],ss3:['Матрицанын бурамасы','Винт матрицы'],ss4:['Матрицанын бурамасы','Винт матрицы'],m2:['M.2 слоту','Слот M.2'],ssd:['M.2 SSD','M.2 SSD'],newssd:['Жаңы M.2 SSD','Новый M.2 SSD'],m2screw:['M.2 бурамасы','Винт M.2'],bottom:['Түбүндөгү капкак','Нижняя крышка'],l1:['Түбүндөгү бурама','Винт дна'],l2:['Түбүндөгү бурама','Винт дна'],l3:['Түбүндөгү бурама','Винт дна'],l4:['Түбүндөгү бурама','Винт дна'],
  pbtn:['Басып чыгаруу баскычы','Кнопка печати'],ppower:['Кубат баскычы','Кнопка питания'],fuser:['Термоблок (ысык!)','Термоблок (горячо!)'],roller:['Кагаз роликтери','Ролики подачи'],cart:['Картридж','Картридж'],cslot:['Картридждин орду','Место картриджа'],cover:['Алдыңкы капкак','Передняя крышка'],newcart:['Жаңы картридж','Новый картридж'],seal:['Коргоочу тасма (пломба)','Защитная лента (пломба)'],jam:['Тыгылган кагаз','Замятый лист'],scrap:['Кагаздын сыныгы','Обрывок бумаги'],
  tK:['Кара резервуар (K)','Чёрный резервуар (K)'],tC:['Көгүш резервуар (C)','Голубой резервуар (C)'],tM:['Кызгылт резервуар (M)','Пурпурный резервуар (M)'],tY:['Сары резервуар (Y)','Жёлтый резервуар (Y)'],capK:['Капкак (K)','Крышка (K)'],capC:['Капкак (C)','Крышка (C)'],capM:['Капкак (M)','Крышка (M)'],capY:['Капкак (Y)','Крышка (Y)'],bK:['Кара сыя (K)','Чёрные чернила (K)'],bC:['Көгүш сыя (C)','Голубые чернила (C)'],bM:['Кызгылт сыя (M)','Пурпурные чернила (M)'],bY:['Сары сыя (Y)','Жёлтые чернила (Y)']};
 const nm3=id=>NM3[id]?NM3[id][st.lang==='ru'?1:0]:id;
@@ -5179,8 +5302,8 @@ D3.onDown=(id,ev)=>{const s=cur();if(!R||R.done||s.type!=='d3'||!s.hold||!s.tg.i
 D3.onUp=()=>{clearTimeout(holdT);if(d3Ring){d3Ring.remove();d3Ring=null}if(D3.E)D3.E.turn=null};
 
 function fail(key,msg){
-  const s=cur();sfx('err');R.stepErr=true;
-  if(!R.seen.has(R.i+':'+key)){R.seen.add(R.i+':'+key);R.mist.push({q:s.q,msg});if(R.m.mission)R.lives--}
+  const s=cur();sfx('err');if(!R.stepErr)wrNote(true);R.stepErr=true;
+  if(!R.seen.has(R.i+':'+key)){R.seen.add(R.i+':'+key);R.mist.push({q:s.q,msg});if(R.m.mission&&!R.m.kind)R.lives--}
   updStat();
   const fb=$('#fb');fb.className='fb err';fb.innerHTML=`<b>${esc(t(UI.wrong))}</b>${esc(t(msg))}`;if(s.type==='d3')d3Fb('err',fb.innerHTML);
   if(R.m.mission&&R.lives<=0){setTimeout(()=>finish(true),900)}
@@ -5190,18 +5313,19 @@ function success(){
   if(R.done)return;R.done=true;const s=cur();
   const apply=()=>{if(s.done)s.done(R.v);if(s.fx)R.fx=s.fx;if((s.done||s.fx)&&s.type!=='d3')renderScene()};
   if(s.type==='spots')setTimeout(apply,RM?0:750);else apply();
-  const g=10+(R.stepErr?0:5)+(s.type==='diag'&&R.dlog.length<=3?10:0);R.xp+=g;if(!R.stepErr)R.ok++;sfx('ok');updStat();
+  const g=10+(R.stepErr?0:5)+(s.type==='diag'&&R.dlog.length<=3?10:0);R.xp+=g;if(!R.stepErr)R.ok++;wrNote(false);sfx('ok');updStat();
   const fb=$('#fb');fb.className='fb ok';fb.innerHTML=`<b>${esc(t(UI.right))} <span class="plus">+${g} XP</span></b>${esc(t(UI.why))} ${esc(t(s.why))}`;
   const nb=$('#run-next');nb.textContent=t(R.i===R.m.steps.length-1?UI.finish:UI.next);nb.classList.remove('hide');
   if(s.type==='d3'){R.fbKeep=true;d3Fb('ok',fb.innerHTML);d3Ov();renderTools();const on=$('#sc .ovnext');on&&on.focus({preventScroll:true})}
-  $('#run-bar').style.width=((R.i+1)/R.m.steps.length*100)+'%';
+  $('#run-bar').style.width=((R.i+1)/R.m.steps.length*100)+'%';xtAfterOk();
 }
 $('#run-next').onclick=()=>{if(!R.done)return;sfx('click');if(R.i<R.m.steps.length-1){R.i++;renderStep();if(cur().type!=='d3')window.scrollTo({top:0})}else{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});finish()}};
 function finish(over){
+  if(R.finished)return;R.finished=1;
   clearInterval(tmpTimer);clearInterval(tick);
   const tm=Math.round((Date.now()-R.t0)/1000);R.tm=tm;R.over=!!over;
   if(R.m.mission){R.score=Math.round(R.ok/R.m.steps.length*100);R.grade=gradeOf(R.score);R.stars=starsOf(R.score);
-    st.mis=st.mis||{};const k=daySeed();st.mis[k]=Math.max(st.mis[k]||0,R.ok);}
+    if(R.m.kind)xtFinish(R);else{st.mis=st.mis||{};const k=daySeed();st.mis[k]=Math.max(st.mis[k]||0,R.ok)}}
   else{const sc=scoreOf(R.mist.length),g=gradeOf(sc),prev=st.res[R.m.id];R.score=sc;R.grade=g;R.stars=starsOf(sc);
     const d=new Date(),ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
     if(!prev||sc>=prev.s)st.res[R.m.id]={s:sc,g,d:ds,x:st.exam,tm:prev&&prev.tm&&prev.tm<tm?prev.tm:tm};}
@@ -5232,7 +5356,7 @@ function renderResult(){
   $('#res-list').innerHTML=R.mist.map((x,i)=>`<div><i>${i+1}</i><p>${esc(t(x.msg))}<small>${esc(t(x.q))}</small></p></div>`).join('');
   $('#res-list').classList.toggle('hide',!R.mist.length);
 }
-$('#res-retry').onclick=()=>{sfx('click');R.m.mission?startM(mission()):start(R.m.id)};
+$('#res-retry').onclick=()=>{sfx('click');R.m.kind==='blitz'?startM(blitzMod()):R.m.kind==='review'?startM(reviewMod()):R.m.mission?startM(mission()):start(R.m.id)};
 $('#res-home').onclick=()=>leaveRun();
 $('#run-back').onclick=()=>leaveRun();
 $('#lg-kg').onclick=()=>{st.lang='kg';save();applyLang()};
@@ -5325,7 +5449,8 @@ function certCanvas(k){
   const body=t(UC.body).replace('%c',t(cat)).replace('%n',String(n));
   const yb=wrap(body,790,'400 36px Inter, sans-serif',1250,48,'#101418');
   T(`${t(UC.avg)}: ${avg}%   ·   ${t(UC.lvl)}: ${t(LV[lvOf(st.xp||0)][1])}   ·   ${st.xp||0} XP`,yb+66,'600 30px Inter, sans-serif','#127a3e');
-  g.textAlign='left';g.font='600 28px Inter, sans-serif';g.fillStyle='#3a424b';g.fillText(`${t(UC.date)}: ${ds}`,160,1060);g.fillText(`ID: ${id}`,160,1104);
+  {const G=QR(certURL(k,ds,avg,id));if(G)qrDraw(g,104,912,200,G)}
+  g.textAlign='left';g.font='600 28px Inter, sans-serif';g.fillStyle='#3a424b';g.fillText(`${t(UC.date)}: ${ds}`,330,1040);g.fillText(`ID: ${id}`,330,1084);g.font='400 22px Inter, sans-serif';g.fillStyle='#5b6573';g.fillText(t(L('QR — сертификатты текшерүү','QR — проверка сертификата')),330,1124);
   g.strokeStyle='#101418';g.lineWidth=2;g.beginPath();g.moveTo(W-660,1070);g.lineTo(W-300,1070);g.stroke();g.textAlign='center';g.font='400 26px Inter, sans-serif';g.fillText(t(UC.teacher),W-480,1108);
   g.setLineDash([10,8]);g.strokeStyle='#9aa3ac';g.beginPath();g.arc(W-200,1050,78,0,7);g.stroke();g.setLineDash([]);g.fillStyle='#9aa3ac';g.font='600 22px Inter, sans-serif';g.fillText(t(UC.seal),W-200,1058);
   return {cv,id};
@@ -5361,11 +5486,12 @@ const GS_URL='https://script.google.com/macros/s/AKfycbw3mm1LERwNUjdz8LpQDz5ULhR
 const API=GS_URL||'api.php';let ONL=false,BOARD=null;
 const UR={title:L('Тайпалар рейтинги (ушул жума)','Рейтинг групп (эта неделя)'),off:L('Рейтинг мугалим Google Таблицаны туташтырганда же тренажёр колледждин сайтына коюлганда иштейт. Аты-жөнүңүздү жана тайпаңызды жазып коюңуз.','Рейтинг заработает, когда преподаватель подключит Google Таблицу или разместит тренажёр на сайте колледжа. Укажите ФИО и группу.'),top:L('Мыкты студенттер','Лучшие студенты'),none:L('Бул жумада азырынча жыйынтык жок.','На этой неделе пока нет результатов.'),grp:L('Тайпа','Группа'),gph:L('Тайпа: ПОВ-1-25','Группа: ПОВ-1-25')};
 function apiGet(a){return fetch(GS_URL?(GS_URL+'?a='+a):(API+'?'+a),{cache:'no-store',redirect:'follow'}).then(r=>r.ok?r.json():null)}
-function apiPing(){try{apiGet('ping').then(j=>{if(j&&j.ok){ONL=true;loadBoard()}}).catch(()=>{})}catch(e){}}
+function apiPing(){try{apiGet('ping').then(j=>{if(j&&j.ok){ONL=true;loadBoard();qFlush()}}).catch(()=>{})}catch(e){}}
 function loadBoard(){if(!ONL)return;apiGet('board').then(j=>{if(j&&j.ok){BOARD=j;if(!$('#home').classList.contains('hide'))renderHome()}}).catch(()=>{})}
-function apiSend(){if(!ONL||!st.name||!st.group||!R)return;try{const body=JSON.stringify({name:st.name,group:st.group,mod:R.m.id,score:R.score,xp:R.xp,mission:!!R.m.mission});
+function apiSend(){if(!st.name||!st.group||!R||R.m.kind)return;try{const body=JSON.stringify({name:st.name,group:st.group,mod:R.m.id,score:R.score,xp:R.xp,mission:!!R.m.mission});
+  if(!ONL||!navigator.onLine){qPush(body);return}
   const p=GS_URL?fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body,redirect:'follow'}):fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body});
-  p.then(()=>setTimeout(loadBoard,800)).catch(()=>setTimeout(loadBoard,1500))}catch(e){}}
+  p.then(()=>setTimeout(loadBoard,800)).catch(()=>{qPush(body);setTimeout(loadBoard,1500)})}catch(e){}}
 function rankHTML(){
   if(!ONL||!BOARD)return `<p class="note">${esc(t(UX.offS))}</p><details class="tdet"><summary>${esc(t(UX.forT))}</summary><p class="note">${esc(t(UR.off))}</p></details>`;
   const need=(!st.name||!st.group)?`<p class="note" style="margin-top:8px">${esc(t(UX.needId))}</p>`:'';
@@ -5378,7 +5504,7 @@ function rankHTML(){
 const AUTH_MAIL='baiel290304@gmail.com'; // ← автордун email дареги
 const UFT={col:L('Таш-Көмүр аймактык колледжи','Таш-Кумырский региональный колледж'),col2:L('Таш-Кумырский региональный колледж','Таш-Көмүр аймактык колледжи'),
  tag:L('Компьютер, ноутбук жана принтер боюнча практикалык тренажёр: 3D моделдер, «Бузулууну тап» сценарийлери жана сертификат.','Практический тренажёр по компьютеру, ноутбуку и принтеру: 3D-модели, сценарии «Найди неисправность» и сертификат.'),
- secs:L('Бөлүмдөр','Разделы'),cont:L('Байланыш','Контакты'),mods:L('100 модуль','100 модулей'),off:L('Интернетсиз иштейт','Работает офлайн'),top:L('↑ Жогору','↑ Наверх')};
+ secs:L('Бөлүмдөр','Разделы'),cont:L('Байланыш','Контакты'),mods:L('103 модуль','103 модулей'),off:L('Интернетсиз иштейт','Работает офлайн'),top:L('↑ Жогору','↑ Наверх')};
 const UA={link:L('Автор жөнүндө','Об авторе'),foot:L('ТРК · Виртуалдык устакана · Автор: Бактыбек уулу Байэл, окутуучу','ТРК · Виртуальная мастерская · Автор: Бактыбек уулу Байэл, преподаватель'),
  name:L('Бактыбек уулу Байэл','Бактыбек уулу Байэл'),role:L('Окутуучу · Таш-Көмүр аймактык колледжи','Преподаватель · Таш-Кумырский региональный колледж'),
  about:L('«Виртуалдык устакананын» автору. Тренажёр колледждин студенттери компьютер, ноутбук жана принтер менен иштөөнү практикада, коопсуз үйрөнүшү үчүн түзүлгөн. Сунуш же ката тапсаңыз, жазыңыз.','Автор «Виртуальной мастерской». Тренажёр создан, чтобы студенты колледжа безопасно отрабатывали на практике работу с компьютером, ноутбуком и принтером. Если есть предложение или нашли ошибку — напишите.'),
@@ -5432,11 +5558,32 @@ function renderTeacher(){
   $('#t-lkey').textContent=t(UT.key);$('#t-lgrp').textContent=t(UT.grp);$('#t-load').textContent=t(UT.load);
   if(!TD){$('#t-out').innerHTML='';return}
   if(!TD.length){$('#t-out').innerHTML=`<p class="note">${esc(t(UT.empty))}</p>`;return}
-  $('#t-out').innerHTML=`<div class="nav" style="margin:0 0 12px"><button class="btnA" id="t-csvs">${esc(t(UT.csvS))}</button><button class="btn2" id="t-csvd">${esc(t(UT.csvD))}</button><span class="note" style="align-self:center">${TD.length} ${esc(t(UT.found))}</span></div>
-  <div class="tbl"><table><thead><tr>${UT.cols.map((c,i)=>`<th${i>=2&&i<=4?' class="n"':''}>${esc(t(c))}</th>`).join('')}</tr></thead><tbody>${TD.map(o=>`<tr><td>${esc(o.g)}</td><td>${esc(o.n)}</td><td class="n">${o.passed} / ${M.length}</td><td class="n">${o.avg}%</td><td class="n">${o.xp}</td><td>${esc(fmtD(o.last))}</td></tr>`).join('')}</tbody></table></div>`;
+  const TS=renderTeacher.s=renderTeacher.s||{k:'g',d:1,q:''},q=TS.q.toLowerCase();
+  const key={g:o=>o.g+' '+o.n,n:o=>o.n,p:o=>o.passed,a:o=>o.avg,x:o=>o.xp,l:o=>o.last}[TS.k];
+  const rows=TD.map((o,i)=>({o,i})).filter(({o})=>!q||(o.n+' '+o.g).toLowerCase().includes(q)).sort((A,B)=>{const a=key(A.o),b=key(B.o);return (typeof a==='string'?a.localeCompare(b):a-b)*TS.d});
+  const wk=Date.now()-7*864e5,act=TD.filter(o=>o.last>=wk).length,gavg=Math.round(TD.reduce((a,o)=>a+o.avg,0)/TD.length),gxp=TD.reduce((a,o)=>a+o.xp,0);
+  const MS={};TD.forEach(o=>Object.entries(o.mods).forEach(([id,md])=>{const x=MS[id]=MS[id]||{n:0,sum:0,pass:0,tries:0};x.n++;x.sum+=md.best;x.tries+=md.tries;if(md.best>=60)x.pass++}));
+  const hard=Object.entries(MS).filter(([,x])=>x.n>=1).map(([id,x])=>({id,avg:Math.round(x.sum/x.n),n:x.n,pr:Math.round(x.pass/x.n*100),tr:(x.tries/x.n).toFixed(1)})).sort((a,b)=>a.avg-b.avg).slice(0,10);
+  const C=[['g',UT.cols[0]],['n',UT.cols[1]],['p',UT.cols[2]],['a',UT.cols[3]],['x',UT.cols[4]],['l',UT.cols[5]]];
+  $('#t-out').innerHTML=`<div class="tstats"><div><b>${TD.length}</b><span>${TT('студент','студентов')}</span></div><div><b>${act}</b><span>${TT('акыркы 7 күндө активдүү','активны за 7 дней')}</span></div><div><b>${gavg}%</b><span>${TT('орточо балл','средний балл')}</span></div><div><b>${gxp}</b><span>XP ${TT('баары','всего')}</span></div></div>
+  <div class="nav" style="margin:0 0 12px"><input id="t-q" class="glq" type="search" value="${esc(TS.q)}" placeholder="${TT('Студентти издөө…','Поиск студента…')}" style="flex:1 1 220px;margin:0"><button class="btnA" id="t-csvs">${esc(t(UT.csvS))}</button><button class="btn2" id="t-csvd">${esc(t(UT.csvD))}</button></div>
+  <div class="tbl"><table><thead><tr>${C.map(([k,c],i)=>`<th${i>=2&&i<=4?' class="n"':''}><button type="button" class="tsort" data-k="${k}">${esc(t(c))}${TS.k===k?(TS.d>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(({o,i})=>`<tr class="trow" data-i="${i}" tabindex="0"><td>${esc(o.g)}</td><td>${esc(o.n)}</td><td class="n">${o.passed} / ${M.length}</td><td class="n"><span class="badge g${gradeOf(o.avg)}">${o.avg}%</span></td><td class="n">${o.xp}</td><td>${esc(fmtD(o.last))}</td></tr>`).join('')}</tbody></table></div>
+  <p class="note">${TT('Студенттин толук жыйынтыгын көрүү үчүн сапты басыңыз.','Нажмите на строку, чтобы увидеть подробные результаты студента.')}</p>
+  ${hard.length?`<h3 class="xh">${TT('Эң кыйын модулдар','Самые трудные модули')}</h3><div class="tbl"><table><thead><tr><th>${TT('Модуль','Модуль')}</th><th class="n">${TT('Орточо','Средний')}</th><th class="n">${TT('Өттү','Сдали')}</th><th class="n">${TT('Студент','Студентов')}</th><th class="n">${TT('Аракет/студ.','Попыток/студ.')}</th></tr></thead><tbody>${hard.map(h=>{const m=M.find(x=>x.id===h.id);return `<tr><td>${esc(m?t(m.title):h.id)}</td><td class="n"><span class="badge g${gradeOf(h.avg)}">${h.avg}%</span></td><td class="n">${h.pr}%</td><td class="n">${h.n}</td><td class="n">${h.tr}</td></tr>`}).join('')}</tbody></table></div><p class="note">${TT('Бул модулдарды сабакта кошумча түшүндүрүү сунушталат.','Эти модули стоит дополнительно разобрать на занятии.')}</p>`:''}`;
   $('#t-csvs').onclick=()=>dl(csvBlob([UT.cols.map(t),...TD.map(o=>[o.g,o.n,o.passed,o.avg,o.xp,fmtD(o.last)])]),'TRK_jyiyntyk.csv');
   $('#t-csvd').onclick=()=>{const rows=[UT.dcols.map(t)];TD.forEach(o=>Object.entries(o.mods).forEach(([id,md])=>{const m=M.find(x=>x.id===id);rows.push([o.g,o.n,m?t(m.title):id,md.best,gradeOf(md.best),md.tries,fmtD(md.last)])}));dl(csvBlob(rows),'TRK_toluk.csv')};
+  $('#t-q').oninput=e=>{TS.q=e.target.value;const p=e.target.selectionStart;renderTeacher();const n=$('#t-q');n.focus();n.setSelectionRange(p,p)};
+  $('#t-out').querySelectorAll('.tsort').forEach(b=>b.onclick=()=>{TS.d=TS.k===b.dataset.k?-TS.d:1;TS.k=b.dataset.k;renderTeacher()});
+  $('#t-out').querySelectorAll('.trow').forEach(r=>keyAct(r,()=>teachStudent(TD[+r.dataset.i])));
 }
+function teachStudent(o){const m=$('#modal'),ms=Object.entries(o.mods).map(([id,md])=>({id,...md,m:M.find(x=>x.id===id)})).sort((a,b)=>a.best-b.best);
+  const byCat=CATS.map(([k,n])=>{const all=M.filter(x=>x.cat===k),dn=all.filter(x=>o.mods[x.id]&&o.mods[x.id].best>=60).length;return {n,dn,all:all.length}}).filter(x=>x.all);
+  m.innerHTML=`<div class="mbox tstud" role="document"><div class="rhead"><div><p class="reye">${esc(o.g)}</p><h2 id="ts-title">${esc(o.n)}</h2></div><button class="btn2" id="ts-x">${esc(t(UA.close))}</button></div>
+   <div class="tstats"><div><b>${o.passed}/${M.length}</b><span>${TT('өтүлдү','пройдено')}</span></div><div><b>${o.avg}%</b><span>${TT('орточо','средний')}</span></div><div><b>${o.xp}</b><span>XP</span></div><div><b>${esc(fmtD(o.last))}</b><span>${TT('акыркы жолу','последний раз')}</span></div></div>
+   <h3>${TT('Бөлүмдөр боюнча','По разделам')}</h3><div class="tcats">${byCat.map(c=>`<div><span>${esc(t(c.n))}</span><div class="xpbar"><i style="width:${Math.round(c.dn/c.all*100)}%"></i></div><small>${c.dn}/${c.all}</small></div>`).join('')}</div>
+   <h3>${TT('Модулдар (алсызынан башталат)','Модули (сначала слабые)')}</h3><div class="tbl"><table><thead><tr><th>${TT('Модуль','Модуль')}</th><th class="n">${TT('Мыкты балл','Лучший балл')}</th><th class="n">${TT('Аракет','Попыток')}</th><th>${TT('Акыркы жолу','Последний раз')}</th></tr></thead><tbody>${ms.map(x=>`<tr><td>${esc(x.m?t(x.m.title):x.id)}</td><td class="n"><span class="badge g${gradeOf(x.best)}">${x.best}%</span></td><td class="n">${x.tries}</td><td>${esc(fmtD(x.last))}</td></tr>`).join('')}</tbody></table></div></div>`;
+  m.setAttribute('aria-labelledby','ts-title');m.classList.remove('hide');const close=()=>{m.classList.add('hide');document.removeEventListener('keydown',kd)},kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);$('#ts-x').onclick=close;m.onclick=e=>{if(e.target===m)close()};$('#ts-x').focus()}
+
 function csvBlob(rows){const c=v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v))v="'"+v;return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   return new Blob(['﻿'+rows.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'})}
 function teachLoad(e){e&&e.preventDefault();const key=$('#t-key').value.trim(),grp=$('#t-grp').value.trim().toUpperCase();if(!key)return;
@@ -5455,6 +5602,7 @@ function route(){
   const h=location.hash;
   if(h==='#run'){if(R&&($('#run').classList.contains('hide')===false||$('#result').classList.contains('hide')===false))return;history.replaceState(null,'',F.c!=='all'?'#c-'+F.c:location.pathname+location.search);return route()}
   clearInterval(tmpTimer);
+  if(XT.R[h]){show('xt');XT.R[h]();return}
   if(h==='#teacher'){show('teacher');return}
   if(h==='#progress'){show('prog');renderHome();return}
   const was=F.c,c=h.startsWith('#c-')?h.slice(3):'all';
@@ -5473,6 +5621,469 @@ $('#mq').oninput=e=>{F.q=e.target.value;renderGrid(true)};
 $('#grid').addEventListener('pointermove',e=>{const c=e.target.closest('.mcard');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
 {const tp=$('.top'),fb=$('#fab'),onS=()=>{tp.classList.toggle('scrolled',scrollY>8);fb.classList.toggle('on',scrollY>1400)};fb.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});addEventListener('scroll',onS,{passive:true});onS()}
 
+/* ============ КОШУМЧА КУРАЛДАР (XT): кураштыруу, карточкалар, каталар, блиц, тармак, кубок, текшерүү ============ */
+const XT={R:{}};
+const TT=(kg,ru)=>esc(t(L(kg,ru)));
+const xtHead=(ic,kg,ru,skg,sru)=>`<div class="rhead"><div class="th">${I3(ic)}<div><h2>${TT(kg,ru)}</h2>${skg?`<p class="note">${TT(skg,sru)}</p>`:''}</div></div><button class="btn2" type="button" data-xback>${esc(t(UX.back2))}</button></div>`;
+const xtBind=()=>{$('#xt').querySelectorAll('[data-xback]').forEach(b=>b.onclick=()=>{sfx('click');go('')})};
+const todayK=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+const dayN=k=>{const y=Math.floor(k/10000),m=Math.floor(k/100)%100,d=k%100;return Math.round(Date.UTC(y,m-1,d)/864e5)};
+/* --- күндөр сериясы (streak) --- */
+function streak(){const ds=(st.days||[]).map(dayN).sort((a,b)=>b-a);if(!ds.length)return 0;const now=dayN(todayK());if(now-ds[0]>1)return 0;let n=1;for(let i=1;i<ds.length;i++){if(ds[i-1]-ds[i]===1)n++;else if(ds[i-1]!==ds[i])break}return n}
+{const k=todayK();st.days=st.days||[];if(!st.days.includes(k)){st.days.push(k);st.days=st.days.slice(-60);save()}}
+/* --- жаңы жетишкендиктер --- */
+const catAll=c=>{const ms=M.filter(m=>m.cat===c);return ms.length&&ms.every(m=>st.res[m.id]&&st.res[m.id].s>=60)};
+ACH.push(
+ ['netm',L('Тармак устасы','Мастер сети'),L('«Тармак» бөлүмүнүн баары бүттү','Пройден весь раздел «Сеть»'),()=>catAll('net')],
+ ['prnd',L('Принтер доктуру','Доктор принтеров'),L('«Принтерлер» бөлүмүнүн баары бүттү','Пройден весь раздел «Принтеры»'),()=>catAll('print')],
+ ['streak',L('Сериялык','Серийный'),L('7 күн катары менен кирди','7 дней подряд'),()=>streak()>=7],
+ ['blitz',L('Чагылган','Молния'),L('Блицте 15+ туура жооп','15+ верных в блице'),()=>(st.blitz||0)>=15],
+ ['builder',L('Кураштыруучу','Сборщик'),L('Кураштырууда 80%дан жогору','Сборка ПК на 80%+'),()=>Object.values(st.build||{}).some(v=>v>=80)],
+ ['words',L('Сөз байлыгы','Словарный запас'),L('30 термин үйрөнүлдү','Выучено 30 терминов'),()=>Object.values(st.cards||{}).filter(v=>v>=2).length>=30],
+ ['fixer',L('Катанын үстүндө иш','Работа над ошибками'),L('Кайталоодо 10 ката оңдолду','Исправлено 10 ошибок'),()=>(st.fixed||0)>=10],
+ ['admin',L('Админ','Админ'),L('Тармак симуляторунун бардык тапшырмасы','Все задания симулятора сети'),()=>NS&&NS.tasks.every(x=>(st.net||{})[x.id])]
+);
+/* --- каталарды эсте сактоо --- */
+const wrKey=()=>{const s=cur();return R.m.mission?(s._mod&&s._mod.id+':'+s._k):R.m.id+':'+R.i};
+function wrNote(bad){try{const s=cur();if(!s||s.type!=='choice'||!s.opts||!s.opts.length)return;const k=wrKey();if(!k||k.startsWith('undefined'))return;st.wr=st.wr||{};
+  if(bad){st.wr[k]=(st.wr[k]||0)+1;save()}else if(R.m.kind==='review'&&!R.stepErr&&st.wr[k]){delete st.wr[k];st.fixed=(st.fixed||0)+1;save()}}catch(e){}}
+function wrPool(){const out=[];Object.keys(st.wr||{}).forEach(k=>{const [mid,ks]=k.split(':'),m=M.find(x=>x.id===mid),s=m&&m.steps[+ks];if(s&&s.type==='choice'&&s.opts.length)out.push({...s,_mod:m,_k:+ks})});return out}
+function reviewMod(){const p=wrPool().sort(()=>Math.random()-.5).slice(0,15);return {id:'review',mission:true,kind:'review',title:L('Каталарды кайталоо','Работа над ошибками'),init:()=>({}),steps:p}}
+/* --- блиц --- */
+const BLITZ_S=60;
+function blitzMod(){const pool=[];M.forEach(m=>{if(m.cat==='d3'||m.cat==='diag')return;m.steps.forEach((s,k)=>{if(s.type==='choice'&&s.opts.length>1)pool.push({...s,_mod:m,_k:k})})});
+  pool.sort(()=>Math.random()-.5);return {id:'blitz',mission:true,kind:'blitz',title:L('Блиц: 60 секунд','Блиц: 60 секунд'),init:()=>({}),steps:pool.slice(0,40)}}
+function xtFinish(R){if(R.m.kind==='blitz'){const n=R.ok;R.score=Math.min(100,n*5);R.grade=gradeOf(R.score);R.stars=n>=15?3:n>=10?2:n>=5?1:0;st.blitz=Math.max(st.blitz||0,n)}
+  if(R.m.kind==='review'){R.score=R.m.steps.length?Math.round(R.ok/R.m.steps.length*100):100;R.grade=gradeOf(R.score);R.stars=starsOf(R.score)}}
+function xtStat(){if(!R||!R.m.kind)return false;
+  if(R.m.kind==='blitz'){const left=Math.max(0,BLITZ_S-Math.floor((Date.now()-R.t0)/1000));$('#run-mist').textContent=`✓ ${R.ok}`;$('#run-time').textContent=`⏱ ${mmss(left)}`;$('#run-time').classList.toggle('hurry',left<=10);
+    if(left<=0&&!R.fin){R.fin=1;finish(false)}return true}
+  if(R.m.kind==='review'){$('#run-mist').textContent=`${t(UI.mist)}: ${R.mist.length}`;return false}return false}
+function xtAfterOk(){if(R&&R.m.kind==='blitz'){const id=R.runId;setTimeout(()=>{if(R&&R.runId===id&&!R.fin&&R.done){if(R.i<R.m.steps.length-1){R.i++;renderStep()}else{R.fin=1;finish(false)}}},450)}}
+XT.R['#review']=()=>{const p=wrPool(),weak=M.filter(m=>st.res[m.id]&&st.res[m.id].s<75).sort((a,b)=>st.res[a.id].s-st.res[b.id].s);
+  $('#xt').innerHTML=xtHead('review','Каталарды кайталоо','Работа над ошибками','Сиз жаңылган суроолор ушул жерге чогулат. Туура жооп берсеңиз, суроо тизмеден өчөт.','Сюда собираются вопросы, где вы ошиблись. Ответите верно — вопрос уйдёт из списка.')+
+  `<div class="xgrid2"><div class="xcard"><p class="xbig">${p.length}</p><p>${TT('сакталган ката суроо','сохранённых вопросов с ошибкой')}</p><div class="nav"><button class="btnA" id="rv-go" ${p.length?'':'disabled'}>${TT('Кайталоону баштоо','Начать повторение')}</button></div>
+   <p class="note">${TT('Оңдолгон каталар','Исправлено ошибок')}: <b>${st.fixed||0}</b></p></div>
+   <div class="xcard"><h3>${TT('Начар өтүлгөн модулдар (75%дан төмөн)','Слабые модули (ниже 75%)')}</h3>${weak.length?`<div class="rlist">${weak.map(m=>`<button class="rrow" data-m="${m.id}"><span class="rcat c-${m.cat}">${I3(m.cat)}</span><span class="rn">${esc(t(m.title))}</span><span class="badge g${st.res[m.id].g}">${st.res[m.id].s}%</span></button>`).join('')}</div>`:`<p class="note">${TT('Начар модуль жок — азаматсыз!','Слабых модулей нет — отлично!')}</p>`}</div></div>
+   ${p.length?`<h3 class="xh">${TT('Суроолор','Вопросы')}</h3><div class="xlist">${p.slice(0,30).map(s=>`<div><b>${esc(t(s.q))}</b><small>${esc(t(s._mod.title))} · ${TT('ката','ошибок')}: ${st.wr[s._mod.id+':'+s._k]}</small></div>`).join('')}</div>`:''}`;
+  xtBind();const g=$('#rv-go');if(g)g.onclick=()=>{sfx('click');startM(reviewMod())};
+  $('#xt').querySelectorAll('.rrow').forEach(b=>b.onclick=()=>{sfx('click');start(b.dataset.m)})};
+XT.R['#blitz']=()=>{$('#xt').innerHTML=xtHead('blitz','Блиц: убакытка каршы','Блиц: на время','60 секундда канча суроого туура жооп бересиз? Туура жооп берсеңиз, кийинкиси өзү ачылат.','Сколько вопросов успеете за 60 секунд? После верного ответа следующий открывается сам.')+
+  `<div class="xgrid2"><div class="xcard xcen">${I3('blitz','xhero')}<p class="xbig">${st.blitz||0}</p><p>${TT('сиздин рекорд','ваш рекорд')}</p><div class="nav" style="justify-content:center"><button class="btnA" id="bz-go">${TT('Баштоо ▶','Старт ▶')}</button></div></div>
+  <div class="xcard"><h3>${TT('Эрежелер','Правила')}</h3><ul class="xul"><li>${TT('Убакыт — 60 секунд.','Время — 60 секунд.')}</li><li>${TT('Ар бир туура жооп = 1 упай жана XP.','Каждый верный ответ = 1 очко и XP.')}</li><li>${TT('Ката кетсе, туура жоопту тапканча улантасыз — убакыт кетет.','При ошибке ищите верный ответ — время идёт.')}</li><li>${TT('15+ туура жооп — «Чагылган» бейджиги.','15+ верных — значок «Молния».')}</li></ul></div></div>`;
+  xtBind();$('#bz-go').onclick=()=>{sfx('click');startM(blitzMod())}};
+/* --- тайпалар кубогу --- */
+function weekLeft(){const n=new Date(),d=(7-((n.getDay()+6)%7))%7,e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+d,23,59,59);let s=Math.max(0,Math.round((e-n)/1000));const dd=Math.floor(s/86400);s%=86400;return `${dd} ${t(L('күн','дн.'))} ${Math.floor(s/3600)} ${t(L('саат','ч'))}`}
+XT.R['#cup']=()=>{const B=ONL&&BOARD;let body='';
+  if(!B)body=`<div class="xcard"><p>${esc(t(UX.offS))}</p><p class="note">${esc(t(UR.off))}</p></div>`;
+  else if(!B.groups.length)body=`<div class="xcard"><p>${esc(t(UR.none))}</p></div>`;
+  else{const G=B.groups,me=st.group?G.findIndex(g=>g.group===st.group.toUpperCase()):-1,md=['🥇','🥈','🥉'];
+    body=`<div class="podium">${[1,0,2].filter(i=>G[i]).map(i=>`<div class="pod p${i}${i===me?' me':''}"><span class="pm">${md[i]}</span><b>${esc(G[i].group)}</b><small>${G[i].xp} XP · ${G[i].n||1} ${TT('студ.','студ.')}</small><i style="height:${[120,90,70][i]}px"></i></div>`).join('')}</div>
+    ${me>-1?`<p class="xme">${TT('Сиздин тайпа','Ваша группа')}: <b>${me+1}-${TT('орун','место')}</b>${me>0?` · ${TT('алдыңкы тайпага чейин','до группы выше')} <b>${G[me-1].xp-G[me].xp+1} XP</b>`:` · ${TT('Сиздер биринчисиздер!','Вы на первом месте!')}`}</p>`:st.group?'':`<p class="note">${esc(t(UX.needId))}</p>`}
+    <div class="xgrid2"><div class="xcard"><h3>${TT('Бардык тайпалар','Все группы')}</h3><table class="xtab"><tr><th>#</th><th>${TT('Тайпа','Группа')}</th><th class="n">XP</th><th class="n">${TT('Студент','Студентов')}</th><th class="n">XP/${TT('студ.','студ.')}</th></tr>${G.map((g,i)=>`<tr${i===me?' class="me"':''}><td>${i+1}</td><td>${esc(g.group)}</td><td class="n">${g.xp}</td><td class="n">${g.n||'—'}</td><td class="n">${g.n?Math.round(g.xp/g.n):'—'}</td></tr>`).join('')}</table></div>
+    <div class="xcard"><h3>${TT('Жуманын мыкты студенттери','Лучшие студенты недели')}</h3><ol class="xol">${(B.top||[]).map(p=>`<li><b>${esc(p.name)}</b> <small>${esc(p.group)}</small><span>${p.xp} XP</span></li>`).join('')}</ol></div></div>`}
+  $('#xt').innerHTML=xtHead('cup','Тайпалар кубогу','Кубок групп','Ар жумада тайпалар XP топтоп жарышат. Жума жекшембиде 23:59да бүтөт.','Каждую неделю группы соревнуются по XP. Неделя заканчивается в воскресенье в 23:59.')+
+   `<p class="xchip">⏳ ${TT('Жуманын аягына чейин','До конца недели')}: <b>${esc(weekLeft())}</b></p>`+body;xtBind();if(ONL)loadBoard()};
+/* --- офлайн кезек --- */
+function qPush(body){st.q=st.q||[];st.q.push(body);if(st.q.length>300)st.q=st.q.slice(-300);save();renderNet()}
+function qFlush(){if(!ONL||!navigator.onLine||!st.q||!st.q.length||qFlush.busy)return;qFlush.busy=1;const b=st.q[0];
+  const p=GS_URL?fetch(GS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:b,redirect:'follow'}):fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:b});
+  p.then(r=>{if(GS_URL||r.ok){st.q.shift();save()}qFlush.busy=0;renderNet();if(st.q.length)setTimeout(qFlush,400);else loadBoard()}).catch(()=>{qFlush.busy=0})}
+function renderNet(){let el=$('#netst');if(!el)return;const n=(st.q||[]).length,off=!navigator.onLine;el.className='netst'+(off?' off':n?' wait':'');
+  el.textContent=off?t(L('Офлайн','Офлайн'))+(n?` · ${n}`:''):n?`⇡ ${n}`:'';el.title=off?t(L('Интернет жок. Жыйынтыктар сакталып, кийин жөнөтүлөт.','Нет интернета. Результаты сохранятся и отправятся позже.')):n?t(L('Жөнөтүлө элек жыйынтыктар','Неотправленные результаты')):''}
+addEventListener('online',()=>{renderNet();apiPing()});addEventListener('offline',renderNet);
+/* --- башкы беттеги куралдар --- */
+function renderTiles(){const el=$('#xtiles');if(!el)return;if(F.c!=='all'||F.q){el.innerHTML='';return}const nw=wrPool().length,sk=streak(),nd=Object.values(st.cards||{}).filter(v=>v>=2).length,ns=NS?NS.tasks.filter(x=>(st.net||{})[x.id]).length:0;
+  const T_=[['#build','build',L('ПК кураштыруу','Сборка ПК'),L('Бюджетке ылайык тетиктерди тандаңыз','Подберите комплектующие под бюджет'),Object.keys(st.build||{}).length?`${TT('мыкты','лучший')}: ${Math.max(...Object.values(st.build))}%`:''],
+   ['#netsim','netsim',L('Тармак симулятору','Симулятор сети'),L('Туташтыруу, IP, DHCP жана ping','Подключение, IP, DHCP и ping'),`${ns}/${NS?NS.tasks.length:0}`],
+   ['#cards','cards',L('Карточкалар жана сөздүк','Карточки и словарь'),L('Терминдер: KG / RU / EN','Термины: KG / RU / EN'),`${nd}/${GL.length}`],
+   ['#review','review',L('Каталарды кайталоо','Работа над ошибками'),L('Жаңылган суроолорго кайтуу','Вернуться к вопросам с ошибками'),nw?`${nw} ${TT('суроо','вопр.')}`:''],
+   ['#blitz','blitz',L('Блиц: 60 секунд','Блиц: 60 секунд'),L('Убакытка каршы суроолор','Вопросы на время'),st.blitz?`${TT('рекорд','рекорд')}: ${st.blitz}`:''],
+   ['#cup','cup',L('Тайпалар кубогу','Кубок групп'),L('Жумалык жарыш','Еженедельное соревнование'),'']];
+  el.innerHTML=`<div class="xthead"><h2>${TT('Куралдар жана оюндар','Инструменты и игры')}</h2>${sk?`<span class="xstreak">${I3('fire')}<b>${sk}</b> ${TT('күн катары менен','дн. подряд')}</span>`:''}</div><div class="xtiles">${T_.map(([h,ic,n,d,b])=>`<button class="xtile" data-h="${h}" type="button">${I3(ic)}<span><b>${esc(t(n))}</b><small>${esc(t(d))}</small></span>${b?`<em>${b}</em>`:''}</button>`).join('')}</div>`;
+  el.querySelectorAll('.xtile').forEach(b=>b.onclick=()=>{sfx('click');go(b.dataset.h)})}
+
+/* --- ПК кураштыруу симулятору --- */
+const PB={
+ cpu:[
+  {id:'i3',n:'Intel Core i3-12100F',so:'LGA1700',w:58,p:7500,pf:40,ig:0,box:1},
+  {id:'i5a',n:'Intel Core i5-12400',so:'LGA1700',w:65,p:13500,pf:55,ig:1,box:1},
+  {id:'i5b',n:'Intel Core i5-13400F',so:'LGA1700',w:65,p:16000,pf:65,ig:0,box:1},
+  {id:'i7',n:'Intel Core i7-14700K',so:'LGA1700',w:125,p:38000,pf:90,ig:1,box:0},
+  {id:'r5a',n:'AMD Ryzen 5 5600',so:'AM4',w:65,p:10000,pf:52,ig:0,box:1},
+  {id:'r5g',n:'AMD Ryzen 5 8600G',so:'AM5',w:65,p:19000,pf:62,ig:1,box:1},
+  {id:'r5b',n:'AMD Ryzen 5 7600',so:'AM5',w:65,p:17500,pf:68,ig:1,box:1},
+  {id:'r7',n:'AMD Ryzen 7 7800X3D',so:'AM5',w:120,p:36000,pf:95,ig:1,box:0}],
+ mb:[
+  {id:'h610',n:'Intel H610M (mATX, DDR4)',so:'LGA1700',ram:'DDR4',f:'mATX',p:7000},
+  {id:'b760',n:'Intel B760M (mATX, DDR5)',so:'LGA1700',ram:'DDR5',f:'mATX',p:12500},
+  {id:'z790',n:'Intel Z790 (ATX, DDR5)',so:'LGA1700',ram:'DDR5',f:'ATX',p:24000},
+  {id:'a520',n:'AMD A520M (mATX, DDR4)',so:'AM4',ram:'DDR4',f:'mATX',p:5500},
+  {id:'b550',n:'AMD B550 (ATX, DDR4)',so:'AM4',ram:'DDR4',f:'ATX',p:9500},
+  {id:'b650',n:'AMD B650M (mATX, DDR5)',so:'AM5',ram:'DDR5',f:'mATX',p:13000},
+  {id:'x670',n:'AMD X670E (ATX, DDR5)',so:'AM5',ram:'DDR5',f:'ATX',p:30000}],
+ ram:[
+  {id:'d4_8',n:'DDR4 8 GB (1×8)',t:'DDR4',gb:8,p:2000},{id:'d4_16',n:'DDR4 16 GB (2×8)',t:'DDR4',gb:16,p:3800},{id:'d4_32',n:'DDR4 32 GB (2×16)',t:'DDR4',gb:32,p:7000},
+  {id:'d5_16',n:'DDR5 16 GB (2×8)',t:'DDR5',gb:16,p:5000},{id:'d5_32',n:'DDR5 32 GB (2×16)',t:'DDR5',gb:32,p:9000},{id:'d5_64',n:'DDR5 64 GB (2×32)',t:'DDR5',gb:64,p:18000}],
+ gpu:[
+  {id:'none',n:L('Жок (процессордун графикасы)','Нет (графика процессора)'),w:0,p:0,pf:0},
+  {id:'1650',n:'GeForce GTX 1650 4 GB',w:75,p:13000,pf:25},{id:'3050',n:'GeForce RTX 3050 8 GB',w:130,p:20000,pf:38},
+  {id:'4060',n:'GeForce RTX 4060 8 GB',w:115,p:28000,pf:55},{id:'4070s',n:'GeForce RTX 4070 SUPER 12 GB',w:220,p:55000,pf:78},
+  {id:'5070',n:'GeForce RTX 5070 12 GB',w:250,p:62000,pf:82},{id:'4080s',n:'GeForce RTX 4080 SUPER 16 GB',w:320,p:95000,pf:92}],
+ ssd:[
+  {id:'hdd1',n:'HDD 1 TB (7200 rpm)',k:'hdd',gb:1000,p:3500},{id:'sata',n:'SATA SSD 480 GB',k:'sata',gb:480,p:2800},
+  {id:'nv512',n:'NVMe M.2 SSD 512 GB',k:'nvme',gb:512,p:3500},{id:'nv1',n:'NVMe M.2 SSD 1 TB',k:'nvme',gb:1000,p:6000},{id:'nv2',n:'NVMe M.2 SSD 2 TB',k:'nvme',gb:2000,p:11000}],
+ psu:[
+  {id:'p450',n:L('450 W, сертификатсыз','450 W, без сертификата'),w:450,c:0,p:2000},{id:'p550',n:'550 W 80 PLUS Bronze',w:550,c:1,p:4000},
+  {id:'p650',n:'650 W 80 PLUS Bronze',w:650,c:1,p:5200},{id:'p750',n:'750 W 80 PLUS Gold',w:750,c:2,p:8500},
+  {id:'p850',n:'850 W 80 PLUS Gold',w:850,c:2,p:11000},{id:'p1000',n:'1000 W 80 PLUS Platinum',w:1000,c:3,p:18000}],
+ cool:[
+  {id:'box',n:L('Комплекттеги (BOX) кулер','Боксовый кулер из комплекта'),cap:65,p:0,box:1},{id:'tower',n:L('Мунара кулер 120 мм','Башенный кулер 120 мм'),cap:150,p:2500},
+  {id:'aio',n:L('Суюк муздатуу 240 мм','Жидкостное охлаждение 240 мм'),cap:250,p:7000}],
+ case:[
+  {id:'mini',n:L('Кичине корпус (mATX гана)','Компактный корпус (только mATX)'),f:['mATX'],gl:250,p:3000},
+  {id:'mid',n:L('Орто корпус ATX','Корпус Midi-Tower ATX'),f:['ATX','mATX'],gl:330,p:5000},
+  {id:'air',n:L('Аба өткөргүч корпус ATX (сетка)','Корпус ATX с сеткой (airflow)'),f:['ATX','mATX'],gl:380,p:7500}],
+ glen:{'1650':170,'3050':200,'4060':240,'4070s':285,'5070':300,'4080s':340},
+ cats:[['cpu',L('Процессор','Процессор')],['mb',L('Энелик плата','Материнская плата')],['ram',L('Оперативдүү эс тутум','Оперативная память')],['gpu',L('Видеокарта','Видеокарта')],['ssd',L('Сактагыч','Накопитель')],['psu',L('Кубат блогу','Блок питания')],['cool',L('Муздаткыч','Охлаждение')],['case',L('Корпус','Корпус')]],
+ scn:[
+  {id:'office',b:35000,n:L('Кеңсе жана окуу үчүн ПК','ПК для офиса и учёбы'),d:L('Word, браузер, Zoom. Тынч жана үнөмдүү болсун.','Word, браузер, Zoom. Тихо и экономно.'),need:{ram:8,ssd:1}},
+  {id:'lab',b:28000,n:L('Колледж лабораториясы үчүн арзан ПК','Бюджетный ПК для лаборатории колледжа'),d:L('15 даана алынат — ар бир сом маанилүү. Видеокартасыз, процессордун графикасы менен.','Покупают 15 штук — важен каждый сом. Без видеокарты, на графике процессора.'),need:{ram:8,ssd:1,nogpu:1}},
+  {id:'game',b:90000,n:L('Оюн үчүн ПК (1080p)','Игровой ПК (1080p)'),d:L('Заманбап оюндар 1080p жогорку графикада.','Современные игры в 1080p на высоких настройках.'),need:{ram:16,nvme:1,gpu:55,cpu:52}},
+  {id:'edit',b:150000,n:L('Видео монтаж жана 3D','Видеомонтаж и 3D'),d:L('4K видео, Blender. Көп ядро, көп RAM жана тез сактагыч керек.','4K-видео, Blender. Нужны ядра, много RAM и быстрый накопитель.'),need:{ram:32,nvme:1,tb:1,gpu:55,cpu:65}}]
+};
+const pbSel=()=>{st.pb=st.pb||{s:'office',p:{}};return st.pb};
+const pbPart=(k,id)=>PB[k].find(x=>x.id===id);
+const pbName=x=>typeof x.n==='string'?x.n:t(x.n);
+const som=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' '+t(L('сом','сом'));
+function pbCheck(){const S=pbSel(),sc=PB.scn.find(x=>x.id===S.s),P={};PB.cats.forEach(([k])=>P[k]=pbPart(k,S.p[k]));
+  const R_=[],add=(lv,kg,ru)=>R_.push({lv,m:L(kg,ru)});const total=PB.cats.reduce((a,[k])=>a+(P[k]?P[k].p:0),0);
+  const miss=PB.cats.filter(([k])=>!P[k]);if(miss.length)add('err',`Тандалбаган: ${miss.map(([,n])=>t(n)).join(', ')}.`,`Не выбрано: ${miss.map(([,n])=>t(n)).join(', ')}.`);
+  const {cpu,mb,ram,gpu,ssd,psu,cool}=P,cs=P.case;
+  if(cpu&&mb){if(cpu.so!==mb.so)add('err',`Сокет туура келбейт: процессор ${cpu.so}, плата ${mb.so}.`,`Сокет не совпадает: процессор ${cpu.so}, плата ${mb.so}.`);else add('ok',`Сокет ${cpu.so} туура келет.`,`Сокет ${cpu.so} совпадает.`)}
+  if(ram&&mb){if(ram.t!==mb.ram)add('err',`${ram.t} эс тутуму ${mb.ram} платага кирбейт — оюкчалары ар башка.`,`Память ${ram.t} не встанет в плату под ${mb.ram} — разные ключи.`);else add('ok',`${ram.t} эс тутуму платага туура келет.`,`Память ${ram.t} подходит к плате.`)}
+  if(mb&&cs){if(!cs.f.includes(mb.f))add('err',`${mb.f} плата бул корпуска батпайт.`,`Плата ${mb.f} не влезет в этот корпус.`);else add('ok','Плата корпуска батат.','Плата помещается в корпус.')}
+  if(gpu&&cs&&gpu.id!=='none'&&PB.glen[gpu.id]>cs.gl)add('err',`Видеокарта узун (${PB.glen[gpu.id]} мм), корпуска ${cs.gl} мм гана батат.`,`Видеокарта длинная (${PB.glen[gpu.id]} мм), корпус вмещает ${cs.gl} мм.`);
+  if(cpu&&gpu){if(gpu.id==='none'&&!cpu.ig)add('err',`${cpu.n} ичинде графика жок (F сериясы) — монитор иштебейт. Видеокарта кошуңуз же «F»сиз процессор алыңыз.`,`В ${cpu.n} нет графики (серия F) — монитор не заработает. Добавьте видеокарту или процессор без «F».`)}
+  if(cpu&&cool){if(cool.box&&!cpu.box)add('err',`${cpu.n} кутусунда кулер жок — өзүнчө сатып алыңыз.`,`${cpu.n} продаётся без кулера — купите отдельно.`);else if(cool.cap<cpu.w)add('err',`Кулер ${cool.cap} Вт гана муздатат, процессорго ${cpu.w} Вт керек — ысып кетет.`,`Кулер отводит ${cool.cap} Вт, процессору нужно ${cpu.w} Вт — перегрев.`);else add('ok','Муздатуу жетиштүү.','Охлаждения достаточно.')}
+  const need=(cpu?cpu.w:0)+(gpu?gpu.w:0)+90;
+  if(psu&&cpu&&gpu){if(psu.w<need)add('err',`Кубат жетпейт: системага ~${need} Вт керек, БП ${psu.w} Вт.`,`Не хватит мощности: системе нужно ~${need} Вт, БП ${psu.w} Вт.`);else if(psu.w<need*1.3)add('warn',`БП ${psu.w} Вт жетет, бирок запас аз (~${Math.round(need*1.3)} Вт сунушталат).`,`БП ${psu.w} Вт хватит, но запас мал (рекомендуется ~${Math.round(need*1.3)} Вт).`);else add('ok',`Кубат жетиштүү: ~${need} Вт керек, БП ${psu.w} Вт.`,`Мощности хватает: нужно ~${need} Вт, БП ${psu.w} Вт.`);
+    if(!psu.c&&need>250)add('warn','Сертификатсыз БП күчтүү системада кооптуу — 80 PLUS Bronze же жогорураак алыңыз.','БП без сертификата опасен в мощной системе — берите 80 PLUS Bronze и выше.')}
+  const nd=sc.need;
+  if(ram&&ram.gb<nd.ram)add('err',`Бул тапшырмага ${nd.ram} GB RAM керек, сизде ${ram.gb} GB.`,`Для задачи нужно ${nd.ram} GB RAM, у вас ${ram.gb} GB.`);
+  if(ram&&nd.ram===8&&ram.gb===8)add('warn','8 GB иштейт, бирок 16 GB (2×8) ыңгайлуураак жана эки каналдуу.','8 GB хватит, но 16 GB (2×8) удобнее и в двухканальном режиме.');
+  if(ssd){if(ssd.k==='hdd')add(nd.ssd||nd.nvme?'err':'warn','Windows HDDде жай иштейт — SSD коюңуз.','Windows на HDD работает медленно — нужен SSD.');
+    if(nd.nvme&&ssd.k!=='nvme')add('err','Бул тапшырмага тез NVMe SSD керек.','Для задачи нужен быстрый NVMe SSD.');if(nd.tb&&ssd.gb<1000)add('err','Видео үчүн жок дегенде 1 TB орун керек.','Для видео нужно минимум 1 TB.')}
+  if(nd.nogpu&&gpu&&gpu.id!=='none')add('err','Бул тапшырмада видеокарта алынбайт — бюджетти үнөмдөңүз.','В этой задаче видеокарту не берём — экономим бюджет.');
+  if(nd.gpu&&gpu&&gpu.pf<nd.gpu)add('err',`Видеокарта алсыз — жок дегенде RTX 4060 деңгээли керек.`,`Видеокарта слабая — нужен уровень не ниже RTX 4060.`);
+  if(nd.cpu&&cpu&&cpu.pf<nd.cpu)add('err','Процессор бул тапшырмага алсыз.','Процессор слабоват для задачи.');
+  if(gpu&&cpu&&gpu.pf>=78&&cpu.pf<60)add('warn','Күчтүү видеокарта алсыз процессор менен толук иштебейт («бутылканын моюну»).','Мощная видеокарта упрётся в слабый процессор («бутылочное горлышко»).');
+  if(total>sc.b)add('err',`Бюджеттен ${som(total-sc.b)} ашып кетти.`,`Бюджет превышен на ${som(total-sc.b)}.`);
+  const ne=R_.filter(x=>x.lv==='err').length,nw=R_.filter(x=>x.lv==='warn').length;
+  let score=Math.max(0,100-ne*20-nw*7);if(!ne&&total<=sc.b){const left=(sc.b-total)/sc.b;if(left>.35)score-=8}
+  return {R:R_,total,need,score:miss.length?0:score,ne,sc};}
+XT.R['#build']=()=>{const S=pbSel(),sc=PB.scn.find(x=>x.id===S.s);
+  $('#xt').innerHTML=xtHead('build','ПК кураштыруу симулятору','Симулятор сборки ПК','Тапшырманы тандап, бюджетке батыра тетиктерди тандаңыз. Сайт шайкештигин текшерет.','Выберите задачу и подберите комплектующие в рамках бюджета. Сайт проверит совместимость.')+
+  `<div class="seg pbscn" role="group">${PB.scn.map(x=>`<button type="button" data-s="${x.id}" aria-pressed="${x.id===S.s}">${esc(t(x.n))}</button>`).join('')}</div>
+  <p class="pbd"><b>${TT('Тапшырма','Задача')}:</b> ${esc(t(sc.d))} <b>${TT('Бюджет','Бюджет')}: ${som(sc.b)}</b></p>
+  <div class="pbgrid"><div class="pbparts">${PB.cats.map(([k,n])=>`<label class="pbrow"><span>${esc(t(n))}</span><select data-k="${k}"><option value="">— ${TT('тандаңыз','выберите')} —</option>${PB[k].map(x=>`<option value="${x.id}"${S.p[k]===x.id?' selected':''}>${esc(pbName(x))} · ${som(x.p)}</option>`).join('')}</select></label>`).join('')}
+   <div class="nav"><button class="btn2" id="pb-clr" type="button">${TT('Тазалоо','Очистить')}</button></div></div>
+  <div class="pbside" id="pb-side"></div></div><p class="note">${TT('Баалар болжолдуу, окуу үчүн берилген.','Цены ориентировочные, для обучения.')}</p>`;
+  xtBind();
+  $('#xt').querySelectorAll('.pbscn button').forEach(b=>b.onclick=()=>{sfx('click');S.s=b.dataset.s;save();XT.R['#build']()});
+  $('#xt').querySelectorAll('select[data-k]').forEach(s=>s.onchange=()=>{S.p[s.dataset.k]=s.value||undefined;save();pbSide()});
+  $('#pb-clr').onclick=()=>{S.p={};save();XT.R['#build']()};pbSide()};
+function pbSide(){const S=pbSel(),r=pbCheck(),pc=Math.min(100,Math.round(r.total/r.sc.b*100)),over=r.total>r.sc.b,best=(st.build||{})[S.s];
+  $('#pb-side').innerHTML=`<div class="xcard"><p class="pbt">${som(r.total)} <small>/ ${som(r.sc.b)}</small></p><div class="xpbar pbbar${over?' over':''}"><i style="width:${pc}%"></i></div>
+   <p class="note">⚡ ${TT('Болжолдуу керектөө','Примерное потребление')}: ~${r.need} ${TT('Вт','Вт')}</p>
+   <ul class="pbchk">${r.R.map(x=>`<li class="${x.lv}">${x.lv==='ok'?'✓':x.lv==='warn'?'⚠':'✗'} ${esc(t(x.m))}</li>`).join('')}</ul>
+   <div class="nav"><button class="btnA" id="pb-go" type="button">${TT('Баалоо','Оценить сборку')}</button></div>${best!=null?`<p class="note">${TT('Мыкты натыйжа','Лучший результат')}: ${best}%</p>`:''}<div id="pb-res"></div></div>`;
+  $('#pb-go').onclick=()=>{const r2=pbCheck(),ok=!r2.ne;st.build=st.build||{};const first=!(st.build[S.s]>=80);st.build[S.s]=Math.max(st.build[S.s]||0,r2.score);
+    let xp=0;if(ok&&r2.score>=80&&first){xp=30;st.xp=(st.xp||0)+xp;renderHud()}save();sfx(ok?'win':'err');if(ok&&r2.score>=80)confetti();checkAch();
+    $('#pb-res').innerHTML=`<div class="fb ${ok?'ok':'err'}"><b>${r2.score}% · ${TT('Баа','Оценка')}: ${gradeOf(r2.score)}${xp?` · +${xp} XP`:''}</b>${ok?TT('Кураштыруу иштейт! Ката жок.','Сборка рабочая! Ошибок нет.'):TT('Кызыл (✗) пункттарды оңдоңуз.','Исправьте красные (✗) пункты.')}</div>`}}
+
+/* --- терминдер сөздүгү жана карточкалар (KG / RU / EN) --- */
+const GL=[
+ ['cpu','Процессор','Процессор','CPU (Central Processing Unit)','Компьютердин «мээси»: буйруктарды аткарып, эсептөөлөрдү жүргүзөт.','«Мозг» компьютера: выполняет команды и вычисления.'],
+ ['core','Ядро','Ядро','Core','Процессордун ичиндеги өз алдынча иштеген эсептөө бирдиги. Ядро көп болсо, бир эле учурда көп иш аткарылат.','Независимый вычислительный блок внутри процессора. Больше ядер — больше задач одновременно.'],
+ ['ghz','Жыштык (ГГц)','Частота (ГГц)','Clock speed (GHz)','Процессор секундасына канча цикл аткарарын көрсөтөт. 1 ГГц = миллиард цикл.','Сколько тактов в секунду выполняет процессор. 1 ГГц = миллиард тактов.'],
+ ['socket','Сокет','Сокет','Socket','Процессор орнотулуучу энелик платадагы уя. Процессор менен плата бир сокеттен болушу керек (мис. AM5, LGA1700).','Разъём на материнской плате для процессора. Сокеты процессора и платы должны совпадать (AM5, LGA1700).'],
+ ['mb','Энелик плата','Материнская плата','Motherboard','Бардык тетиктер туташкан негизги плата.','Основная плата, к которой подключаются все комплектующие.'],
+ ['chipset','Чипсет','Чипсет','Chipset','Платадагы тетиктердин ортосундагы байланышты башкарган микросхемалар. Мисалы: B760, B650.','Набор микросхем, управляющий связью компонентов платы. Например: B760, B650.'],
+ ['ram','Оперативдүү эс тутум','Оперативная память','RAM','Иштеп жаткан программалардын убактылуу эс тутуму. Компьютер өчкөндө тазаланат.','Временная память для работающих программ. Очищается при выключении.'],
+ ['ddr','DDR4 / DDR5','DDR4 / DDR5','DDR (Double Data Rate)','RAM муундары. DDR5 тезирээк, бирок DDR4 оюкчасына кирбейт.','Поколения памяти. DDR5 быстрее, но не вставляется в слот DDR4.'],
+ ['dual','Эки каналдуу режим','Двухканальный режим','Dual channel','Эки бирдей RAM модулу туура слотторго коюлса, эс тутумдун ылдамдыгы эки эсе өсөт.','Два одинаковых модуля в правильных слотах удваивают пропускную способность памяти.'],
+ ['sodimm','SO-DIMM','SO-DIMM','SO-DIMM','Ноутбуктар үчүн кыска RAM модулу.','Короткий модуль памяти для ноутбуков.'],
+ ['gpu','Видеокарта','Видеокарта','GPU / Graphics card','Сүрөттү түзүп, мониторго чыгарат. Оюндарда жана 3Dде негизги тетик.','Формирует изображение и выводит на монитор. Главная деталь в играх и 3D.'],
+ ['vram','Видео эс тутум','Видеопамять','VRAM','Видеокартанын өзүнүн эс тутуму: текстуралар жана кадрлар сакталат.','Собственная память видеокарты: хранит текстуры и кадры.'],
+ ['igpu','Камтылган графика','Встроенная графика','iGPU','Процессордун ичиндеги графика. «F» сериясындагы Intel процессорлорунда жок.','Графика внутри процессора. Нет у процессоров Intel серии «F».'],
+ ['pcie','PCIe слоту','Слот PCIe','PCI Express','Видеокарта жана NVMe SSD туташуучу тез шина. x16 — видеокарта үчүн.','Быстрая шина для видеокарт и NVMe SSD. x16 — для видеокарты.'],
+ ['psu','Кубат блогу','Блок питания','PSU (Power Supply Unit)','Розеткадагы 220 В өзгөрмө токту тетиктер үчүн 12 В, 5 В, 3,3 В туруктуу токко айлантат.','Преобразует 220 В переменного тока в постоянные 12 В, 5 В, 3,3 В для комплектующих.'],
+ ['80plus','80 PLUS','80 PLUS','80 PLUS certificate','БПнын пайдалуу аракет коэффициентинин сертификаты: Bronze, Silver, Gold, Platinum, Titanium.','Сертификат КПД блока питания: Bronze, Silver, Gold, Platinum, Titanium.'],
+ ['watt','Ватт','Ватт','Watt (W)','Кубаттуулуктун бирдиги. 1 кВт = 1000 Вт. Керектөө: Вт × саат = Вт·саат.','Единица мощности. 1 кВт = 1000 Вт. Потребление: Вт × час = Вт·ч.'],
+ ['tdp','TDP','TDP','Thermal Design Power','Тетик чыгарган жылуулук (Вт). Кулер ушундан кем эмес жылуулукту чыгара алышы керек.','Тепловыделение детали (Вт). Кулер должен отводить не меньше.'],
+ ['cooler','Кулер','Кулер','Cooler','Радиатор жана желдеткичтен турган муздаткыч.','Охлаждение из радиатора и вентилятора.'],
+ ['paste','Термопаста','Термопаста','Thermal paste','Процессор менен кулердин ортосундагы жылуулукту жакшы өткөргөн паста.','Паста между процессором и кулером для лучшей теплопередачи.'],
+ ['hdd','Катуу диск','Жёсткий диск','HDD (Hard Disk Drive)','Айланган магниттик дисктери бар сактагыч. Арзан, көлөмдүү, бирок жай.','Накопитель с вращающимися магнитными пластинами. Дёшево и ёмко, но медленно.'],
+ ['ssd','SSD','SSD','SSD (Solid State Drive)','Флеш-эс тутумдагы сактагыч. Кыймылдуу бөлүгү жок, HDDдан бир нече эсе тез.','Накопитель на флеш-памяти. Без движущихся частей, в разы быстрее HDD.'],
+ ['nvme','NVMe','NVMe','NVMe (Non-Volatile Memory Express)','PCIe аркылуу иштеген SSD протоколу. SATAдан 5–10 эсе тез.','Протокол SSD через PCIe. В 5–10 раз быстрее SATA.'],
+ ['m2','M.2','M.2','M.2','Кичинекей SSDлер үчүн плата уясынын форматы.','Формат разъёма платы для компактных SSD.'],
+ ['sata','SATA','SATA','SATA','HDD жана 2,5" SSD туташуучу интерфейс (600 МБ/с чейин).','Интерфейс для HDD и 2,5" SSD (до 600 МБ/с).'],
+ ['bios','BIOS / UEFI','BIOS / UEFI','BIOS / UEFI','Компьютер күйгөндө биринчи иштеген программа: тетиктерди текшерип, ОСту жүктөйт.','Первая программа при включении: проверяет железо и загружает ОС.'],
+ ['post','POST','POST','Power-On Self-Test','Күйгүзгөндөгү өзүн-өзү текшерүү. Ката болсо, үн (бип) же индикатор менен билдирет.','Самотестирование при включении. Ошибки сообщает звуком (бипами) или индикаторами.'],
+ ['os','Операциялык система','Операционная система','OS (Operating System)','Тетиктерди башкарып, программаларды иштеткен негизги программа: Windows, Linux.','Основная программа, управляющая железом и программами: Windows, Linux.'],
+ ['driver','Драйвер','Драйвер','Driver','ОСке тетик менен кантип иштөөнү «үйрөткөн» программа.','Программа, «обучающая» ОС работать с устройством.'],
+ ['atx','ATX / mATX','ATX / mATX','ATX / Micro-ATX','Энелик плата жана корпустун өлчөм стандарттары.','Стандарты размеров материнских плат и корпусов.'],
+ ['esd','Статикалык заряд','Статическое электричество','ESD (Electrostatic Discharge)','Колдогу статика микросхемаларды бузат. Антистатикалык билерик колдонулат.','Статика с рук повреждает микросхемы. Используют антистатический браслет.'],
+ ['thr','Троттлинг','Троттлинг','Throttling','Ысып кеткенде процессор өзүнүн жыштыгын төмөндөтүп, жай иштей баштайт.','При перегреве процессор снижает частоту и замедляется.'],
+ ['bottle','Бутылканын моюну','Узкое место','Bottleneck','Системадагы эң алсыз тетик калгандарын толук иштетпей тургандыгы.','Самая слабая деталь не даёт остальным работать в полную силу.'],
+ ['ip','IP дареги','IP-адрес','IP address','Тармактагы түзмөктүн дареги, мис. 192.168.1.10.','Адрес устройства в сети, например 192.168.1.10.'],
+ ['mask','Тармак маскасы','Маска подсети','Subnet mask','IP даректин кайсы бөлүгү тармакты көрсөтөрүн аныктайт, мис. 255.255.255.0 (/24).','Определяет, какая часть IP — номер сети, например 255.255.255.0 (/24).'],
+ ['gw','Негизги шлюз','Основной шлюз','Default gateway','Башка тармактарга (интернетке) чыгуучу роутердин дареги.','Адрес роутера для выхода в другие сети (интернет).'],
+ ['dhcp','DHCP','DHCP','DHCP','Түзмөктөргө IP даректи автоматтык түрдө берген кызмат.','Служба, автоматически выдающая устройствам IP-адреса.'],
+ ['dns','DNS','DNS','DNS (Domain Name System)','Сайттын атын (google.com) IP дарекке айландырат.','Превращает имя сайта (google.com) в IP-адрес.'],
+ ['mac','MAC дарек','MAC-адрес','MAC address','Тармак картасынын уникалдуу «заводдук» дареги.','Уникальный «заводской» адрес сетевой карты.'],
+ ['router','Роутер','Роутер (маршрутизатор)','Router','Тармактарды бириктирип, пакеттерди интернетке жеткирет.','Соединяет сети и передаёт пакеты в интернет.'],
+ ['switch','Коммутатор','Коммутатор','Switch','Бир тармактагы түзмөктөрдү кабель менен бириктирет.','Соединяет кабелем устройства одной сети.'],
+ ['ping','Ping','Ping','Ping','Түзмөк жеткиликтүүбү текшерген буйрук. Жооп убактысын мс менен көрсөтөт.','Команда проверки доступности узла. Показывает время ответа в мс.'],
+ ['rj45','RJ-45','RJ-45','RJ-45 (8P8C)','Ethernet кабелинин 8 контакттуу учу.','8-контактный разъём Ethernet-кабеля.'],
+ ['utp','Буралган жуп (UTP)','Витая пара (UTP)','Twisted pair (UTP)','4 жуп буралган зымдан турган тармак кабели. Cat5e — 1 Гбит/с.','Сетевой кабель из 4 витых пар. Cat5e — 1 Гбит/с.'],
+ ['t568b','T568B','T568B','T568B','Кабелдин зымдарын тизүү стандарты: ак-кызгылт сары, кызгылт сары, ак-жашыл, көк…','Стандарт раскладки проводов: бело-оранжевый, оранжевый, бело-зелёный, синий…'],
+ ['wifi','Wi‑Fi','Wi‑Fi','Wi‑Fi (802.11)','Зымсыз тармак. Wi‑Fi 6 = 802.11ax, 2,4 жана 5 ГГц.','Беспроводная сеть. Wi‑Fi 6 = 802.11ax, 2,4 и 5 ГГц.'],
+ ['wan','WAN / LAN','WAN / LAN','WAN / LAN','WAN — провайдерден келген тышкы тармак; LAN — үйдөгү же кабинеттеги жергиликтүү тармак.','WAN — внешняя сеть провайдера; LAN — локальная сеть дома или в кабинете.'],
+ ['fiber','Оптикалык була','Оптоволокно','Fiber optics (FTTH)','Жарык аркылуу маалымат берген кабель. Эң тез интернет.','Кабель, передающий данные светом. Самый быстрый интернет.'],
+ ['ont','ONT / терминал','Оптический терминал','ONT','Оптикалык сигналды Ethernetке айландырган провайдердин түзмөгү.','Устройство провайдера, превращающее оптический сигнал в Ethernet.'],
+ ['topo','Топология','Топология','Topology','Тармактагы түзмөктөрдүн туташуу схемасы: жылдыз, шина, шакек.','Схема соединения устройств: звезда, шина, кольцо.'],
+ ['laser','Лазердик принтер','Лазерный принтер','Laser printer','Тонерди жарык менен барабанга чегип, термоблокто кагазга эритип чапташтырат.','Наносит тонер на барабан лучом и запекает его на бумаге в термоблоке.'],
+ ['toner','Тонер','Тонер','Toner','Лазердик принтердин порошок «сыясы».','Порошковая «краска» лазерного принтера.'],
+ ['drum','Фотобарабан','Фотобарабан','Drum unit','Сүрөт жарык менен «тартылуучу» айлануучу цилиндр.','Вращающийся цилиндр, на который светом «рисуется» изображение.'],
+ ['fuser','Термоблок','Термоблок (печка)','Fuser','Тонерди кагазга эритип бекиткен ысык валдар (~200 °C).','Горячие валы (~200 °C), закрепляющие тонер на бумаге.'],
+ ['ciss','СНПЧ','СНПЧ','CISS (ink tank)','Үзгүлтүксүз сыя берүү системасы: принтердин сыртындагы чоң резервуарлар.','Система непрерывной подачи чернил: большие баки снаружи принтера.'],
+ ['cmyk','CMYK','CMYK','CMYK','Басып чыгаруунун түстөрү: көгүш (C), кызгылт (M), сары (Y), кара (K).','Цвета печати: голубой (C), пурпурный (M), жёлтый (Y), чёрный (K).'],
+ ['dpi','DPI','DPI','DPI (dots per inch)','Басып чыгаруунун же сканерлөөнүн тактыгы: дюймдагы чекит саны.','Разрешение печати или сканирования: точек на дюйм.'],
+ ['jam','Кагаз тыгылуу','Замятие бумаги','Paper jam','Кагаздын принтердин ичинде кептелип калышы.','Застревание бумаги внутри принтера.'],
+ ['ups','Үзгүлтүксүз кубат булагы','ИБП','UPS (Uninterruptible Power Supply)','Ток өчкөндө компьютерди батарея менен бир нече мүнөт иштетет.','При отключении света питает компьютер от батареи несколько минут.'],
+ ['server','Сервер','Сервер','Server','Тармактагы башка компьютерлерге кызмат көрсөткөн күчтүү компьютер.','Мощный компьютер, обслуживающий другие компьютеры сети.'],
+ ['ecc','ECC эс тутуму','Память ECC','ECC memory','Каталарды өзү оңдогон RAM. Серверлерде колдонулат.','Память с исправлением ошибок. Используется в серверах.'],
+ ['raid','RAID','RAID','RAID','Бир нече дискти бириктирүү: ылдамдык (RAID 0) же коопсуздук (RAID 1).','Объединение дисков: скорость (RAID 0) или надёжность (RAID 1).']
+];
+const glT=(g,lg)=>lg==='ru'?g[2]:g[1],glD=(g,lg)=>lg==='ru'?g[5]:g[4];
+XT.R['#cards']=()=>{st.cards=st.cards||{};const nd=Object.values(st.cards).filter(v=>v>=2).length;
+  $('#xt').innerHTML=xtHead('cards','Карточкалар жана терминдер сөздүгү','Карточки и словарь терминов','Карточканы басып тескери буруңуз. «Билем» деп белгилеген термин сейрек чыгат.','Нажмите на карточку, чтобы перевернуть. Термины с отметкой «Знаю» будут попадаться реже.')+
+  `<div class="seg" role="tablist" id="gl-tab"><button type="button" aria-pressed="true" data-v="fc">${TT('Карточкалар','Карточки')}</button><button type="button" aria-pressed="false" data-v="gl">${TT('Сөздүк','Словарь')} (${GL.length})</button></div>
+  <div id="gl-body"></div>`;xtBind();
+  $('#gl-tab').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#gl-tab').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));b.dataset.v==='fc'?fcShow():glShow()});fcShow()};
+let FC=null;
+function fcNext(){const C=st.cards;const pool=GL.slice().sort((a,b)=>((C[a[0]]||0)-(C[b[0]]||0))||(Math.random()-.5));const low=pool.filter(g=>(C[g[0]]||0)===(C[pool[0][0]]||0));
+  let p=low[Math.floor(Math.random()*low.length)];if(FC&&p[0]===FC[0]&&low.length>1)p=low.find(g=>g[0]!==FC[0]);FC=p}
+function fcShow(){if(!FC)fcNext();const g=FC,lg=st.lang,nd=GL.filter(x=>(st.cards[x[0]]||0)>=2).length,lvl=st.cards[g[0]]||0;
+  $('#gl-body').innerHTML=`<div class="fcwrap"><div class="xpbar"><i style="width:${Math.round(nd/GL.length*100)}%"></i></div><p class="note">${TT('Үйрөнүлдү','Выучено')}: <b>${nd}</b> / ${GL.length} · ${TT('бул карточканын деңгээли','уровень карточки')}: ${'●'.repeat(Math.min(3,lvl))}${'○'.repeat(3-Math.min(3,lvl))}</p>
+   <button class="fc" id="fc" type="button" aria-label="${TT('Тескери буруу','Перевернуть')}"><span class="fcin"><span class="fcf"><small>${TT('Термин','Термин')}</small><b>${esc(glT(g,lg))}</b><em>${esc(g[3])}</em><i>${TT('басып, маанисин көрүңүз','нажмите, чтобы увидеть значение')}</i></span>
+    <span class="fcb"><small>${esc(glT(g,lg))} · ${esc(glT(g,lg==='ru'?'kg':'ru'))} · ${esc(g[3])}</small><p>${esc(glD(g,lg))}</p></span></span></button>
+   <div class="nav fcnav"><button class="btn2" id="fc-no" type="button">↺ ${TT('Кайталайм','Повторить')}</button><button class="btnA" id="fc-ok" type="button">✓ ${TT('Билем','Знаю')}</button><button class="btn2" id="fc-say" type="button" aria-label="${TT('Окуп берүү','Озвучить')}">🔊</button></div></div>`;
+  $('#fc').onclick=()=>{$('#fc').classList.toggle('flip');sfx('click')};
+  $('#fc-ok').onclick=()=>{st.cards[g[0]]=(st.cards[g[0]]||0)+1;save();sfx('ok');checkAch();fcNext();fcShow()};
+  $('#fc-no').onclick=()=>{st.cards[g[0]]=0;save();sfx('click');fcNext();fcShow()};
+  $('#fc-say').onclick=()=>{try{const u=new SpeechSynthesisUtterance(lg==='ru'?g[2]+'. '+g[5]:g[3]);u.lang=lg==='ru'?'ru-RU':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}}
+function glShow(){const lg=st.lang;
+  $('#gl-body').innerHTML=`<input id="gl-q" class="glq" type="search" placeholder="${TT('Терминди издөө (KG / RU / EN)…','Поиск термина (KG / RU / EN)…')}" autocomplete="off"><div class="gllist" id="gl-list"></div>`;
+  const draw=q=>{q=(q||'').toLowerCase();const xs=GL.filter(g=>!q||g.slice(1).join(' ').toLowerCase().includes(q)).sort((a,b)=>glT(a,lg).localeCompare(glT(b,lg),lg==='ru'?'ru':'ky'));
+    $('#gl-list').innerHTML=xs.length?xs.map(g=>`<div class="gli${(st.cards[g[0]]||0)>=2?' kn':''}"><b>${esc(glT(g,lg))}</b><small>${esc(glT(g,lg==='ru'?'kg':'ru'))} · <i>${esc(g[3])}</i></small><p>${esc(glD(g,lg))}</p></div>`).join(''):`<p class="note">${esc(t(UX.none))}</p>`};
+  $('#gl-q').oninput=e=>draw(e.target.value);draw('')}
+
+/* --- тармак симулятору --- */
+const NS={
+ dev:{inet:{x:500,y:58,k:'inet',n:L('Интернет (провайдер)','Интернет (провайдер)')},rtr:{x:500,y:178,k:'rtr',n:L('Роутер','Роутер')},sw:{x:500,y:300,k:'sw',n:L('Коммутатор','Коммутатор')},
+  pc1:{x:190,y:430,k:'pc',n:'PC-1'},pc2:{x:400,y:446,k:'pc',n:'PC-2'},pc3:{x:610,y:446,k:'pc',n:'PC-3'},prn:{x:820,y:430,k:'prn',n:L('Принтер','Принтер')}},
+ ok:{inet:['rtr'],rtr:['inet','sw','pc1','pc2','pc3','prn'],sw:['rtr','pc1','pc2','pc3','prn'],pc1:['sw','rtr'],pc2:['sw','rtr'],pc3:['sw','rtr'],prn:['sw','rtr']},
+ pub:{'google.com':'142.250.74.14','kafedra.kg':'91.213.233.10','ya.ru':'5.255.255.242'},
+ tasks:[
+  {id:'cable',n:L('1. Кабелдерди туташтыруу','1. Подключите кабели'),d:L('Провайдерди роутердин WAN портуна, роутерди коммутаторго, PC-1 жана PC-2ни коммутаторго туташтырыңыз.','Подключите провайдера к порту WAN роутера, роутер — к коммутатору, PC-1 и PC-2 — к коммутатору.'),
+   h:L('«Кабель» режимин күйгүзүп, эки түзмөктү кезек-кезек басыңыз.','Включите режим «Кабель» и нажмите по очереди на два устройства.'),chk:()=>nsL('inet','rtr')&&nsL('rtr','sw')&&nsL('sw','pc1')&&nsL('sw','pc2')},
+  {id:'static',n:L('2. Статикалык IP','2. Статический IP'),d:L('PC-1ге 192.168.1.10, PC-2ге 192.168.1.11 дарегин, маска 255.255.255.0 коюп, PC-1ден PC-2ге ping жибериңиз.','Задайте PC-1 адрес 192.168.1.10, PC-2 — 192.168.1.11, маска 255.255.255.0, и выполните ping с PC-1 на PC-2.'),
+   h:L('Компьютерди басып, «Статикалык» режимди тандаңыз. Ping: булак PC-1, максат 192.168.1.11.','Нажмите на компьютер, выберите «Статический». Ping: источник PC-1, цель 192.168.1.11.'),chk:()=>NSS.okp['pc1>pc2']},
+  {id:'gw',n:L('3. Интернетке чыгуу (шлюз)','3. Выход в интернет (шлюз)'),d:L('PC-1ден 8.8.8.8 дарегине ping өтүшү керек. Эмне жетишпейт?','С PC-1 должен проходить ping до 8.8.8.8. Чего не хватает?'),
+   h:L('Башка тармакка чыгуу үчүн «Негизги шлюз» керек — бул роутердин дареги 192.168.1.1.','Для выхода в другую сеть нужен «Основной шлюз» — адрес роутера 192.168.1.1.'),chk:()=>NSS.okp['pc1>8.8.8.8']},
+  {id:'dns',n:L('4. Сайттын аты (DNS)','4. Имя сайта (DNS)'),d:L('PC-1ден google.com дарегине ping жибериңиз.','Выполните ping с PC-1 на google.com.'),
+   h:L('Аталышты IPге айландыруу үчүн DNS сервер керек: 8.8.8.8 же роутер 192.168.1.1.','Чтобы превратить имя в IP, нужен DNS-сервер: 8.8.8.8 или роутер 192.168.1.1.'),chk:()=>NSS.okp['pc1>google.com']},
+  {id:'dhcp',n:L('5. Автоматтык IP (DHCP)','5. Автоматический IP (DHCP)'),d:L('PC-3тү тармакка кошуп, IPни автоматтык түрдө алсын. Роутерде DHCPни күйгүзүп, PC-3төн google.com дарегине ping жибериңиз.','Подключите PC-3, пусть получит IP автоматически. Включите DHCP на роутере и выполните ping с PC-3 на google.com.'),
+   h:L('PC-3тү коммутаторго туташтырыңыз, анын режими — DHCP. Роутерди басып, DHCPни күйгүзүңүз.','Подключите PC-3 к коммутатору, режим — DHCP. Нажмите на роутер и включите DHCP.'),chk:()=>NSS.okp['pc3>google.com']},
+  {id:'conflict',n:L('6. Бузулууну тап: IP конфликти','6. Найди неисправность: конфликт IP'),d:L('Принтерди коммутаторго туташтырыңыз. Ага кимдир бирөө PC-1дин дарегин коюп койгон. Принтерге 192.168.1.50 дарегин берип, PC-2ден принтерге ping жибериңиз.','Подключите принтер к коммутатору. Кто-то задал ему адрес PC-1. Задайте принтеру 192.168.1.50 и выполните ping с PC-2 на принтер.'),
+   h:L('Бир тармакта эки түзмөктүн дареги бирдей болбошу керек.','В одной сети у двух устройств не может быть одинакового адреса.'),pre:()=>{NSS.d.prn.ip=NSS.d.pc1.ip||'192.168.1.10';NSS.d.prn.mode='static'},chk:()=>NSS.okp['pc2>prn']&&nsL('sw','prn')}]
+};
+let NSS=null;
+function nsInit(){if(NSS)return;const sv=st.nss;const blank=()=>({mode:'static',ip:'',mask:'255.255.255.0',gw:'',dns:''});
+  NSS=sv&&sv.v===1?sv:{v:1,links:[],d:{pc1:blank(),pc2:blank(),pc3:{...blank(),mode:'dhcp'},prn:{...blank(),ip:'',mode:'static'}},r:{ip:'192.168.1.1',dhcp:false},ti:0,okp:{},sel:'pc1',cab:false,a:null,log:''};NSS.okp=NSS.okp||{}}
+const nsSave=()=>{st.nss=NSS;save()};
+const nsL=(a,b)=>NSS.links.some(l=>(l[0]===a&&l[1]===b)||(l[0]===b&&l[1]===a));
+const ipOk=s=>/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.test(s||'')&&s.split('.').every(x=>+x<=255);
+const ipN=s=>s.split('.').reduce((a,x)=>a*256+(+x),0);
+const maskOk=s=>{if(!ipOk(s))return false;const n=ipN(s),b=n.toString(2).padStart(32,'0');return /^1+0*$/.test(b)};
+const sameNet=(a,b,m)=>{const mn=ipN(m);return ((ipN(a)&mn)>>>0)===((ipN(b)&mn)>>>0)};
+function nsAdj(id){return NSS.links.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0])}
+function nsL2(a,b){/* бир тармактагы физикалык жол (роутер ичинде LAN порттору бир коммутатор сыяктуу) */const seen=new Set([a]),q=[a];while(q.length){const x=q.shift();if(x===b)return true;nsAdj(x).forEach(y=>{if(y==='inet'||seen.has(y))return;seen.add(y);q.push(y)})}return false}
+function nsCfg(id){/* иштеп жаткан IP конфигурация */const d=NSS.d[id];if(!d)return null;
+  if(d.mode==='dhcp'){if(NSS.r.dhcp&&nsL2(id,'rtr')){const n={pc1:101,pc2:102,pc3:103,prn:104}[id];return {ip:'192.168.1.'+n,mask:'255.255.255.0',gw:NSS.r.ip,dns:NSS.r.ip,auto:1}}return {ip:'169.254.'+(17+id.length)+'.'+(40+id.charCodeAt(id.length-1)%50),mask:'255.255.0.0',gw:'',dns:'',apipa:1}}
+  return {ip:d.ip,mask:d.mask,gw:d.gw,dns:d.dns}}
+function nsPing(src,tgt){const T_=(kg,ru)=>t(L(kg,ru)),out=[],c=nsCfg(src),name=NS.dev[src].n;let dest=tgt.trim().toLowerCase(),destId=null;
+  const head=ip=>`${T_('Пакеттерди жөнөтүү','Обмен пакетами с')} ${tgt} ${ip&&ip!==tgt?'['+ip+'] ':''}${T_('32 байт:','по с 32 байтами данных:')}`;
+  const fail=(...lines)=>({ok:false,txt:lines.join('\n')});
+  if(!nsAdj(src).length)return fail(T_('Тармак кабели туташкан эмес.','Сетевой кабель не подключён.'));
+  if(c.apipa)return fail(T_(`${typeof name==='string'?name:t(name)} DHCP серверден дарек ала алган жок (169.254.x.x). Роутерде DHCPни текшериңиз.`,`${typeof name==='string'?name:t(name)} не получил адрес от DHCP (169.254.x.x). Проверьте DHCP на роутере.`));
+  if(!ipOk(c.ip))return fail(T_('Бул компьютерде IP дарек коюлган эмес же туура эмес.','На этом компьютере IP-адрес не задан или неверен.'));
+  if(!maskOk(c.mask))return fail(T_('Тармак маскасы туура эмес.','Неверная маска подсети.'));
+  const dup=Object.keys(NSS.d).filter(k=>k!==src&&nsAdj(k).length&&nsCfg(k).ip===c.ip);if(dup.length)return fail(T_(`IP дарек конфликти: ${c.ip} дареги тармакта башка түзмөктө да бар.`,`Конфликт IP-адресов: ${c.ip} уже используется другим устройством.`));
+  if(!ipOk(dest)){const known=Object.keys(NS.dev).find(k=>(typeof NS.dev[k].n==='string'?NS.dev[k].n:'').toLowerCase()===dest);
+    if(known&&NSS.d[known]){destId=known;dest=nsCfg(known).ip}
+    else{if(!c.dns||!ipOk(c.dns))return fail(T_(`${tgt} түйүнү табылган жок. DNS сервер коюлган эмес.`,`При проверке связи не удалось обнаружить узел ${tgt}. Не задан DNS-сервер.`));
+      const dnsReach=c.dns===NSS.r.ip?(nsL2(src,'rtr')&&nsL('inet','rtr')):(c.gw===NSS.r.ip&&nsL2(src,'rtr')&&nsL('inet','rtr')&&sameNet(c.ip,c.gw,c.mask));
+      if(!dnsReach||!NS.pub[dest])return fail(T_(`${tgt} түйүнү табылган жок. DNS сервер жооп бербейт же мындай сайт жок.`,`При проверке связи не удалось обнаружить узел ${tgt}. DNS-сервер не отвечает или сайта нет.`));
+      dest=NS.pub[dest]}}
+  const ok4=(ip,ms,ttl)=>({ok:true,txt:[head(ip),...[0,1,2,3].map(i=>`${T_('Жооп','Ответ от')} ${ip}: ${T_('байт','число байт')}=32 ${T_('убакыт','время')}${ms(i)} TTL=${ttl}`),'',`${T_('Жөнөтүлдү = 4, алынды = 4, жоголду = 0 (0% жоготуу)','Отправлено = 4, получено = 4, потеряно = 0 (0% потерь)')}`].join('\n'),ip});
+  const lost=(ip,why)=>fail(head(ip),...[0,1,2,3].map(()=>why||T_('Күтүү убактысы бүттү.','Превышен интервал ожидания для запроса.')),'',T_('Жөнөтүлдү = 4, алынды = 0, жоголду = 4 (100% жоготуу)','Отправлено = 4, получено = 0, потеряно = 4 (100% потерь)'));
+  if(sameNet(c.ip,dest,c.mask)){if(dest===NSS.r.ip)return nsL2(src,'rtr')?ok4(dest,()=>'<1мс',64):lost(dest);
+    const own=Object.keys(NSS.d).filter(k=>nsAdj(k).length&&nsCfg(k).ip===dest);if(own.length>1)return fail(head(dest),T_(`IP дарек конфликти: ${dest} дареги ${own.length} түзмөктө коюлган — жооп туруксуз келет же такыр келбейт.`,`Конфликт IP-адресов: ${dest} назначен ${own.length} устройствам — ответы нестабильны или их нет.`));
+    const tg=destId||Object.keys(NSS.d).find(k=>nsAdj(k).length&&nsCfg(k).ip===dest);if(!tg||!nsL2(src,tg))return lost(dest);
+    const tc=nsCfg(tg);if(!sameNet(tc.ip,c.ip,tc.mask))return lost(dest);return Object.assign(ok4(dest,()=>'<1мс',128),{to:tg})}
+  if(!c.gw)return fail(T_('Максат башка тармакта, бирок негизги шлюз коюлган эмес. Түйүн жеткиликсиз.','Цель в другой сети, но основной шлюз не задан. Заданный узел недоступен.'));
+  if(!ipOk(c.gw)||!sameNet(c.ip,c.gw,c.mask)||c.gw!==NSS.r.ip||!nsL2(src,'rtr'))return lost(dest,T_('Шлюз жооп бербейт — дарегин текшериңиз.','Шлюз не отвечает — проверьте адрес.'));
+  if(/^(10|192\.168|172\.(1[6-9]|2\d|3[01]))\./.test(dest))return lost(dest);
+  if(!nsL('inet','rtr'))return lost(dest,T_('Роутердин WAN порту провайдерге туташкан эмес.','Порт WAN роутера не подключён к провайдеру.'));
+  return ok4(dest,i=>'='+(18+i*3+(dest.length%5))+'мс',dest==='8.8.8.8'?117:56)}
+const NSI={inet:'<path d="M-46 12a22 22 0 0 1 6-42 30 30 0 0 1 56-6 22 22 0 0 1 30 26 18 18 0 0 1-4 22z" fill="#2a3e8f" stroke="#7d8cff" stroke-width="3"/><text y="8" class="nst">WAN</text>',
+ rtr:'<rect x="-58" y="-20" width="116" height="40" rx="8" fill="#1e2530" stroke="#4fa3ff" stroke-width="3"/><path d="M-34-20v-24M34-20v-24" stroke="#9aa4b1" stroke-width="5" stroke-linecap="round"/>'+[0,1,2,3,4].map(i=>`<circle cx="${-38+i*16}" cy="4" r="4" fill="${i?'#4fd08a':'#ffd84a'}"/>`).join(''),
+ sw:'<rect x="-74" y="-16" width="148" height="32" rx="6" fill="#1e2530" stroke="#4fd08a" stroke-width="3"/>'+[0,1,2,3,4,5,6,7].map(i=>`<rect x="${-62+i*16}" y="-6" width="11" height="10" rx="2" fill="#0d1014" stroke="#4fd08a" stroke-width="1.4"/>`).join(''),
+ pc:'<rect x="-40" y="-40" width="80" height="54" rx="6" fill="#1e2530" stroke="#c3cad3" stroke-width="3"/><rect x="-32" y="-32" width="64" height="38" fill="#0b3a8a"/><path d="M-12 14h24l6 14h-36z" fill="#9aa4b1"/>',
+ prn:'<rect x="-44" y="-22" width="88" height="40" rx="7" fill="#e9edf1" stroke="#9aa4b1" stroke-width="3"/><rect x="-28" y="-40" width="56" height="20" fill="#fff" stroke="#9aa4b1" stroke-width="2"/><rect x="-30" y="8" width="60" height="6" fill="#3a424b"/>'};
+XT.R['#netsim']=()=>{nsInit();$('#xt').innerHTML=xtHead('netsim','Тармак симулятору','Симулятор сети','Кабелдерди туташтырып, IP даректерди жөндөп, ping менен текшериңиз.','Подключите кабели, настройте IP-адреса и проверьте связь командой ping.')+
+  `<div class="nsgrid"><div><div class="nsbar"><button class="btn2" id="ns-cab" type="button" aria-pressed="${NSS.cab}">🔌 ${TT('Кабель','Кабель')}</button><button class="btn2" id="ns-rst" type="button">↺ ${TT('Баштан','Сначала')}</button><span class="note" id="ns-hint"></span></div><div id="ns-svg"></div></div>
+  <div class="nsside"><div class="xcard" id="ns-task"></div><div class="xcard" id="ns-cfg"></div><div class="xcard"><h3>${TT('Командалык сап','Командная строка')}</h3><div class="nsping"><select id="ns-src">${['pc1','pc2','pc3','prn'].map(k=>`<option value="${k}">${esc(typeof NS.dev[k].n==='string'?NS.dev[k].n:t(NS.dev[k].n))}</option>`).join('')}</select><span>ping</span><input id="ns-tg" value="192.168.1.11" autocomplete="off" spellcheck="false"><button class="btnA" id="ns-go" type="button">▶</button></div><pre class="nsterm" id="ns-out">${esc(NSS.log||'')}</pre></div></div></div>`;
+  xtBind();
+  $('#ns-cab').onclick=()=>{NSS.cab=!NSS.cab;NSS.a=null;nsSave();$('#ns-cab').setAttribute('aria-pressed',NSS.cab);nsDraw()};
+  $('#ns-rst').onclick=()=>{if(!confirm(t(L('Симуляторду баштан баштайбы? Бүткөн тапшырмалар сакталат.','Начать симулятор заново? Выполненные задания сохранятся.'))))return;st.nss=null;NSS=null;nsInit();nsSave();XT.R['#netsim']()};
+  $('#ns-go').onclick=nsRun;$('#ns-tg').onkeydown=e=>{if(e.key==='Enter')nsRun()};
+  nsDraw();nsTask();nsCfgUI()};
+function nsRun(){const src=$('#ns-src').value,tg=$('#ns-tg').value.trim();if(!tg)return;const r=nsPing(src,tg);const nm=typeof NS.dev[src].n==='string'?NS.dev[src].n:t(NS.dev[src].n);
+  NSS.log=`C:\\${nm}> ping ${tg}\n${r.txt}`;$('#ns-out').textContent=NSS.log;$('#ns-out').className='nsterm '+(r.ok?'ok':'bad');sfx(r.ok?'ok':'err');
+  if(r.ok){const key=src+'>'+(r.to||tg.toLowerCase());NSS.okp[key]=1;if(r.to)NSS.okp[src+'>'+r.to]=1}nsSave();nsCheck()}
+function nsCheck(){const tk=NS.tasks[NSS.ti];if(!tk)return;if(tk.chk()){st.net=st.net||{};const first=!st.net[tk.id];st.net[tk.id]=1;if(first){st.xp=(st.xp||0)+20;renderHud()}
+  toast(`${I3('ok','ai')}<b>${esc(t(L('Тапшырма аткарылды!','Задание выполнено!')))}</b> ${esc(t(tk.n))}${first?' · +20 XP':''}`);sfx('win');
+  NSS.ti++;NSS.okp={};const nx=NS.tasks[NSS.ti];if(nx&&nx.pre)nx.pre();nsSave();checkAch();nsTask();nsCfgUI();nsDraw();if(!nx)confetti()}else nsTask()}
+function nsTask(){const tk=NS.tasks[NSS.ti],el=$('#ns-task');if(!el)return;
+  el.innerHTML=tk?`<h3>${esc(t(tk.n))}</h3><p>${esc(t(tk.d))}</p><details><summary>${TT('Кеңеш','Подсказка')}</summary><p class="note">${esc(t(tk.h))}</p></details><div class="nsdots">${NS.tasks.map((x,i)=>`<i class="${(st.net||{})[x.id]?'on':''}${i===NSS.ti?' cur':''}" title="${esc(t(x.n))}"></i>`).join('')}</div>`
+   :`<h3>🎉 ${TT('Бардык тапшырмалар аткарылды!','Все задания выполнены!')}</h3><p>${TT('Эми тармакта эркин эксперимент жасасаңыз болот.','Теперь можно свободно экспериментировать с сетью.')}</p><button class="btn2" id="ns-again" type="button">${TT('Тапшырмаларды кайра өтүү','Пройти задания заново')}</button>`;
+  const a=$('#ns-again');if(a)a.onclick=()=>{NSS.ti=0;NSS.okp={};nsSave();nsTask()}}
+function nsDraw(){const el=$('#ns-svg');if(!el)return;const D=NS.dev;
+  const lines=NSS.links.map((l,i)=>{const a=D[l[0]],b=D[l[1]],wan=l.includes('inet');return `<g class="nslink" data-i="${i}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="transparent" stroke-width="22"/><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" class="nsl${wan?' wan':''}"/></g>`}).join('');
+  const nodes=Object.keys(D).map(k=>{const d=D[k],c=NSS.d[k]?nsCfg(k):null,nm=typeof d.n==='string'?d.n:t(d.n),lab=k==='rtr'?`LAN ${NSS.r.ip} · DHCP ${NSS.r.dhcp?'ON':'OFF'}`:k==='inet'?'':c?(!nsAdj(k).length&&c.apipa?'—':(c.ip||'—')+(c.auto?' (DHCP)':c.apipa?' (APIPA)':'')):'';
+   return `<g class="nsdev${NSSa(k)}" data-k="${k}" transform="translate(${d.x} ${d.y})" tabindex="0" role="button" aria-label="${esc(nm)}">${NSI[d.k]}<text y="${d.k==='inet'?38:d.k==='pc'?46:d.k==='prn'?36:d.k==='rtr'?36:32}" class="nsn">${esc(nm)}</text>${lab?`<text y="${d.k==='pc'?64:d.k==='prn'?54:d.k==='rtr'?54:50}" class="nsip">${esc(lab)}</text>`:''}</g>`}).join('');
+  el.innerHTML=`<svg class="scene nssvg" viewBox="0 0 1000 520" role="img" aria-label="${TT('Тармак схемасы','Схема сети')}">${lines}${nodes}</svg>`;
+  $('#ns-hint').textContent=NSS.cab?t(NSS.a?L('Экинчи түзмөктү басыңыз.','Нажмите второе устройство.'):L('Биринчи түзмөктү басыңыз. Кабелди өчүрүү үчүн сызыкты басыңыз.','Нажмите первое устройство. Чтобы удалить кабель, нажмите на линию.')):t(L('Жөндөө үчүн түзмөктү басыңыз.','Нажмите на устройство, чтобы настроить.'));
+  el.querySelectorAll('.nsdev').forEach(g=>keyAct(g,()=>nsClick(g.dataset.k)));
+  el.querySelectorAll('.nslink').forEach(g=>g.onclick=()=>{if(!NSS.cab)return;NSS.links.splice(+g.dataset.i,1);sfx('click');nsSave();nsDraw();nsCfgUI()})}
+const NSSa=k=>(NSS.sel===k?' sel':'')+(NSS.a===k?' arm':'');
+function nsClick(k){if(NSS.cab){if(!NSS.a){NSS.a=k;sfx('click');nsDraw();return}const a=NSS.a;NSS.a=null;
+    if(a===k){nsDraw();return}if(nsL(a,k)){nsDraw();return}
+    if(!NS.ok[a].includes(k)){sfx('err');toast(esc(t(L('Бул түзмөктөрдү түз туташтырууга болбойт.','Эти устройства нельзя соединить напрямую.'))));nsDraw();return}
+    if((a==='inet'||k==='inet')&&NSS.links.some(l=>l.includes('inet'))){sfx('err');nsDraw();return}
+    if(['pc1','pc2','pc3','prn'].includes(a)&&nsAdj(a).length||['pc1','pc2','pc3','prn'].includes(k)&&nsAdj(k).length){sfx('err');toast(esc(t(L('Компьютерде бир гана тармак порту бар.','У компьютера только один сетевой порт.'))));nsDraw();return}
+    if((a==='rtr'||k==='rtr')&&nsAdj('rtr').filter(x=>x!=='inet').length>=4&&a!=='inet'&&k!=='inet'){sfx('err');toast(esc(t(L('Роутерде 4 гана LAN порт бар.','У роутера только 4 порта LAN.'))));nsDraw();return}
+    NSS.links.push([a,k]);sfx('screw');nsSave();nsDraw();nsCfgUI();nsCheck();return}
+  NSS.sel=k;nsSave();nsDraw();nsCfgUI();if(NSS.d[k])$('#ns-src').value=k}
+function nsCfgUI(){const el=$('#ns-cfg');if(!el)return;const k=NSS.sel,d=NS.dev[k],nm=typeof d.n==='string'?d.n:t(d.n);
+  if(k==='rtr'){el.innerHTML=`<h3>${esc(nm)}</h3><label class="nsf"><span>LAN IP</span><input value="192.168.1.1" disabled></label><label class="nsf"><span>${TT('Маска','Маска')}</span><input value="255.255.255.0" disabled></label>
+    <label class="nschk"><input type="checkbox" id="ns-dhcp" ${NSS.r.dhcp?'checked':''}> ${TT('DHCP сервер (192.168.1.100–199 даректерин берет)','DHCP-сервер (выдаёт адреса 192.168.1.100–199)')}</label><p class="note">WAN: ${nsL('inet','rtr')?TT('туташкан ✓','подключён ✓'):TT('туташкан эмес','не подключён')} · LAN: ${nsAdj('rtr').filter(x=>x!=='inet').length}/4</p>`;
+    $('#ns-dhcp').onchange=e=>{NSS.r.dhcp=e.target.checked;nsSave();nsDraw();nsCfgUI()};return}
+  if(!NSS.d[k]){el.innerHTML=`<h3>${esc(nm)}</h3><p class="note">${k==='sw'?TT('Коммутатор жөндөөнү талап кылбайт: ал бир тармактагы түзмөктөрдү бириктирет.','Коммутатор не требует настройки: он объединяет устройства одной сети.'):TT('Провайдердин тармагы. Роутердин WAN портуна туташат.','Сеть провайдера. Подключается к порту WAN роутера.')}</p>`;return}
+  const c=NSS.d[k],ac=nsCfg(k),dis=c.mode==='dhcp'?'disabled':'';
+  el.innerHTML=`<h3>${esc(nm)} <small class="note">${nsAdj(k).length?TT('кабель туташкан','кабель подключён'):TT('кабель жок','нет кабеля')}</small></h3>
+   <div class="seg nsmode" role="group"><button type="button" data-m="dhcp" aria-pressed="${c.mode==='dhcp'}">DHCP</button><button type="button" data-m="static" aria-pressed="${c.mode==='static'}">${TT('Статикалык','Статический')}</button></div>
+   ${[['ip','IP',L('IP дарек','IP-адрес')],['mask','',L('Маска','Маска')],['gw','',L('Негизги шлюз','Основной шлюз')],['dns','',L('DNS сервер','DNS-сервер')]].map(([f,,n])=>`<label class="nsf"><span>${esc(t(n))}</span><input data-f="${f}" value="${esc(c.mode==='dhcp'?(ac[f]||''):c[f])}" ${dis} inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="${f==='mask'?'255.255.255.0':f==='gw'||f==='dns'?'192.168.1.1':'192.168.1.10'}"></label>`).join('')}
+   ${ac.apipa?`<p class="note bad">${TT('DHCP сервер табылган жок → 169.254.x.x (APIPA)','DHCP-сервер не найден → 169.254.x.x (APIPA)')}</p>`:''}`;
+  el.querySelectorAll('.nsmode button').forEach(b=>b.onclick=()=>{c.mode=b.dataset.m;nsSave();nsCfgUI();nsDraw()});
+  el.querySelectorAll('input[data-f]').forEach(i=>i.oninput=()=>{c[i.dataset.f]=i.value.trim();nsSave();clearTimeout(nsCfgUI.t);nsCfgUI.t=setTimeout(nsDraw,250)})}
+
+/* --- көрсөтмө: модулдун туура чечимин кадам-кадам көрсөтөт --- */
+function demoFrames(m){const v=m.init?m.init():{},out=[];let fx='';
+  m.steps.forEach((s,k)=>{let svg='',ans=[];try{if(s.pre)s.pre(v);fx=s.enter||'';
+    if(s.type==='choice'&&s.opts&&s.opts.length){const o=s.opts.find(x=>x.ok);ans=[t(o.t)];}
+    else if(s.type==='order')ans=s.items.map((x,i)=>`${i+1}. ${t(x)}`);
+    else if(s.type==='spots')ans=s.hot.filter(h=>h.ok).map(h=>h.silk||t(h.l)||'').filter(Boolean);
+    else if(s.type==='drag')ans=s.items.map(it=>{const z=s.zones.find(z=>z.id===it.to);return `${t(it.l)} → ${z?(z.silk||t(z.l)||''):''}`});
+    else if(s.type==='d3')ans=s.tg.map(nm3);
+    else if(s.type==='diag'){const f=s.faults&&s.faults.find(x=>x.id===s.f);if(f)ans=[t(f.l)]}
+    if(s.view&&s.type!=='d3'){const [vn,va]=s.view.split(':');if(V[vn]){svg=V[vn](v,fx,va);
+      const hl=s.type==='spots'?s.hot.filter(h=>h.ok):s.type==='drag'?s.zones:[];svg+=hl.map((h,i)=>`<g class="dmh" style="animation-delay:${.4+i*.5}s"><rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="10"/><circle cx="${h.x+h.w}" cy="${h.y}" r="17"/><text x="${h.x+h.w}" y="${h.y+6}">${i+1}</text></g>`).join('')}}
+    if(s.type==='drag')s.items.forEach(it=>{v[it.set]=true;fx='put-'+it.set});
+    if(s.type==='choice'){const o=s.opts.find(x=>x.ok);if(o&&o.fx)fx=o.fx}
+    if(s.type==='order'){v.ord=s.items.length;if(s.oset){v.closed=true;s.oset(v)}}
+    if(s.done)s.done(v);if(s.fx)fx=s.fx}catch(e){}
+    if(s.type==='choice'&&(!s.opts||!s.opts.length))return;
+    if(!ans.length)ans=[t(s.type==='spots'?L('Сүрөттө сары менен белгиленген жерлерди номур ирети менен басыңыз.','Нажмите на места, выделенные жёлтым, по порядку номеров.'):s.type==='diag'?L('Текшерүүлөрдү жүргүзүп, белгилерге карап себепти табыңыз.','Проведите проверки и найдите причину по признакам.'):L('Тапшырманы аткарыңыз.','Выполните задание.'))];
+    out.push({q:t(s.q),ans,why:s.why?t(s.why):'',svg,tool:s.tool||toolOf(s)})});return out}
+function openDemo(m){if(!m||m.mission)return;const F_=demoFrames(m),md=$('#modal');let i=0,play=!RM,tm=null;
+  const draw=()=>{const f=F_[i];md.innerHTML=`<div class="mbox demo" role="document"><div class="rhead"><div><p class="reye">${I3('demo','dmi')} ${TT('Көрсөтмө','Демонстрация')} · ${i+1} / ${F_.length}</p><h2 id="dm-title">${esc(t(m.title))}</h2></div><button class="btn2" id="dm-x">${esc(t(UA.close))}</button></div>
+    <div class="bar"><i style="width:${(i+1)/F_.length*100}%"></i></div>
+    <div class="dmbody" key="${i}">${f.svg?`<svg class="scene" viewBox="0 0 1000 625" aria-hidden="true">${f.svg}</svg>`:''}<div class="dmtxt"><p class="q">${esc(f.q)}</p>
+    ${f.tool&&f.tool!=='hand'?`<p class="dmtool">🔧 ${TT('Курал','Инструмент')}: <b>${esc(t((TOOLS.find(x=>x[0]===f.tool)||[0,L(f.tool,f.tool)])[1]))}</b></p>`:''}
+    ${f.ans.length?`<div class="dmans"><b>${TT('Туура аракет','Правильное действие')}:</b><ul>${f.ans.map((a,k)=>`<li style="animation-delay:${.2+k*.35}s">${esc(a)}</li>`).join('')}</ul></div>`:''}${f.why?`<p class="dmwhy">💡 ${esc(f.why)}</p>`:''}</div></div>
+    <div class="nav"><button class="btn2" id="dm-p" ${i?'':'disabled'}>← ${TT('Артка','Назад')}</button><button class="btn2" id="dm-pl">${play?'⏸ '+TT('Токтотуу','Пауза'):'▶ '+TT('Автоматтык','Авто')}</button><button class="btnA" id="dm-n">${i<F_.length-1?TT('Кийинки','Далее')+' →':TT('Модулду баштоо ▶','Начать модуль ▶')}</button></div></div>`;
+    md.classList.remove('hide');$('#dm-x').onclick=close;$('#dm-p').onclick=()=>{if(i){i--;sfx('click');draw()}};$('#dm-n').onclick=next;$('#dm-pl').onclick=()=>{play=!play;draw()};
+    clearTimeout(tm);if(play)tm=setTimeout(()=>{if(i<F_.length-1)next()},Math.min(12000,4200+(f.why.length+f.q.length)*28))};
+  const next=()=>{clearTimeout(tm);if(i<F_.length-1){i++;sfx('click');draw()}else{close();start(m.id)}};
+  const close=()=>{clearTimeout(tm);md.classList.add('hide');document.removeEventListener('keydown',kd)},kd=e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft'&&i){i--;draw()}};
+  document.addEventListener('keydown',kd);md.onclick=e=>{if(e.target===md)close()};md.setAttribute('aria-labelledby','dm-title');draw()}
+
+/* --- QR код (ISO 18004, байт режими, M деңгээли, 1–15 версиялар) --- */
+const QR=(()=>{
+ const EC=[[10,1,16,0,0],[16,1,28,0,0],[26,1,44,0,0],[18,2,32,0,0],[24,2,43,0,0],[16,4,27,0,0],[18,4,31,0,0],[22,2,38,2,39],[22,3,36,2,37],[26,4,43,1,44],[30,1,50,4,51],[22,6,36,2,37],[22,8,37,1,38],[24,4,40,5,41],[24,5,41,5,42]];
+ const AL=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70]];
+ const EXP=new Array(512),LOG=new Array(256);for(let i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+ const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+ const gen=n=>{let g=[1];for(let i=0;i<n;i++){const ng=new Array(g.length+1).fill(0);g.forEach((c,j)=>{ng[j]^=c;ng[j+1]^=mul(c,EXP[i])});g=ng}return g};
+ const rs=(d,n)=>{const g=gen(n),r=d.concat(new Array(n).fill(0));for(let i=0;i<d.length;i++){const c=r[i];if(c)for(let j=0;j<g.length;j++)r[i+j]^=mul(g[j],c)}return r.slice(d.length)};
+ return (text,fm)=>{const by=Array.from(new TextEncoder().encode(text));let ver=0,cap=0;
+  for(let v=1;v<=15;v++){const e=EC[v-1];cap=e[1]*e[2]+e[3]*e[4];if(4+(v<10?8:16)+by.length*8<=cap*8){ver=v;break}}if(!ver)return null;
+  const e=EC[ver-1],bits=[];const put=(val,n)=>{for(let i=n-1;i>=0;i--)bits.push((val>>>i)&1)};put(4,4);put(by.length,ver<10?8:16);by.forEach(b=>put(b,8));
+  for(let i=0;i<4&&bits.length<cap*8;i++)bits.push(0);while(bits.length%8)bits.push(0);const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+  for(let p=0;data.length<cap;p++)data.push(p%2?17:236);
+  const blocks=[],ecb=[];let o=0;for(let b=0;b<e[1]+e[3];b++){const n=b<e[1]?e[2]:e[4];const d=data.slice(o,o+n);o+=n;blocks.push(d);ecb.push(rs(d,e[0]))}
+  const fin=[];const mx=Math.max(e[2],e[4]);for(let i=0;i<mx;i++)blocks.forEach(b=>{if(i<b.length)fin.push(b[i])});for(let i=0;i<e[0];i++)ecb.forEach(b=>fin.push(b[i]));
+  const N=ver*4+17,Mx=[...Array(N)].map(()=>new Array(N).fill(null)),fn=[...Array(N)].map(()=>new Array(N).fill(false));
+  const set=(r,c,v)=>{Mx[r][c]=v;fn[r][c]=true};
+  const finder=(r,c)=>{for(let i=-1;i<=7;i++)for(let j=-1;j<=7;j++){const R_=r+i,C_=c+j;if(R_<0||C_<0||R_>=N||C_>=N)continue;const on=i>=0&&i<=6&&j>=0&&j<=6&&(i===0||i===6||j===0||j===6||(i>=2&&i<=4&&j>=2&&j<=4));set(R_,C_,on)}};
+  finder(0,0);finder(0,N-7);finder(N-7,0);
+  for(let i=8;i<N-8;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+  const al=AL[ver-1],la=al.length-1;al.forEach((r,ai)=>al.forEach((c,aj)=>{if((ai===0&&aj===0)||(ai===0&&aj===la)||(ai===la&&aj===0))return;for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)set(r+i,c+j,Math.max(Math.abs(i),Math.abs(j))!==1)}));
+  for(let i=0;i<9;i++){if(!fn[8][i])set(8,i,false);if(!fn[i][8])set(i,8,false)}for(let i=0;i<8;i++){set(8,N-1-i,false);set(N-1-i,8,false)}set(N-8,8,true);
+  if(ver>=7){for(let i=0;i<18;i++){set(Math.floor(i/3),N-11+i%3,false);set(N-11+i%3,Math.floor(i/3),false)}}
+  const fbits=[];fin.forEach(b=>{for(let i=7;i>=0;i--)fbits.push((b>>i)&1)});
+  const MK=[(r,c)=>(r+c)%2===0,(r)=>r%2===0,(r,c)=>c%3===0,(r,c)=>(r+c)%3===0,(r,c)=>(Math.floor(r/2)+Math.floor(c/3))%2===0,(r,c)=>r*c%2+r*c%3===0,(r,c)=>(r*c%2+r*c%3)%2===0,(r,c)=>((r+c)%2+r*c%3)%2===0];
+  const place=(mk)=>{const G=Mx.map(r=>r.slice());let k=0,up=true;for(let c=N-1;c>0;c-=2){if(c===6)c--;for(let n=0;n<N;n++){const r=up?N-1-n:n;for(let d=0;d<2;d++){const cc=c-d;if(fn[r][cc])continue;let b=k<fbits.length?fbits[k]:0;k++;if(MK[mk](r,cc))b^=1;G[r][cc]=!!b}}up=!up}
+   let fr=mk;for(let i=0;i<10;i++)fr=(fr<<1)^((fr>>>9)*0x537);const fmt=((mk<<10)|fr)^0x5412,gb=i=>!!((fmt>>i)&1);
+   for(let i=0;i<=5;i++)G[i][8]=gb(i);G[7][8]=gb(6);G[8][8]=gb(7);G[8][7]=gb(8);for(let i=9;i<15;i++)G[8][14-i]=gb(i);
+   for(let i=0;i<8;i++)G[8][N-1-i]=gb(i);for(let i=8;i<15;i++)G[N-15+i][8]=gb(i);G[N-8][8]=true;
+   if(ver>=7){let vr=ver;for(let i=0;i<12;i++)vr=(vr<<1)^((vr>>>11)*0x1f25);const vb=(ver<<12)|vr;for(let i=0;i<18;i++){const b=!!((vb>>i)&1);G[Math.floor(i/3)][N-11+i%3]=b;G[N-11+i%3][Math.floor(i/3)]=b}}
+   return G};
+  const pen=G=>{let p=0;for(let r=0;r<N;r++){let rc=1,cc=1;for(let c=1;c<N;c++){if(G[r][c]===G[r][c-1]){rc++;if(rc===5)p+=3;else if(rc>5)p++}else rc=1;if(G[c][r]===G[c-1][r]){cc++;if(cc===5)p+=3;else if(cc>5)p++}else cc=1}}
+   for(let r=0;r<N-1;r++)for(let c=0;c<N-1;c++){const v=G[r][c];if(v===G[r][c+1]&&v===G[r+1][c]&&v===G[r+1][c+1])p+=3}
+   const pt=[1,0,1,1,1,0,1],chk=(g,r,c,dr,dc)=>{for(let i=0;i<7;i++)if(+g[r+dr*i][c+dc*i]!==pt[i])return false;return true};
+   for(let r=0;r<N;r++)for(let c=0;c<N-6;c++){if(chk(G,r,c,0,1)){const L4=(a)=>{for(let i=1;i<=4;i++){const x=c+a*i+(a>0?6:0);if(x>=0&&x<N&&G[r][x])return false}return true};if(L4(-1)||L4(1))p+=40}
+    if(chk(G,c,r,1,0)){const L4=(a)=>{for(let i=1;i<=4;i++){const y=c+a*i+(a>0?6:0);if(y>=0&&y<N&&G[y][r])return false}return true};if(L4(-1)||L4(1))p+=40}}
+   let dk=0;G.forEach(r=>r.forEach(v=>{if(v)dk++}));p+=Math.floor(Math.abs(dk*20/(N*N)-10))*10;return p};
+  if(fm!=null)return place(fm);let best=null,bp=1e9;for(let mk=0;mk<8;mk++){const G=place(mk),p=pen(G);if(p<bp){bp=p;best=G}}return best}})();
+function qrDraw(g,x,y,size,G){const n=G.length+8,s=size/n;g.fillStyle='#fff';g.fillRect(x,y,size,size);g.fillStyle='#101418';G.forEach((r,i)=>r.forEach((v,j)=>{if(v)g.fillRect(Math.floor(x+(j+4)*s),Math.floor(y+(i+4)*s),Math.ceil(s),Math.ceil(s))}))}
+/* --- сертификатты текшерүү --- */
+const b64u={en:s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),de:s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))}};
+function certURL(k,ds,avg,id){const base=location.origin+location.pathname.replace(/index\.html$/,'');return base+'?v='+b64u.en([st.name,st.group||'',k,ds,avg,id].join('~'))}
+function certVerify(code){let ok=false,P=null;try{P=b64u.de(code).split('~');ok=P.length===6&&'TRK-'+hash36(P[0]+'|'+P[1]+'|'+P[2]+'|'+P[3])===P[5]}catch(e){}
+  const m=$('#modal'),cat=P&&CATS.find(c=>c[0]===P[2]);
+  m.innerHTML=`<div class="mbox vfy" role="document">${I3(ok?'verify':'miss','vfi')}<h2 id="vf-title">${ok?TT('Сертификат чыныгы','Сертификат подлинный'):TT('Сертификат тастыкталган жок','Сертификат не подтверждён')}</h2>
+   ${ok?`<dl class="vfl"><dt>${TT('Студент','Студент')}</dt><dd>${esc(P[0])}${P[1]?' · '+esc(P[1]):''}</dd><dt>${TT('Бөлүм','Раздел')}</dt><dd>${esc(cat?t(cat[1]):P[2])}</dd><dt>${TT('Орточо балл','Средний балл')}</dt><dd>${esc(P[4])}%</dd><dt>${TT('Берилген күнү','Дата выдачи')}</dt><dd>${esc(P[3])}</dd><dt>ID</dt><dd><b>${esc(P[5])}</b></dd></dl>
+   <p class="note">${TT('Кагаздагы ID ушул ID менен дал келишин текшериңиз.','Проверьте, что ID на бумаге совпадает с этим ID.')}</p>`:`<p>${TT('QR коддогу маалымат бузулган же өзгөртүлгөн.','Данные в QR-коде повреждены или изменены.')}</p>`}
+   <div class="nav"><button class="btnA" id="vf-x">${TT('Сайтка өтүү','Перейти на сайт')}</button></div></div>`;
+  m.setAttribute('aria-labelledby','vf-title');m.classList.remove('hide');const close=()=>{m.classList.add('hide');history.replaceState(null,'',location.pathname+location.hash)};$('#vf-x').onclick=close;m.onclick=e=>{if(e.target===m)close()}}
+
 document.getElementById('defs').innerHTML=DEFS;
 apiPing();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude|anthropic/.test(location.hostname)){try{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!rl){rl=true;location.reload()}})}catch(e){}}
@@ -5480,6 +6091,7 @@ window.__lab={get R(){return R},D3,d3Hit,cur,start,openCert,jpegPdf,certCanvas};
 applyLang();
 if(location.hash&&location.hash!=='#author')route();
 if(location.hash==='#author')openAbout();
+{const vq=new URLSearchParams(location.search).get('v');if(vq)certVerify(vq)}
 
 }
 </script>
