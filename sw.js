@@ -1,7 +1,7 @@
 /* Виртуалдык устакана — service worker.
    Бет (index.html) адегенде интернеттен алынат (жаңы версия дароо келет),
    интернет жок болсо гана сакталган нускасы ачылат. */
-const C='trk-lab-v7';
+const C='trk-lab-v8';
 const A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','logo.svg',...['d3','diag','pc','lap','print','net','soft','theory','hwp','level','mission','trophy','rank','medal','time','xp','miss','ok','empty','teacher'].map(k=>'img/'+k+'.webp')];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
