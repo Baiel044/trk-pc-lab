@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Виртуалдык устакана: компьютер жана принтер</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 100 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#101418"><script>try{var th=JSON.parse(localStorage.getItem("trk-pclab-v1")||"{}").theme;if(th==="light"||th==="dark")document.documentElement.dataset.theme=th}catch(e){}</script><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/svg+xml" href="logo.svg"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><meta name="claude:search" content="Компьютер техникасы боюнча 100 модулдан турган, 3D моделдери жана оюн элементтери бар анимациялуу виртуалдык тренажёр, кыргыз жана орус тилдеринде. Студент чыныгыдай тартылган компьютерди өчүрөт, корпусту ачып тазалайт, RAM, диск, видеокарта жана кубат блогун орнотот, кабелдерди туташтырат, термопастаны алмаштырат, лазердик жана сыя принтерлеринин картриджин жана сыясын алмаштырат, процессор жана ноутбукка RAM/SSD орнотот, тыгылган кагазды чыгарат, RJ-45 кабелин кысат, кабелдерди туташтырат, BIOS аркылуу Windows орнотот. Бурамалар айланат, капкак жылат, чаң учат, принтер барак чыгарат; ката кетсе түшүндүрмө чыгат, аягында баа коюлат. Виртуальная мастерская, симулятор сборки ПК.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap">
 <style>
@@ -708,7 +708,9 @@ body.running #fab{display:none}
 .rempty svg{width:44px;height:44px;padding:12px;border-radius:16px;box-sizing:content-box;fill:var(--brand-s);background:color-mix(in srgb,var(--brand-s) 10%,transparent)}
 .rempty p{margin:0;color:var(--mut)}
 @media(max-width:640px){#prog .res{padding:14px 12px}.rrow{padding:10px;gap:10px}.psum{flex-direction:column;text-align:center}.pchips{justify-content:center}.pring{width:96px}#prog .achs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (prefers-color-scheme:dark){.rcat{color:color-mix(in srgb,var(--cc) 55%,#fff)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rcat{color:color-mix(in srgb,var(--cc) 55%,#fff)}}:root[data-theme=dark] .rcat{color:color-mix(in srgb,var(--cc) 55%,#fff)}
+#themebtn svg{width:20px;height:20px;transition:transform .5s var(--ease)}#themebtn:hover svg{transform:rotate(-25deg)}
+html.th-anim,html.th-anim *{transition:background-color .35s,color .35s,border-color .35s!important}
 /* ===== 3D иконкалар (Fluent Emoji 3D, MIT) ===== */
 .i3d{display:block;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 10px rgba(10,22,96,.18))}
 /* hero: калкып турган иконкалар */
@@ -1038,6 +1040,18 @@ NY.greet=L('Жаңы '+NY.yr+'-жылыңыз менен!','С Новым '+NY.y
 const st={lang:'kg',exam:false,name:'',res:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem('trk-pclab-v1')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('trk-pclab-v1',JSON.stringify(st))}catch(e){}};
+/* ============ Түнкү / күндүзгү тема ============ */
+const THM={mq:matchMedia('(prefers-color-scheme: dark)'),
+ dark(){return st.theme==='dark'||(st.theme!=='light'&&THM.mq.matches)},
+ apply(){const r=document.documentElement;if(st.theme==='light'||st.theme==='dark')r.dataset.theme=st.theme;else delete r.dataset.theme;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=THM.dark()?'#101418':'#ffffff'},
+ btn(){const d=THM.dark(),lb=t(d?L('Күндүзгү тема','Дневная тема'):L('Түнкү тема','Ночная тема'));
+  return `<button id="themebtn" aria-pressed="${d}" aria-label="${esc(lb)}" title="${esc(lb)}"><svg viewBox="0 0 24 24" aria-hidden="true">${d?
+   '<circle cx="12" cy="12" r="4.5" fill="#ffd84a"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="#ffd84a" stroke-width="2" stroke-linecap="round"/>':
+   '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/><circle cx="17" cy="5" r="1" fill="currentColor"/><circle cx="20.5" cy="8.5" r=".7" fill="currentColor"/>'}</svg></button>`},
+ bind(){const b=$('#themebtn');if(b)b.onclick=()=>{const r=document.documentElement;if(!RM){r.classList.add('th-anim');setTimeout(()=>r.classList.remove('th-anim'),400)}
+  st.theme=THM.dark()?'light':'dark';save();THM.apply();renderHud();sfx('click')}}};
+THM.apply();THM.mq.addEventListener?.('change',()=>{if(st.theme!=='light'&&st.theme!=='dark'){THM.apply();renderHud()}});
 const t=o=>o==null?'':(typeof o==='string'?o:(o[st.lang]??o.kg));
 
 const UI={
@@ -4831,7 +4845,7 @@ function confetti(){if(RM)return;const cv=$('#confetti'),g=cv.getContext('2d');c
   const P=Array.from({length:150},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,r:Math.random()*6.3,c:['#ffd84a','#2f6fdf','#4fd08a','#ff5a4f','#d81b7a'][Math.random()*5|0]}));
   let n=0;const step=()=>{g.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.r+=.1;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.fillRect(-5,-3,10,6);g.restore()});if(++n<170)requestAnimationFrame(step);else{g.clearRect(0,0,cv.width,cv.height);cv.classList.remove('on')}};step()}
 function checkAch(){st.ach=st.ach||{};ACH.forEach(([id,n])=>{if(!st.ach[id]&&ACH.find(a=>a[0]===id)[3]()){st.ach[id]=1;save();setTimeout(()=>{sfx('ach');toast(`${I3('medal','ai')}<b>${esc(t(UG.newAch))}</b> ${esc(t(n))}`)},900)}})}
-function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button>${NY.on?NY.btn():''}`;NY.bind();$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')};{const lv=$('#hud .lv');lv.tabIndex=0;lv.setAttribute('role','link');lv.title=t(UX.myprog);lv.style.cursor='pointer';lv.onclick=()=>go('#progress');lv.onkeydown=e=>{if(e.key==='Enter')go('#progress')}}}
+function renderHud(){const xp=st.xp||0,i=lvOf(xp);$('#hud').innerHTML=`<span class="lv">${esc(t(LV[i][1]))}</span><span class="xp">${xp} XP</span><button id="mute" aria-pressed="${!st.mute}" aria-label="${esc(t(UG.mute))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>${st.mute?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none"/>'}</svg></button>${THM.btn()}${NY.on?NY.btn():''}`;NY.bind();THM.bind();$('#mute').onclick=()=>{st.mute=!st.mute;save();renderHud();sfx('click')};{const lv=$('#hud .lv');lv.tabIndex=0;lv.setAttribute('role','link');lv.title=t(UX.myprog);lv.style.cursor='pointer';lv.onclick=()=>go('#progress');lv.onkeydown=e=>{if(e.key==='Enter')go('#progress')}}}
 const daySeed=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 function mission(){
   const R_=rng(daySeed()),pool=[];M.forEach(m=>{if(m.cat==='d3'||m.cat==='diag')return;m.steps.forEach((s,k)=>{if(s.type==='choice'&&s.opts.length)pool.push({...s,_mod:m,_k:k})})});
